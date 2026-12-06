@@ -63,17 +63,20 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--g4);font-famil
 /* right-hand pedals (racing-game layout): Boost gauge on top, Brake/Back pedal under it, tall Gas pedal on the right.
    --cb keeps them clear of the host's badge at the bottom of the screen */
 #touch{--cb:calc(62px + env(safe-area-inset-bottom))}
-.pedal{position:absolute;pointer-events:auto;border:0;font:900 16px "Lato",sans-serif;letter-spacing:.3px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.3);
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9px;
-  background-image:radial-gradient(circle,rgba(255,255,255,.3) 2.6px,transparent 3.2px);background-size:16px 16px;background-position:center 6px}
-.pedal small{font:700 10px "Lato",sans-serif;opacity:.85;margin-top:1px;letter-spacing:0}
-.pedal.down{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.3)}
-#gas{right:16px;bottom:var(--cb);width:78px;height:150px;border-radius:16px 16px 24px 24px;background-color:var(--g1)}
-#brake{right:104px;bottom:var(--cb);width:96px;height:72px;border-radius:14px 14px 22px 22px;background-color:#5d6064}
-#back{right:16px;bottom:calc(var(--cb) + 160px);width:78px;height:52px;border-radius:14px;background-color:#272727;font-size:15px;justify-content:center;padding-bottom:0}
-#boostBtn{right:116px;bottom:calc(var(--cb) + 86px);width:74px;height:74px;border-radius:50%;padding:6px;justify-content:center;
-  background:conic-gradient(var(--y) calc(var(--b,1) * 360deg), rgba(255,255,255,.28) 0)}
-#boostBtn span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--g3);color:var(--g4);font:900 13px "Lato",sans-serif}
+/* metal pedals like a racing game: small, with clear gaps between them */
+.pedal{position:absolute;pointer-events:auto;border:0;font:900 12px "Lato",sans-serif;letter-spacing:.3px;color:#272727;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px;
+  background-color:#cfd5d9;
+  background-image:radial-gradient(circle,rgba(39,39,39,.45) 2.2px,transparent 2.8px),linear-gradient(160deg,#f4f6f7 0%,#c9cfd3 55%,#9aa2a8 100%);
+  background-size:12px 12px,100% 100%;background-position:center 5px,0 0;
+  box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.55)}
+.pedal.down{transform:translateY(3px) scale(.96);box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.55)}
+#gas{right:14px;bottom:var(--cb);width:58px;height:112px;border-radius:10px 10px 14px 14px;color:#0F6B38}
+#back{right:14px;bottom:calc(var(--cb) + 124px);width:58px;height:40px;border-radius:10px;justify-content:center;padding-bottom:0;background-image:linear-gradient(160deg,#f4f6f7 0%,#c9cfd3 55%,#9aa2a8 100%);background-size:100% 100%}
+#brake{right:84px;bottom:var(--cb);width:68px;height:50px;border-radius:8px 8px 12px 12px;clip-path:polygon(0 0,100% 0,90% 100%,10% 100%)}
+#boostBtn{right:89px;bottom:calc(var(--cb) + 62px);width:58px;height:58px;border-radius:50%;padding:5px;justify-content:center;
+  background:conic-gradient(var(--y) calc(var(--b,1) * 360deg), rgba(255,255,255,.3) 0);box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#boostBtn span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--g1);color:#fff;font:900 11px "Lato",sans-serif}
 
 /* ---------- Screens ---------- */
 .screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 38%,rgba(18,152,79,.92) 0%,rgba(15,107,56,.95) 55%,rgba(19,65,39,.97) 100%);z-index:10}
@@ -124,10 +127,10 @@ h1{font:900 46px/1 "Lato",sans-serif;margin:18px 0 4px;letter-spacing:-1px}
   #mute{top:calc(110px + env(safe-area-inset-top));right:auto;left:16px;width:34px;height:34px;font-size:10px}
   #stickBase{width:110px;height:110px;left:22px;bottom:calc(16px + env(safe-area-inset-bottom))}
   #touch{--cb:calc(40px + env(safe-area-inset-bottom))}
-  #gas{width:70px;height:112px}
-  #brake{width:84px;height:58px;right:94px}
-  #back{width:70px;height:42px;bottom:calc(var(--cb) + 120px);font-size:13px}
-  #boostBtn{width:60px;height:60px;right:106px;bottom:calc(var(--cb) + 66px)}
+  #gas{width:52px;height:92px}
+  #back{width:52px;height:34px;bottom:calc(var(--cb) + 102px)}
+  #brake{width:60px;height:44px;right:76px}
+  #boostBtn{width:50px;height:50px;right:81px;bottom:calc(var(--cb) + 54px)}
   .hero{display:none}
   h1{font-size:30px;margin:10px 0 2px}
   .sub{font-size:15px}
