@@ -70,6 +70,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--g4);font-famil
 .pedal.down{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.3)}
 #gas{right:16px;bottom:var(--cb);width:78px;height:150px;border-radius:16px 16px 24px 24px;background-color:var(--g1)}
 #brake{right:104px;bottom:var(--cb);width:96px;height:72px;border-radius:14px 14px 22px 22px;background-color:#5d6064}
+#back{right:16px;bottom:calc(var(--cb) + 160px);width:78px;height:52px;border-radius:14px;background-color:#272727;font-size:15px;justify-content:center;padding-bottom:0}
 #boostBtn{right:116px;bottom:calc(var(--cb) + 86px);width:74px;height:74px;border-radius:50%;padding:6px;justify-content:center;
   background:conic-gradient(var(--y) calc(var(--b,1) * 360deg), rgba(255,255,255,.28) 0)}
 #boostBtn span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--g3);color:var(--g4);font:900 13px "Lato",sans-serif}
@@ -125,6 +126,7 @@ h1{font:900 46px/1 "Lato",sans-serif;margin:18px 0 4px;letter-spacing:-1px}
   #touch{--cb:calc(40px + env(safe-area-inset-bottom))}
   #gas{width:70px;height:112px}
   #brake{width:84px;height:58px;right:94px}
+  #back{width:70px;height:42px;bottom:calc(var(--cb) + 120px);font-size:13px}
   #boostBtn{width:60px;height:60px;right:106px;bottom:calc(var(--cb) + 66px)}
   .hero{display:none}
   h1{font-size:30px;margin:10px 0 2px}
@@ -220,7 +222,8 @@ h2{font:700 26px/1.2 "Hind Siliguri";margin:8px 0 2px}
 <div id="touch">
   <div id="stickZone"><div id="stickBase"><em style="left:12px">‹</em><em style="right:12px">›</em><div id="stickKnob"></div></div></div>
   <button class="pedal" id="boostBtn"><span>Boost</span></button>
-  <button class="pedal" id="brake">Brake<small>hold = Back</small></button>
+  <button class="pedal" id="brake">Brake</button>
+  <button class="pedal" id="back">Back</button>
   <button class="pedal" id="gas">Gas</button>
 </div>
 
@@ -241,7 +244,7 @@ h2{font:700 26px/1.2 "Hind Siliguri";margin:8px 0 2px}
     <div class="how">
       <b>কীভাবে খেলবেন:</b> MoveOn হাব থেকে ৩টি পার্সেল তুলে কাস্টমারদের কাছে পৌঁছে দিন। ধাক্কা লাগলে পার্সেল নষ্ট হয়, পার্সেল চোর থেকে সাবধান!<br>
       <b>কম্পিউটারে:</b> W / ↑ = Gas, S / ↓ = Brake (ধরে রাখলে পেছনে যাবে), A D / ← → = স্টিয়ারিং, Space = Boost<br>
-      <b>মোবাইলে:</b> বাম পাশে যেকোনো জায়গায় ছুঁয়ে স্টিয়ারিং, ডান পাশে Gas, Brake (ধরে রাখলে Back) আর Boost
+      <b>মোবাইলে:</b> বাম পাশে যেকোনো জায়গায় ছুঁয়ে স্টিয়ারিং, ডান পাশে Gas, Brake, Back আর Boost
     </div>
     <button class="btn" id="playBtn">খেলা শুরু করুন</button>
     <div><button class="btn ghost" id="installBtn" hidden>অ্যাপ হিসেবে ইনস্টল করুন</button></div>
@@ -1021,7 +1024,7 @@ const touch = {steer:0, gas:false, brake:false, back:false, boost:false};
     base.classList.remove('free'); base.style.left = base.style.top = base.style.bottom = ''; };
   zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
   function move(e){ const dx = clamp(e.clientX-cx,-52,52); touch.steer = -dx/52; knob.style.transform = `translateX(${dx}px)`; }
-  for (const [elId, key] of [['gas','gas'],['brake','brake'],['boostBtn','boost']]){
+  for (const [elId, key] of [['gas','gas'],['brake','brake'],['back','back'],['boostBtn','boost']]){
     const el = document.getElementById(elId);
     el.addEventListener('pointerdown', e=>{ e.preventDefault(); touch[key]=true; el.classList.add('down'); try{ el.setPointerCapture(e.pointerId); }catch(_){} });
     const up = ()=>{ touch[key]=false; el.classList.remove('down'); };
