@@ -10,10 +10,13 @@ window.GAME_CONFIG = {
   // ---------------- COUPONS ----------------
   // A player gets the HIGHEST tier whose minScore they reach.
   // Tiers are checked from top to bottom, so keep the biggest first.
+  // code: the SAME easy code every winner of that tier gets. Create these exact
+  //       codes in MoveOn's coupon system (one use per customer).
+  //       Delete the code line to give random codes (prefix-XXXXX) instead.
   coupons: [
-    { tier: "গোল্ড",   minScore: 5200, discount: "৳৫০০ ছাড়", minOrder: "৳৩,০০০", prefix: "MOGOLD" },
-    { tier: "সিলভার", minScore: 3800, discount: "৳২৫০ ছাড়", minOrder: "৳২,০০০", prefix: "MOSILV" },
-    { tier: "ব্রোঞ্জ",  minScore: 1000, discount: "৳১০০ ছাড়", minOrder: "৳১,০০০", prefix: "MOBRNZ" }
+    { tier: "গোল্ড",   minScore: 5200, discount: "৳৫০০ ছাড়", minOrder: "৳৩,০০০", prefix: "MOGOLD", code: "RUSH500" },
+    { tier: "সিলভার", minScore: 3800, discount: "৳২৫০ ছাড়", minOrder: "৳২,০০০", prefix: "MOSILV", code: "RUSH250" },
+    { tier: "ব্রোঞ্জ",  minScore: 1000, discount: "৳১০০ ছাড়", minOrder: "৳১,০০০", prefix: "MOBRNZ", code: "RUSH100" }
   ],
 
   // Days the coupon stays valid after winning

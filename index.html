@@ -2056,7 +2056,7 @@ function endGame(reason){
     $('couponArea').innerHTML = `<div class="coupon">
       <span class="tier">${tier.tier} কুপন</span>
       <div class="disc">${tier.discount}</div>
-      <div class="code">${makeCode(tier.prefix)}</div>
+      <div class="code">${tier.code || makeCode(tier.prefix)}</div>
       <div class="meta">ন্যূনতম অর্ডার ${tier.minOrder} · মেয়াদ ${expTxt} পর্যন্ত<br>${CFG.couponNote||''}</div>
       ${CFG.demoMode ? '<span class="demo">প্রোটোটাইপ: আসল কুপন নয়</span>' : ''}
     </div>`;
