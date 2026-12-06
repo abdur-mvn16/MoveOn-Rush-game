@@ -1,0 +1,8 @@
+# build output (make it again with: python build_netlify.py)
+Netlify Upload/
+*.zip
+# raw / test audio
+audio/_raw/
+audio/voice samples/
+*.pdf
+__pycache__/
