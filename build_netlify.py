@@ -34,9 +34,10 @@ for sub in ("lib", "fonts", "icons"):
 for f in ("manifest.webmanifest", "netlify.toml"):
     shutil.copy2(WEB / f, OUT / f)
 shutil.copy2(ROOT / "config.js", OUT / "config.js")
-(OUT / "audio" / "movo").mkdir(parents=True)
-for mp3 in sorted((ROOT / "audio" / "movo").glob("*.mp3")):
-    shutil.copy2(mp3, OUT / "audio" / "movo" / mp3.name)
+for sub in ("movo", "music", "sfx"):   # voice, music, sound effects
+    (OUT / "audio" / sub).mkdir(parents=True)
+    for mp3 in sorted((ROOT / "audio" / sub).glob("*.mp3")):
+        shutil.copy2(mp3, OUT / "audio" / sub / mp3.name)
 
 # ---- index.html ----
 html = (ROOT / "index.html").read_text(encoding="utf-8")
