@@ -6,3 +6,6 @@ audio/_raw/
 audio/voice samples/
 *.pdf
 __pycache__/
+audio/user_voice/
+audio/movo_sanya_backup/
+voice_preview.html

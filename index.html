@@ -60,12 +60,19 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--g4);font-famil
 #stickBase.free{transition:none}
 #stickKnob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--white);box-shadow:0 3px 10px rgba(0,0,0,.25)}
 #stickBase em{position:absolute;top:50%;transform:translateY(-50%);font:900 20px "Lato";color:#fff;font-style:normal;opacity:.85}
-.pedal{position:absolute;pointer-events:auto;border:0;border-radius:18px;font:900 16px "Lato",sans-serif;letter-spacing:.3px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-.pedal.down{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
-#gas{right:22px;bottom:calc(26px + env(safe-area-inset-bottom));width:86px;height:118px;background:var(--g1)}
-#brake{right:120px;bottom:calc(26px + env(safe-area-inset-bottom));width:80px;height:68px;background:#636466}
-#back{right:120px;bottom:calc(104px + env(safe-area-inset-bottom));width:80px;height:46px;background:#272727;font-size:14px}
-#boostBtn{right:34px;bottom:calc(158px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;background:var(--g3);color:var(--g4);font-size:14px}
+/* right-hand pedals (racing-game layout): Boost gauge on top, Brake/Back pedal under it, tall Gas pedal on the right.
+   --cb keeps them clear of the host's badge at the bottom of the screen */
+#touch{--cb:calc(62px + env(safe-area-inset-bottom))}
+.pedal{position:absolute;pointer-events:auto;border:0;font:900 16px "Lato",sans-serif;letter-spacing:.3px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.3);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9px;
+  background-image:radial-gradient(circle,rgba(255,255,255,.3) 2.6px,transparent 3.2px);background-size:16px 16px;background-position:center 6px}
+.pedal small{font:700 10px "Lato",sans-serif;opacity:.85;margin-top:1px;letter-spacing:0}
+.pedal.down{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+#gas{right:16px;bottom:var(--cb);width:78px;height:150px;border-radius:16px 16px 24px 24px;background-color:var(--g1)}
+#brake{right:104px;bottom:var(--cb);width:96px;height:72px;border-radius:14px 14px 22px 22px;background-color:#5d6064}
+#boostBtn{right:116px;bottom:calc(var(--cb) + 86px);width:74px;height:74px;border-radius:50%;padding:6px;justify-content:center;
+  background:conic-gradient(var(--y) calc(var(--b,1) * 360deg), rgba(255,255,255,.28) 0)}
+#boostBtn span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--g3);color:var(--g4);font:900 13px "Lato",sans-serif}
 
 /* ---------- Screens ---------- */
 .screen{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 50% 38%,rgba(18,152,79,.92) 0%,rgba(15,107,56,.95) 55%,rgba(19,65,39,.97) 100%);z-index:10}
@@ -113,12 +120,12 @@ h1{font:900 46px/1 "Lato",sans-serif;margin:18px 0 4px;letter-spacing:-1px}
   #movo{top:calc(58px + env(safe-area-inset-top));max-width:min(60vw,440px);padding:5px 12px 5px 5px}
   #movo svg{width:30px;height:30px;flex-basis:30px}
   #movo p{font-size:12px}
-  #mute{top:calc(128px + env(safe-area-inset-top));width:34px;height:34px;font-size:10px}
+  #mute{top:calc(110px + env(safe-area-inset-top));right:auto;left:16px;width:34px;height:34px;font-size:10px}
   #stickBase{width:110px;height:110px;left:22px;bottom:calc(16px + env(safe-area-inset-bottom))}
-  #gas{width:74px;height:96px;bottom:calc(16px + env(safe-area-inset-bottom))}
-  #brake{width:68px;height:54px;right:106px;bottom:calc(16px + env(safe-area-inset-bottom))}
-  #back{width:68px;height:38px;right:106px;bottom:calc(78px + env(safe-area-inset-bottom));font-size:13px}
-  #boostBtn{width:56px;height:56px;right:30px;bottom:calc(124px + env(safe-area-inset-bottom))}
+  #touch{--cb:calc(40px + env(safe-area-inset-bottom))}
+  #gas{width:70px;height:112px}
+  #brake{width:84px;height:58px;right:94px}
+  #boostBtn{width:60px;height:60px;right:106px;bottom:calc(var(--cb) + 66px)}
   .hero{display:none}
   h1{font-size:30px;margin:10px 0 2px}
   .sub{font-size:15px}
@@ -143,6 +150,38 @@ h1{font:900 46px/1 "Lato",sans-serif;margin:18px 0 4px;letter-spacing:-1px}
   #mute{top:calc(110px + env(safe-area-inset-top));right:auto;left:12px;width:34px;height:34px;font-size:10px}
   h1{font-size:38px}
 }
+.panel.wide{max-width:780px}
+h2{font:700 26px/1.2 "Hind Siliguri";margin:8px 0 2px}
+.step{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:2px 12px;font:600 13px "Hind Siliguri"}
+.sub2{font:400 15px "Hind Siliguri";opacity:.9}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0 8px}
+.card2{background:#fff;color:var(--ink);border:0;border-radius:18px;padding:10px 12px 14px;text-align:left;cursor:pointer;font-family:inherit;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .12s;position:relative}
+.card2:hover{transform:translateY(-3px)} .card2:active{transform:translateY(2px)}
+.card2.sel{box-shadow:0 0 0 4px var(--y),0 5px 0 rgba(0,0,0,.18)}
+.card2 img{width:100%;aspect-ratio:16/10;object-fit:contain;background:linear-gradient(#eef8f2,#cfeedc);border-radius:12px;display:block}
+.card2 h3{font:700 19px "Hind Siliguri";margin:8px 0 0;color:var(--g2)}
+.card2 .tag{font:400 13px/1.45 "Hind Siliguri";opacity:.8}
+.stat{display:flex;align-items:center;gap:8px;font:600 12px "Hind Siliguri";margin-top:5px}
+.stat span{width:54px}
+.stat i{flex:1;height:7px;border-radius:4px;background:#e1ebe5;position:relative;overflow:hidden}
+.stat i b{position:absolute;left:0;top:0;bottom:0;background:var(--g1);border-radius:4px}
+.zhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.zhead h3{margin:0}
+.mult{font:900 24px/1 "Lato",sans-serif;color:var(--g2);text-align:right;white-space:nowrap}
+.mult small{display:block;font:600 11px "Hind Siliguri";color:var(--ink);opacity:.7}
+.risk{display:flex;align-items:center;gap:4px;margin:6px 0 4px}
+.risk i{width:22px;height:8px;border-radius:4px;background:#e1ebe5}
+.risk i.on{background:var(--g1)} .risk.r3 i.on,.risk.r4 i.on{background:#e5c53a}
+.risk em{font:700 12px "Hind Siliguri";font-style:normal;margin-left:6px}
+.hot{background:var(--y);color:var(--ink);font:700 11px "Hind Siliguri";border-radius:6px;padding:1px 8px;display:inline-block;margin-top:6px}
+#zoneTag{font:700 11px "Hind Siliguri";color:var(--g2);text-align:right;margin-bottom:3px}
+@media (max-width:560px){
+  .cards{grid-template-columns:1fr;gap:10px}
+  #vehCards .card2{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;padding:8px 10px}
+  #vehCards .card2 h3{margin:0;font-size:17px}
+  h2{font-size:22px}
+}
+@media (max-height:520px){ .cards{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))} .card2 img{aspect-ratio:2/1} .card2 .tag{font-size:12px} }
 .nocoupon{background:rgba(255,255,255,.12);border-radius:14px;padding:14px;margin:6px 0 14px;font:400 15px "Hind Siliguri"}
 </style>
 </head>
@@ -154,6 +193,7 @@ h1{font:900 46px/1 "Lato",sans-serif;margin:18px 0 4px;letter-spacing:-1px}
   <div id="minimapWrap" class="card"><canvas id="minimap" width="236" height="236"></canvas></div>
   <div id="timer" class="card"><span id="timeTxt">০২:২০</span><small>সময় বাকি</small></div>
   <div id="stats" class="card">
+    <div id="zoneTag"></div>
     <div id="score"><small>স্কোর</small><span id="scoreTxt">০</span></div>
     <div id="parcels"><span></span><span></span><span></span></div>
     <div class="lbl"><span>পার্সেলের অবস্থা</span><span id="hpTxt">১০০%</span></div>
@@ -179,10 +219,9 @@ h1{font:900 46px/1 "Lato",sans-serif;margin:18px 0 4px;letter-spacing:-1px}
 <!-- touch controls -->
 <div id="touch">
   <div id="stickZone"><div id="stickBase"><em style="left:12px">‹</em><em style="right:12px">›</em><div id="stickKnob"></div></div></div>
-  <button class="pedal" id="back">Back</button>
-  <button class="pedal" id="brake">Brake</button>
+  <button class="pedal" id="boostBtn"><span>Boost</span></button>
+  <button class="pedal" id="brake">Brake<small>hold = Back</small></button>
   <button class="pedal" id="gas">Gas</button>
-  <button class="pedal" id="boostBtn">Boost</button>
 </div>
 
 <!-- start screen -->
@@ -201,13 +240,33 @@ h1{font:900 46px/1 "Lato",sans-serif;margin:18px 0 4px;letter-spacing:-1px}
     </svg>
     <div class="how">
       <b>কীভাবে খেলবেন:</b> MoveOn হাব থেকে ৩টি পার্সেল তুলে কাস্টমারদের কাছে পৌঁছে দিন। ধাক্কা লাগলে পার্সেল নষ্ট হয়, পার্সেল চোর থেকে সাবধান!<br>
-      <b>কম্পিউটারে:</b> W / ↑ = Gas, S / ↓ = Brake, R = Back, A D / ← → = স্টিয়ারিং, Space = Boost<br>
-      <b>মোবাইলে:</b> বাম পাশে যেকোনো জায়গায় ছুঁয়ে স্টিয়ারিং, ডান পাশে Gas, Brake, Back, Boost
+      <b>কম্পিউটারে:</b> W / ↑ = Gas, S / ↓ = Brake (ধরে রাখলে পেছনে যাবে), A D / ← → = স্টিয়ারিং, Space = Boost<br>
+      <b>মোবাইলে:</b> বাম পাশে যেকোনো জায়গায় ছুঁয়ে স্টিয়ারিং, ডান পাশে Gas, Brake (ধরে রাখলে Back) আর Boost
     </div>
     <button class="btn" id="playBtn">খেলা শুরু করুন</button>
     <div><button class="btn ghost" id="installBtn" hidden>অ্যাপ হিসেবে ইনস্টল করুন</button></div>
     <div id="iosHint" hidden style="font:400 13px 'Hind Siliguri';opacity:.85;margin-top:10px">iPhone-এ ইনস্টল করতে: নিচের Share বাটন চেপে "Add to Home Screen" দিন</div>
     <div id="loading">শহর তৈরি হচ্ছে...</div>
+  </div>
+</div>
+
+<!-- vehicle select -->
+<div class="screen" id="vehScreen">
+  <div class="panel wide">
+    <div class="step">ধাপ ১ / ২</div>
+    <h2>আপনার ডেলিভারি গাড়ি বাছাই করুন</h2>
+    <div class="cards" id="vehCards"></div>
+  </div>
+</div>
+
+<!-- zone select -->
+<div class="screen" id="zoneScreen">
+  <div class="panel wide">
+    <div class="step">ধাপ ২ / ২</div>
+    <h2>কোন জোনে ডেলিভারি দেবেন?</h2>
+    <div class="sub2">রিস্ক যত বেশি, পয়েন্টও তত বেশি</div>
+    <div class="cards" id="zoneCards"></div>
+    <button class="btn ghost" id="zoneBack">← গাড়ি বদলান</button>
   </div>
 </div>
 
@@ -220,6 +279,7 @@ h1{font:900 46px/1 "Lato",sans-serif;margin:18px 0 4px;letter-spacing:-1px}
     <div class="breakdown" id="breakdown"></div>
     <div id="couponArea"></div>
     <button class="btn" id="againBtn">আবার খেলুন</button>
+    <div><button class="btn ghost" id="sameBtn">একই গাড়ি আর জোনে আবার</button></div>
   </div>
 </div>
 
@@ -253,6 +313,7 @@ const CFG = window.GAME_CONFIG || {};
 const TIME_LIMIT = CFG.timeLimit || 140;
 const SC = Object.assign({perDelivery:1000,perSecondLeft:15,perHealth:10,perBox:150}, CFG.score||{});
 const CUSTOMER_NAMES = CFG.customers || ["গুলশান","উত্তরা","ধানমন্ডি"];
+const ZONES = (CFG.zones && CFG.zones.length) ? CFG.zones : [{name:"ধানমন্ডি", risk:2, label:"মাঝারি", mult:1, traffic:.6, trafficSpeed:1, puddles:8, thiefDelay:7, thiefSpeed:1, damage:1, note:"", customers:CUSTOMER_NAMES}];
 
 if (!CanvasRenderingContext2D.prototype.roundRect){
   CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r){ this.moveTo(x+r,y); this.arcTo(x+w,y,x+w,y+h,r); this.arcTo(x+w,y+h,x,y+h,r); this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath(); };
@@ -600,18 +661,186 @@ function makeVan(){
   return v;
 }
 
+/* ---- toy look (rounded, glossy) shared by every vehicle ---- */
+const GEO = {};
+function rbox(w,h,d,r){ // rounded box, cached
+  const key = 'rb'+[w,h,d,r].join('|'); if (GEO[key]) return GEO[key];
+  const b = Math.min(r*.6, d/2-.01, w/2-.02, h/2-.02), sw = w-2*b, sh = h-2*b, rc = Math.max(.001, Math.min(r*.5, sw/2-.001, sh/2-.001));
+  const s = new THREE.Shape();
+  s.moveTo(-sw/2+rc,-sh/2); s.lineTo(sw/2-rc,-sh/2); s.quadraticCurveTo(sw/2,-sh/2,sw/2,-sh/2+rc);
+  s.lineTo(sw/2,sh/2-rc); s.quadraticCurveTo(sw/2,sh/2,sw/2-rc,sh/2);
+  s.lineTo(-sw/2+rc,sh/2); s.quadraticCurveTo(-sw/2,sh/2,-sw/2,sh/2-rc);
+  s.lineTo(-sw/2,-sh/2+rc); s.quadraticCurveTo(-sw/2,-sh/2,-sw/2+rc,-sh/2);
+  const depth = Math.max(.01, d-2*b);
+  const g = new THREE.ExtrudeGeometry(s, {depth, bevelEnabled:true, bevelThickness:b, bevelSize:b, bevelSegments:3, curveSegments:4});
+  g.translate(0,0,-depth/2);
+  return GEO[key] = g;
+}
+function sph(r){ const k='sp'+r; return GEO[k] || (GEO[k] = new THREE.SphereGeometry(r,14,10)); }
+const PM = {};
+function pm(color, shin=45){ const k = color+'|'+shin; return PM[k] || (PM[k] = new THREE.MeshPhongMaterial({color, shininess:shin, specular: shin>80 ? 0x9a9a9a : 0x303030})); }
+const TOY = {green:0x12984F, dark:0x0F6B38, mint:0xD3F0DF, white:0xF7FAF8, chrome:0xDDE2E6, yellow:0xEDD864, ink:0x272727, glass:0x2f4650, card:0xc99a5b};
+// cartoon "eye" headlights; pupils can look around
+function eyes(parent, y, z, spread, size, look=0){
+  const out = [];
+  for (const s of [-1,1]){
+    const e = new THREE.Mesh(sph(size), pm(0xffffff,90)); e.scale.z = .55; e.position.set(s*spread, y, z); parent.add(e);
+    const p = new THREE.Mesh(sph(+(size*.46).toFixed(3)), pm(TOY.ink,90)); p.position.set(s*spread + look*size*.3, y - size*.08, z + size*.42);
+    p.userData.bx = p.position.x; parent.add(p); out.push(p);
+  }
+  return out;
+}
+function toyWheel(r, w=.42){
+  const g = new THREE.Group();
+  const k='tw'+r+'|'+w; const tg = GEO[k] || (GEO[k] = new THREE.CylinderGeometry(r,r,w,16));
+  const tire = new THREE.Mesh(tg, pm(TOY.ink,8)); tire.rotation.z = Math.PI/2; g.add(tire);
+  for (const s of [-1,1]){
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(r*.58,r*.58,.05,16), pm(TOY.chrome,120)); hub.rotation.z = Math.PI/2; hub.position.x = s*(w/2+.01); g.add(hub);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(r*.22,r*.22,.07,10), pm(TOY.green,60)); cap.rotation.z = Math.PI/2; cap.position.x = s*(w/2+.035); g.add(cap);
+    const spoke = new THREE.Mesh(new THREE.BoxGeometry(.06,r*1.0,.12), pm(TOY.ink,30)); spoke.position.x = s*(w/2+.03); g.add(spoke); // shows the wheel turning
+  }
+  return g;
+}
+function addToyWheel(v, x, z, r, w){ const wh = toyWheel(r, w); wh.position.set(x, r, z); v.add(wh); (v.userData.wheels ||= []).push(wh); wh.userData.r = r; return wh; }
+function canvasTex(w, h, draw){ const c = document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+const TEX = {};
+function roundelMat(){ // white "racing roundel" with the MoveOn mark (toy-bus style decal)
+  return TEX.roundel || (TEX.roundel = new THREE.MeshPhongMaterial({transparent:true, alphaTest:.5, shininess:40, map: canvasTex(256,256,(g)=>{
+    g.fillStyle='#fff'; g.beginPath(); g.arc(128,128,124,0,7); g.fill();
+    g.strokeStyle='#272727'; g.lineWidth=10; g.beginPath(); g.arc(128,128,116,0,7); g.stroke();
+    drawMark(g,128,128,170,'#ffffff','#12984F');
+  })}));
+}
+function tailgateMat(){
+  return TEX.tail || (TEX.tail = new THREE.MeshPhongMaterial({shininess:45, map: canvasTex(512,180,(g,w,h)=>{
+    g.fillStyle='#D3F0DF'; g.fillRect(0,0,w,h);
+    g.fillStyle='#12984F'; g.fillRect(0,40,w,92);
+    g.fillStyle='#272727'; g.fillRect(0,34,w,5); g.fillRect(0,133,w,5);
+    drawMark(g,128,86,78,'#ffffff');
+    g.fillStyle='#fff'; g.font='900 70px Lato'; g.textBaseline='middle'; g.fillText('MoveOn',178,90);
+    g.fillStyle='#0F6B38'; g.font='700 26px "Hind Siliguri", Lato'; g.textAlign='center'; g.fillText('ডেলিভারি',w/2,160);
+  })}));
+}
+function sideTextMat(){
+  return TEX.side || (TEX.side = new THREE.MeshPhongMaterial({shininess:45, map: canvasTex(512,112,(g,w,h)=>{
+    g.fillStyle='#D3F0DF'; g.fillRect(0,0,w,h);
+    g.fillStyle='#12984F'; g.font='900 64px Lato'; g.textBaseline='middle'; g.textAlign='center'; g.fillText('MoveOn',w/2,56);
+    g.fillStyle='#272727'; g.fillRect(0,h-8,w,8);
+  })}));
+}
+function flagMat(){ return TEX.flag || (TEX.flag = new THREE.MeshPhongMaterial({side:THREE.DoubleSide, shininess:20, map: canvasTex(128,80,(g,w,h)=>{ g.fillStyle='#12984F'; g.fillRect(0,0,w,h); drawMark(g,64,40,60,'#ffffff'); })})); }
+function antenna(parent, x, y, z){ // wobbly antenna with a MoveOn flag
+  const a = new THREE.Group(); a.position.set(x,y,z);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,1.3,6), pm(TOY.ink,60)); rod.position.y = .65; a.add(rod);
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(.55,.34), flagMat()); flag.position.set(0,1.12,-.29); flag.rotation.y = Math.PI/2; a.add(flag);
+  const ball = new THREE.Mesh(sph(.07), pm(TOY.yellow,80)); ball.position.y = 1.32; a.add(ball);
+  parent.add(a); return a;
+}
+function parcelsIn(body, spots){
+  return spots.map(([x,y,z,ry])=>{
+    const bx = new THREE.Mesh(rbox(.78,.62,.78,.08), pm(TOY.card,15)); bx.position.set(x,y,z); bx.rotation.y = ry||0; bx.visible = false; body.add(bx);
+    const tape = new THREE.Mesh(new THREE.BoxGeometry(.8,.1,.8), pm(TOY.green,30)); tape.position.y = .16; bx.add(tape);
+    return bx;
+  });
+}
+function bumper(body, z, w){ const b = new THREE.Mesh(rbox(w,.3,.34,.13), pm(TOY.chrome,120)); b.position.set(0,.72,z); body.add(b); }
+
+/* 1) MoveOn Pickup: open cargo bed behind a toy-bus style cab (two-tone, roof stripe, roundel) */
+function makePickup(){
+  const v = new THREE.Group(), body = new THREE.Group(); v.add(body);
+  const low = new THREE.Mesh(rbox(2.36,.82,5.1,.32), pm(TOY.green)); low.position.set(0,1.0,0); low.castShadow = true; body.add(low);
+  const cab = new THREE.Mesh(rbox(2.26,1.25,1.95,.45), pm(TOY.mint)); cab.position.set(0,1.88,1.0); cab.castShadow = true; body.add(cab);
+  const stripe = new THREE.Mesh(rbox(.64,.08,1.7,.03), pm(TOY.green)); stripe.position.set(0,2.51,1.0); body.add(stripe);
+  for (const s of [-1,1]){ const pin = new THREE.Mesh(new THREE.BoxGeometry(.05,.085,1.5), pm(TOY.ink)); pin.position.set(s*.37,2.51,1.0); body.add(pin); }
+  const ws = new THREE.Mesh(new THREE.BoxGeometry(1.86,.6,.06), pm(TOY.glass,110)); ws.position.set(0,2.02,1.99); ws.rotation.x = -.12; body.add(ws);
+  const rw = new THREE.Mesh(new THREE.BoxGeometry(1.7,.5,.06), pm(TOY.glass,110)); rw.position.set(0,2.05,.01); body.add(rw);
+  for (const s of [-1,1]){ const sg = new THREE.Mesh(new THREE.BoxGeometry(.06,.52,1.15), pm(TOY.glass,110)); sg.position.set(s*1.13,2.03,1.05); body.add(sg); }
+  const vee = new THREE.Mesh(new THREE.BoxGeometry(.9,.08,.04), pm(TOY.ink)); vee.position.set(0,1.42,2.57); body.add(vee);
+  v.userData.pupils = eyes(body, 1.16, 2.5, .78, .27);
+  const smile = new THREE.Mesh(rbox(.62,.11,.06,.05), pm(TOY.ink)); smile.position.set(0,.92,2.57); body.add(smile);
+  for (const s of [-1,1]){ const p = new THREE.Mesh(new THREE.PlaneGeometry(.78,.78), roundelMat()); p.position.set(s*1.19,1.08,1.05); p.rotation.y = s*Math.PI/2; body.add(p); }
+  // open cargo bed
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(2.1,.1,2.75), pm(0x7a5c3c,10)); floor.position.set(0,1.44,-1.25); body.add(floor);
+  for (const s of [-1,1]){
+    const plain = pm(TOY.mint), side = sideTextMat();
+    const mats = s>0 ? [side,plain,pm(TOY.green),plain,plain,plain] : [plain,side,pm(TOY.green),plain,plain,plain];
+    const w = new THREE.Mesh(new THREE.BoxGeometry(.14,.6,2.86), mats); w.position.set(s*1.11,1.73,-1.22); body.add(w);
+  }
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(2.36,.7,.14), [pm(TOY.mint),pm(TOY.mint),pm(TOY.green),pm(TOY.mint),pm(TOY.mint),tailgateMat()]); tail.position.set(0,1.66,-2.58); body.add(tail);
+  for (const s of [-1,1]){ const tl = new THREE.Mesh(rbox(.36,.24,.08,.06), pm(TOY.yellow,90)); tl.position.set(s*.86,1.02,-2.57); body.add(tl); }
+  bumper(body, 2.62, 2.5); bumper(body, -2.62, 2.5);
+  v.userData.parcels = parcelsIn(body, [[-.48,1.82,-.55,.2],[.46,1.82,-1.3,-.3],[-.3,1.82,-2.05,.5]]);
+  v.userData.antenna = antenna(body, .9, 2.45, .3);
+  for (const z of [1.62,-1.55]) for (const x of [-1.16,1.16]) addToyWheel(v, x, z, .56, .44);
+  v.userData.body = body;
+  return v;
+}
+/* 2) MoveOn Mini Bus: classic toy-bus shape, parcels on the roof rack */
+function makeMiniBus(){
+  const v = new THREE.Group(), body = new THREE.Group(); v.add(body);
+  const up = new THREE.Mesh(rbox(2.3,1.3,4.9,.6), pm(TOY.mint)); up.position.set(0,2.05,0); up.castShadow = true; body.add(up);
+  const lo = new THREE.Mesh(rbox(2.36,1.0,5.0,.36), pm(TOY.green)); lo.position.set(0,1.12,0); lo.castShadow = true; body.add(lo);
+  const stripe = new THREE.Mesh(rbox(.72,.08,4.3,.03), pm(TOY.green)); stripe.position.set(0,2.71,0); body.add(stripe);
+  for (const s of [-1,1]){ const pin = new THREE.Mesh(new THREE.BoxGeometry(.05,.085,4.1), pm(TOY.ink)); pin.position.set(s*.41,2.71,0); body.add(pin); }
+  for (const s of [-1,1]){ const vb = new THREE.Mesh(new THREE.BoxGeometry(.95,.16,.05), pm(TOY.green)); vb.position.set(s*.38,1.72,2.52); vb.rotation.z = s*.55; body.add(vb); }
+  for (const s of [-1,1]){
+    const ws = new THREE.Mesh(new THREE.BoxGeometry(.86,.58,.06), pm(TOY.glass,110)); ws.position.set(s*.47,2.22,2.43); body.add(ws);
+    for (const z of [1.25,.05,-1.15]){ const g = new THREE.Mesh(new THREE.BoxGeometry(.06,.56,.98), pm(TOY.glass,110)); g.position.set(s*1.16,2.2,z); body.add(g); }
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(.8,.8), roundelMat()); p.position.set(s*1.19,1.12,-.6); p.rotation.y = s*Math.PI/2; body.add(p);
+  }
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(2.0,.7), tailgateMat()); back.position.set(0,1.25,-2.53); back.rotation.y = Math.PI; body.add(back);
+  const bwin = new THREE.Mesh(new THREE.BoxGeometry(1.5,.5,.06), pm(TOY.glass,110)); bwin.position.set(0,2.22,-2.43); body.add(bwin);
+  v.userData.pupils = eyes(body, 1.3, 2.5, .72, .3);
+  const smile = new THREE.Mesh(rbox(.6,.1,.06,.05), pm(TOY.ink)); smile.position.set(0,.95,2.53); body.add(smile);
+  for (const s of [-1,1]){ const tl = new THREE.Mesh(rbox(.3,.3,.08,.08), pm(TOY.yellow,90)); tl.position.set(s*.95,1.2,-2.52); body.add(tl); }
+  bumper(body, 2.58, 2.5); bumper(body, -2.58, 2.5);
+  for (const s of [-1,1]){ const rail = new THREE.Mesh(new THREE.BoxGeometry(.07,.07,3.2), pm(TOY.ink,60)); rail.position.set(s*.85,2.95,-.2); body.add(rail); }
+  v.userData.parcels = parcelsIn(body, [[-.42,3.1,.6,.2],[.42,3.1,-.3,-.25],[-.2,3.1,-1.2,.45]]);
+  v.userData.antenna = antenna(body, -.95, 2.7, 1.6);
+  for (const z of [1.65,-1.65]) for (const x of [-1.18,1.18]) addToyWheel(v, x, z, .56, .44);
+  v.userData.body = body;
+  return v;
+}
+/* 3) MoveOn Tuk-Tuk: tiny three-wheeler with a parcel crate */
+function makeTukTuk(){
+  const v = new THREE.Group(), body = new THREE.Group(); v.add(body);
+  const base = new THREE.Mesh(rbox(1.7,.6,3.4,.28), pm(TOY.green)); base.position.set(0,.95,0); base.castShadow = true; body.add(base);
+  const cabin = new THREE.Mesh(rbox(1.6,.95,1.25,.45), pm(TOY.mint)); cabin.position.set(0,1.65,.95); cabin.castShadow = true; body.add(cabin);
+  const ws = new THREE.Mesh(new THREE.BoxGeometry(1.2,.5,.06), pm(TOY.glass,110)); ws.position.set(0,1.85,1.56); body.add(ws);
+  const roof = new THREE.Mesh(rbox(1.84,.14,2.2,.07), pm(TOY.green)); roof.position.set(0,2.5,.45); roof.castShadow = true; body.add(roof);
+  const rstripe = new THREE.Mesh(new THREE.BoxGeometry(.5,.03,2.1), pm(TOY.yellow,60)); rstripe.position.set(0,2.58,.45); body.add(rstripe);
+  for (const [x,z] of [[-.8,1.4],[.8,1.4],[-.8,-.5],[.8,-.5]]){ const pl = new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1.3,6), pm(TOY.chrome,120)); pl.position.set(x,1.85,z); body.add(pl); }
+  v.userData.pupils = eyes(body, 1.3, 1.62, .42, .23);
+  const smile = new THREE.Mesh(rbox(.42,.09,.06,.04), pm(TOY.ink)); smile.position.set(0,1.0,1.71); body.add(smile);
+  // parcel crate
+  const cf = new THREE.Mesh(new THREE.BoxGeometry(1.5,.08,1.4), pm(0x7a5c3c,10)); cf.position.set(0,1.3,-.95); body.add(cf);
+  for (const s of [-1,1]){ const w = new THREE.Mesh(new THREE.BoxGeometry(.1,.55,1.45), pm(TOY.mint)); w.position.set(s*.78,1.58,-.95); body.add(w);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(.5,.5), roundelMat()); p.position.set(s*.84,1.58,-.95); p.rotation.y = s*Math.PI/2; body.add(p); }
+  const cb = new THREE.Mesh(new THREE.BoxGeometry(1.66,.6,.1), [pm(TOY.mint),pm(TOY.mint),pm(TOY.green),pm(TOY.mint),pm(TOY.mint),tailgateMat()]); cb.position.set(0,1.58,-1.66); body.add(cb);
+  for (const s of [-1,1]){ const tl = new THREE.Mesh(rbox(.22,.2,.06,.05), pm(TOY.yellow,90)); tl.position.set(s*.62,.98,-1.71); body.add(tl); }
+  v.userData.parcels = parcelsIn(body, [[-.32,1.68,-.65,.2],[.33,1.68,-1.15,-.3],[0,2.28,-.9,.6]]);
+  v.userData.antenna = antenna(body, .75, 2.55, -.5);
+  addToyWheel(v, 0, 1.3, .44, .34);
+  for (const x of [-.9,.9]) addToyWheel(v, x, -1.05, .48, .36);
+  v.userData.body = body;
+  return v;
+}
+
+/* ---- traffic (also toy-like, with cartoon eyes) ---- */
 function makeCar(color){
-  const v = new THREE.Group(); const m = new THREE.MeshLambertMaterial({color});
-  const b = new THREE.Mesh(new THREE.BoxGeometry(2,.8,4), m); b.position.y=.8; b.castShadow = true; v.add(b);
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.7,.7,2), MAT.glass); top.position.set(0,1.5,-.2); v.add(top);
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(1.75,.12,1.8), m); roof.position.set(0,1.9,-.2); v.add(roof);
-  addWheels(v,.95,1.3,-1.3,.4);
+  const v = new THREE.Group(); const m = pm(color, 40);
+  const b = new THREE.Mesh(rbox(2,.85,4,.32), m); b.position.y=.82; b.castShadow = true; v.add(b);
+  const top = new THREE.Mesh(rbox(1.7,.72,2,.3), pm(TOY.glass,100)); top.position.set(0,1.52,-.2); v.add(top);
+  const roof = new THREE.Mesh(rbox(1.76,.14,1.8,.06), m); roof.position.set(0,1.92,-.2); v.add(roof);
+  eyes(v, .95, 1.98, .58, .2, (Math.random()-.5)*2);
+  addWheels(v,.95,1.3,-1.3,.42);
   return v;
 }
 function makeBus(){
   const v = new THREE.Group();
   const colors = [[0x3a78b5,0xf1ead8],[0x2f8f6a,0xf3f3f3],[0x7b5ea7,0xf1ead8]][Math.floor(Math.random()*3)];
-  const b = new THREE.Mesh(new THREE.BoxGeometry(2.5,2.6,9), new THREE.MeshLambertMaterial({color:colors[0]})); b.position.y=1.8; b.castShadow = true; v.add(b);
+  const b = new THREE.Mesh(rbox(2.5,2.6,9,.5), pm(colors[0],40)); b.position.y=1.8; b.castShadow = true; v.add(b);
+  eyes(v, 1.55, 4.48, .8, .3, (Math.random()-.5)*2);
   const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.55,.6,9.05), new THREE.MeshLambertMaterial({color:colors[1]})); stripe.position.y=1.4; v.add(stripe);
   const win = new THREE.Mesh(new THREE.BoxGeometry(2.56,.8,7.6), MAT.glass); win.position.set(0,2.4,-.3); v.add(win);
   addWheels(v,1.2,3,-3,.55);
@@ -622,6 +851,7 @@ function makeCNG(){
   const b = new THREE.Mesh(new THREE.BoxGeometry(1.4,1,2.4), new THREE.MeshLambertMaterial({color:0x2e9e4f})); b.position.y=.85; v.add(b);
   const cage = new THREE.Mesh(new THREE.BoxGeometry(1.45,.9,1.9), new THREE.MeshLambertMaterial({color:COL.ink, wireframe:true})); cage.position.set(0,1.8,-.15); v.add(cage);
   const top = new THREE.Mesh(new THREE.BoxGeometry(1.5,.1,2.2), new THREE.MeshLambertMaterial({color:0x2e9e4f})); top.position.set(0,2.27,-.1); v.add(top);
+  eyes(v, 1.05, 1.18, .38, .16, (Math.random()-.5)*2);
   const w1 = wheel(.32,.2); w1.position.set(0,.32,1.05); v.add(w1);
   const w2 = wheel(.32,.2); w2.position.set(-.6,.32,-.8); v.add(w2);
   const w3 = wheel(.32,.2); w3.position.set(.6,.32,-.8); v.add(w3);
@@ -653,11 +883,11 @@ function spawnTraffic(){
     {make:makeBus, len:9, wid:2.5, speed:9, w:1.5},
   ];
   const tw = TYPES.reduce((a,t)=>a+t.w,0);
-  for (let k=0;k<=N;k++) for (const axis of ['x','z']) for (let n=0;n<2;n++){
+  for (let k=0;k<=N;k++) for (const axis of ['x','z']) for (let n=0;n<4;n++){
     let r = Math.random()*tw, T = TYPES[0]; for (const t of TYPES){ if ((r-=t.w)<0){ T=t; break; } }
     const mesh = T.make(); scene.add(mesh);
     const dir = Math.random()<.5 ? 1 : -1;
-    traffic.push({mesh, axis, k, dir, s: rand(0,SIZE), base:T.speed*rand(.85,1.15), speed:T.speed, len:T.len, wid:T.wid, honk:0, bob:Math.random()*6});
+    traffic.push({mesh, axis, k, dir, s: rand(0,SIZE), base:T.speed*rand(.85,1.15), speed:T.speed, len:T.len, wid:T.wid, honk:0, bob:Math.random()*6, on:true});
   }
 }
 // left-hand traffic (Bangladesh): lane offset for direction
@@ -675,18 +905,18 @@ function spawnPickups(){
   for (let k=0;k<=N;k++) for (let i=0;i<N;i++){ spots.push(['z',k,blockMin(i)+B/2]); spots.push(['x',k,blockMin(i)+B/2]); }
   spots.sort(()=>Math.random()-.5);
   // puddles (waterlogging)
-  for (let n=0;n<10;n++){
+  for (let n=0;n<18;n++){
     const [ax,k,s] = spots[n];
     const off = rand(-3,3);
     const x = ax==='z' ? roadC(k)+off : s+rand(-8,8), z = ax==='z' ? s+rand(-8,8) : roadC(k)+off;
     if (Math.hypot(x-pickupPt.x, z-pickupPt.z) < 25) continue;
     const m = new THREE.Mesh(new THREE.CircleGeometry(1,20), new THREE.MeshLambertMaterial({color:0x7fb2c2, transparent:true, opacity:.8}));
     m.rotation.x = -Math.PI/2; m.scale.set(rand(3,4.5), rand(2.2,3.2), 1); m.position.set(x,.04,z); scene.add(m);
-    puddles.push({x,z,r:3.6});
+    puddles.push({x,z,r:3.6,mesh:m,on:true});
   }
   // MoveOn boxes to collect
   const bt = boxTex();
-  for (let n=10;n<24;n++){
+  for (let n=18;n<32;n++){
     const [ax,k,s] = spots[n];
     const x = ax==='z' ? roadC(k)+rand(-3,3) : s, z = ax==='z' ? s : roadC(k)+rand(-3,3);
     const m = new THREE.Mesh(new THREE.BoxGeometry(1.3,1.3,1.3), new THREE.MeshLambertMaterial({map:bt}));
@@ -723,7 +953,14 @@ function makeMarker(label, sub){
 }
 
 /* ================= PLAYER ================= */
-const van = makeVan(); scene.add(van);
+// selectable vehicles: speed / grip / toughness differ (tough < 1 = takes less damage)
+const VEHICLES = [
+  {name:'MoveOn পিকআপ',   tag:'খোলা ডালায় পার্সেল। সব দিকে ভালো।',     make:makePickup,  maxF:30, accel:22, turn:2.0, tough:1.0,  len:5.1, wid:2.4, fwd:.1,  stats:[3,3,3]},
+  {name:'MoveOn মিনি বাস', tag:'শক্তপোক্ত, ধাক্কায় কম ক্ষতি। একটু ধীর।', make:makeMiniBus, maxF:27, accel:19, turn:1.75, tough:.6,  len:5.0, wid:2.45, fwd:0,  stats:[2,2,5]},
+  {name:'MoveOn টুকটুক',   tag:'ছোট্ট আর চটপটে, দ্রুত মোড় নেয়। কিন্তু নাজুক।', make:makeTukTuk, maxF:32, accel:27, turn:2.6, tough:1.45, len:3.5, wid:1.8, fwd:0,  stats:[4,5,1]},
+];
+let V = VEHICLES[0], Z = ZONES[0], selV = 0, selZ = 0;
+let van = V.make(); scene.add(van);
 const arrow = new THREE.Group();
 {
   const m = new THREE.MeshBasicMaterial({color:COL.g3});
@@ -732,10 +969,12 @@ const arrow = new THREE.Group();
   arrow.scale.setScalar(.6);
   scene.add(arrow);
 }
-const thiefMesh = makeCar(0x3a3a3a);
-{ // thief: dark car, yellow headlights + bag on roof
-  const bag = new THREE.Mesh(new THREE.SphereGeometry(.6,8,6), new THREE.MeshLambertMaterial({color:0x5b4a3a})); bag.position.set(0,2.3,-.4); thiefMesh.add(bag);
-  for (const x of [-.6,.6]){ const hl = new THREE.Mesh(new THREE.BoxGeometry(.4,.2,.08), new THREE.MeshBasicMaterial({color:COL.y})); hl.position.set(x,.95,2.02); thiefMesh.add(hl); }
+const thiefMesh = makeCar(0x55576a);
+{ // thief: grey car wearing a bandit mask, sack of parcels on the roof
+  const mask = new THREE.Mesh(rbox(2.06,.5,.08,.04), pm(TOY.ink,30)); mask.position.set(0,.96,1.96); thiefMesh.add(mask);
+  for (const s of [-1,1]){ const tie = new THREE.Mesh(new THREE.BoxGeometry(.08,.12,.5), pm(TOY.ink,30)); tie.position.set(s*1.03,.98,1.7); tie.rotation.x = .5; thiefMesh.add(tie); }
+  const bag = new THREE.Mesh(new THREE.SphereGeometry(.6,10,8), pm(0x8a6a48,10)); bag.position.set(0,2.3,-.4); bag.scale.set(1,.85,1); thiefMesh.add(bag);
+  const knot = new THREE.Mesh(sph(.16), pm(0x8a6a48,10)); knot.position.set(0,2.85,-.4); thiefMesh.add(knot);
   const lab = labelSprite('পার্সেল চোর', null, '#272727'); lab.scale.set(3.6,1.13,1); lab.position.y = 3.3; thiefMesh.add(lab);
   scene.add(thiefMesh); thiefMesh.visible = false;
 }
@@ -751,6 +990,7 @@ function resetGame(){
   });
   van.userData.parcels.forEach(p=>p.visible=false);
   thiefMesh.visible = false;
+  $('zoneTag').textContent = `${Z.name} · পয়েন্ট ×${bn(Z.mult)}`;
   boxes.forEach(b=>{ b.alive=true; b.mesh.visible=true; });
   markers.pickup.visible = true;
   markers.cust.forEach(m=>m.visible=false);
@@ -781,7 +1021,7 @@ const touch = {steer:0, gas:false, brake:false, back:false, boost:false};
     base.classList.remove('free'); base.style.left = base.style.top = base.style.bottom = ''; };
   zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
   function move(e){ const dx = clamp(e.clientX-cx,-52,52); touch.steer = -dx/52; knob.style.transform = `translateX(${dx}px)`; }
-  for (const [elId, key] of [['gas','gas'],['brake','brake'],['back','back'],['boostBtn','boost']]){
+  for (const [elId, key] of [['gas','gas'],['brake','brake'],['boostBtn','boost']]){
     const el = document.getElementById(elId);
     el.addEventListener('pointerdown', e=>{ e.preventDefault(); touch[key]=true; el.classList.add('down'); try{ el.setPointerCapture(e.pointerId); }catch(_){} });
     const up = ()=>{ touch[key]=false; el.classList.remove('down'); };
@@ -794,8 +1034,8 @@ function readInput(){
   if (keys.KeyD||keys.ArrowRight) st -= 1;
   return {
     gas:   !!(keys.KeyW||keys.ArrowUp||touch.gas),
-    brake: !!(keys.KeyS||keys.ArrowDown||touch.brake),   // brake only stops
-    back:  !!(keys.KeyR||keys.KeyX||touch.back),          // separate reverse
+    brake: !!(keys.KeyS||keys.ArrowDown||touch.brake),   // brakes, and once stopped keeps going backwards
+    back:  !!(keys.KeyR||keys.KeyX||touch.back),          // straight reverse
     st: clamp(st,-1,1),
     boost: !!(keys.Space||keys.ShiftLeft||touch.boost)
   };
@@ -924,7 +1164,8 @@ function fmtTime(t){ t=Math.max(0,Math.ceil(t)); return bn(String(Math.floor(t/6
 function updateHUD(){
   $('timeTxt').textContent = fmtTime(G.time);
   $('timer').classList.toggle('low', G.time<20);
-  $('scoreTxt').textContent = bn(Math.round(G.score));
+  $('scoreTxt').textContent = bn(Math.round(G.score * Z.mult));
+  $('boostBtn').style.setProperty('--b', G.boost.toFixed(3));
   $('hpTxt').textContent = bn(Math.round(G.health))+'%';
   $('hpBar').firstElementChild.style.width = G.health+'%';
   $('boostBar').firstElementChild.style.width = (G.boost*100)+'%';
@@ -981,7 +1222,7 @@ function bodyCircles(x, z, h, len, wid, fwdOff){
   for (let i=0;i<n;i++){ const off = fwdOff - len/2 + r + i*((len-2*r)/(n-1)); out.push([x+fx*off, z+fz*off, r]); }
   return out;
 }
-const vanCircles = () => bodyCircles(G.x, G.z, G.h, 5.0, 2.4, .3);
+const vanCircles = () => bodyCircles(G.x, G.z, G.h, V.len, V.wid, V.fwd);
 function separate(A, B){ // deepest overlap of A out of B
   let best = null;
   for (const a of A) for (const b of B){
@@ -997,6 +1238,7 @@ function currentTarget(){
 }
 function damage(amount, why){
   if (G.phase!=='deliver' || G.inv>0 || amount<=0) return;
+  amount = Math.max(1, Math.round(amount * V.tough * (Z.damage ?? 1)));
   G.health = Math.max(0, G.health - amount); G.inv = .8;
   if (G.health<=0) endGame('broken');
 }
@@ -1034,7 +1276,7 @@ function updateThief(dt){
   const want = Math.atan2(tx-T.x, tz-T.z);
   let dh = want - T.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
   T.h += clamp(dh, -3*dt, 3*dt);
-  const maxS = T.stun>0 ? 4 : (dP>90 ? 34 : 26);
+  const maxS = T.stun>0 ? 4 : (dP>90 ? 34 : 26) * (Z.thiefSpeed ?? 1);
   T.speed += (maxS - T.speed) * Math.min(1, dt*1.2) * (Math.abs(dh)>1 ? .3 : 1);
   T.x += Math.sin(T.h)*T.speed*dt; T.z += Math.cos(T.h)*T.speed*dt;
   if (resolveBlocks(T, 1.6)){ T.speed *= .6; if (dP>=20){ T.node = nearestNode(T.x,T.z); } }
@@ -1078,13 +1320,13 @@ function update(dt){
 
   // --- player driving ---
   let inPuddle = false;
-  for (const p of puddles) if (Math.hypot(G.x-p.x, G.z-p.z) < p.r){ inPuddle = true; break; }
+  for (const p of puddles) if (p.on && Math.hypot(G.x-p.x, G.z-p.z) < p.r){ inPuddle = true; break; }
   const boosting = inp.boost && G.boost>0 && !inp.brake && !inp.back;
   if (boosting) G.boost = Math.max(0, G.boost - dt*.38); else G.boost = Math.min(1, G.boost + dt*.07);
-  const maxF = inPuddle ? 13 : (boosting ? 46 : 30), maxR = -10;
-  if (inp.brake) G.speed -= Math.sign(G.speed)*Math.min(Math.abs(G.speed), 48*dt);   // stop, never reverse
-  else if (inp.back) G.speed -= (G.speed>0 ? 42 : 14)*dt;                              // reverse
-  else if (inp.gas || boosting) G.speed += (G.speed<0 ? 40 : (boosting?34:22))*dt;
+  const maxF = inPuddle ? 13 : (boosting ? V.maxF+16 : V.maxF), maxR = -10;
+  if (inp.brake && G.speed > .6) G.speed = Math.max(0, G.speed - 48*dt);               // brake to a stop
+  else if (inp.brake || inp.back) G.speed -= (G.speed>0 ? 42 : 14)*dt;                 // stopped + still holding = go back
+  else if (inp.gas || boosting) G.speed += (G.speed<0 ? 40 : (boosting ? V.accel+12 : V.accel))*dt;
   else G.speed -= Math.sign(G.speed)*Math.min(Math.abs(G.speed), 9*dt);
   if (G.speed > maxF) G.speed = Math.max(maxF, G.speed - 50*dt);
   G.speed = clamp(G.speed, maxR, 48);
@@ -1092,7 +1334,7 @@ function update(dt){
 
   G.steer += (inp.st - G.steer) * Math.min(1, dt*9);
   const sp = Math.abs(G.speed);
-  const turn = G.steer * 2.0 * clamp(sp/8,0,1) * (1 - .4*clamp(sp/46,0,1)) * Math.sign(G.speed||1);
+  const turn = G.steer * V.turn * clamp(sp/8,0,1) * (1 - .4*clamp(sp/46,0,1)) * Math.sign(G.speed||1);
   G.h += turn*dt;
   G.x += Math.sin(G.h)*G.speed*dt; G.z += Math.cos(G.h)*G.speed*dt;
 
@@ -1112,6 +1354,7 @@ function update(dt){
   }
   // traffic: full-body collision (van and vehicle shapes never overlap)
   for (const t of traffic){
+    if (!t.on) continue;
     const tp = trafficPos(t);
     if (Math.abs(tp.x-G.x) > 14 || Math.abs(tp.z-G.z) > 14) continue;
     const tc = bodyCircles(tp.x, tp.z, tp.h, t.len, t.wid, 0);
@@ -1151,7 +1394,7 @@ function update(dt){
       markers.pickup.visible=false; markers.cust[0].visible=true;
       SFX.pickup(); burst(G.x,2,G.z,COL.g1,16,7);
       movo('pick',`৩টি পার্সেল নেওয়া হলো! এবার প্রথম কাস্টমার: ${customers[0].name}।`,1);
-      G.thief.spawnIn = 7;
+      G.thief.spawnIn = Z.thiefDelay ?? 7;
     } else {
       G.deliveries++; G.score += SC.perDelivery;
       van.userData.parcels[2-G.target].visible = false;
@@ -1173,7 +1416,11 @@ function update(dt){
   van.position.set(G.x,0,G.z); van.rotation.y = G.h;
   const body = van.userData.body;
   body.rotation.z = -G.steer * clamp(sp/30,0,1) * .07;
-  body.rotation.x = (inp.gas||boosting) ? -.03 : (inp.brake && sp>2) ? .04 : 0;
+  body.rotation.x = (inp.gas||boosting) ? -.03 : (inp.brake && G.speed>2) ? .05 : 0;
+  body.position.y = Math.abs(Math.sin(performance.now()/70)) * .05 * clamp(sp/25,0,1);   // toy bounce
+  if (van.userData.pupils) for (const p of van.userData.pupils) p.position.x = p.userData.bx + G.steer*.08;   // eyes look into the turn
+  if (van.userData.antenna){ const a = van.userData.antenna; a.rotation.x = clamp(-G.speed*.014,-.55,.35) + Math.sin(performance.now()/85)*.06*clamp(sp/15,0,1); a.rotation.z = G.steer*.3; }
+  if (van.userData.wheels) for (const w of van.userData.wheels) w.rotation.x += G.speed*dt / w.userData.r;
   van.visible = !(G.inv>0 && Math.floor(G.inv*12)%2===0 && G.phase==='deliver');
   if (tgt){
     arrow.visible = true;
@@ -1195,8 +1442,8 @@ function animateWorld(dt){
   const now = performance.now()/1000;
   // traffic
   for (const t of traffic){
-    let target = t.base;
-    if (state==='play'){
+    let target = t.base * (Z.trafficSpeed ?? 1);
+    if (state==='play' && t.on){
       const tp = trafficPos(t);
       const fx = Math.sin(tp.h), fz = Math.cos(tp.h);
       const ahead = (G.x-tp.x)*fx + (G.z-tp.z)*fz, lat = Math.abs((G.x-tp.x)*fz - (G.z-tp.z)*fx);
@@ -1207,7 +1454,8 @@ function animateWorld(dt){
     t.s += t.dir * t.speed * dt;
     if (t.s > SIZE+12) t.s = -12; if (t.s < -12) t.s = SIZE+12;
     const p = trafficPos(t);
-    t.mesh.position.set(p.x, Math.abs(Math.sin(now*8+t.bob))*.04, p.z); t.mesh.rotation.y = p.h;
+    t.mesh.position.set(p.x, Math.abs(Math.sin(now*8+t.bob))*.11, p.z); t.mesh.rotation.y = p.h;
+    t.mesh.scale.y = 1 + Math.sin(now*16+t.bob)*.025;
   }
   // boxes spin
   for (const b of boxes) if (b.alive){ b.mesh.rotation.y += dt*1.6; b.mesh.position.y = 1.4 + Math.sin(now*3 + b.x)*.25; }
@@ -1251,7 +1499,7 @@ function loop(){
 // test hook: open with ?test to step frames by hand from the console
 if (location.search.includes('test')) window.__game = {
   step(sec, inputKeys=[]){ inputKeys.forEach(k=>keys[k]=true); for (let t=0;t<sec;t+=1/30) tick(1/30); inputKeys.forEach(k=>keys[k]=false); return {x:G.x|0,z:G.z|0,phase:G.phase,target:G.target,time:G.time|0,score:G.score,health:G.health}; },
-  G, VOICES, traffic, trafficPos, bodyCircles, vanCircles, separate, voice: ()=> curVoice ? {src: curVoice.src.split('/').pop(), paused: curVoice.paused, t: +curVoice.currentTime.toFixed(2)} : null, teleport(x,z,h){ G.x=x; G.z=z; if(h!==undefined){G.h=h; camH=h;} }, pickupPt, customers
+  G, VOICES, traffic, VEHICLES, ZONES, sel(v,z){ selV=v; selZ=z; }, cur: ()=>({v:V.name, z:Z.name, mult:Z.mult}), van: ()=>van, startGame, showScreen, trafficPos, bodyCircles, vanCircles, separate, voice: ()=> curVoice ? {src: curVoice.src.split('/').pop(), paused: curVoice.paused, t: +curVoice.currentTime.toFixed(2)} : null, teleport(x,z,h){ G.x=x; G.z=z; if(h!==undefined){G.h=h; camH=h;} }, pickupPt, customers
 };
 // TEST-HOOK-END
 
@@ -1262,12 +1510,13 @@ function startGame(){
   try { window.focus(); } catch(e){}
   movoTimer = 0; movoEl.classList.remove('show'); objEl.classList.remove('away');   // so the keyboard works right away (also inside embeds)
   stopVoice();
+  applyVehicle(selV); applyZone(selZ);
   resetGame();
   state='play';
-  $('startScreen').classList.remove('on'); $('endScreen').classList.remove('on');
+  document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));
   $('hud').classList.add('on'); updateTouchUI();
   // clear any traffic parked on the start spot
-  for (const t of traffic){ const p = trafficPos(t); if (Math.hypot(p.x-G.x, p.z-G.z) < 22) t.s += t.dir * 45; }
+  for (const t of traffic){ if (!t.on) continue; const p = trafficPos(t); if (Math.hypot(p.x-G.x, p.z-G.z) < 22) t.s += t.dir * 45; }
   movo('hello','স্বাগতম! আমি MOVO। সবুজ তীর ধরে MoveOn হাবে চলুন, পার্সেল তুলে নিন।',1);
 }
 
@@ -1282,7 +1531,9 @@ function endGame(reason){
   if (AUD.eg) AUD.eg.gain.setTargetAtTime(0, AUD.ctx.currentTime, .1);
   const timeBonus = reason==='win' ? Math.round(G.time*SC.perSecondLeft) : 0;
   const hpBonus = reason==='win' ? Math.round(G.health*SC.perHealth) : 0;
-  const total = Math.round(G.score + timeBonus + hpBonus);
+  const base = Math.round(G.score + timeBonus + hpBonus);
+  const zoneBonus = Math.round(base * (Z.mult - 1));
+  const total = base + zoneBonus;
   const titles = {win:'সব ডেলিভারি সম্পন্ন!', time:'সময় শেষ!', broken:'পার্সেল নষ্ট হয়ে গেছে!'};
   const reasons = {win:'আপনি একজন সেরা MoveOn রাইডার।', time:`${bn(G.deliveries)}টি পার্সেল পৌঁছেছে।`, broken:'পরের বার একটু সাবধানে চালান।'};
   $('endTitle').textContent = titles[reason]; $('endReason').textContent = reasons[reason];
@@ -1291,6 +1542,7 @@ function endGame(reason){
     <div><span>MoveOn বক্স (${bn(G.boxes)}টি)</span><span>${bn(G.boxes*SC.perBox)}</span></div>
     <div><span>সময় বোনাস</span><span>${bn(timeBonus)}</span></div>
     <div><span>পার্সেলের অবস্থা বোনাস</span><span>${bn(hpBonus)}</span></div>
+    <div><span>জোন বোনাস (${Z.name} ×${bn(Z.mult)})</span><span>${bn(zoneBonus)}</span></div>
     <div class="total"><span>মোট স্কোর</span><span>${bn(total)}</span></div>`;
   const tier = (CFG.coupons||[]).find(c => total >= c.minScore);
   if (tier){
@@ -1315,14 +1567,73 @@ function endGame(reason){
 // on-screen controls: phones/tablets, and any narrow window (they also work with a mouse)
 function updateTouchUI(){ $('touch').classList.toggle('on', state==='play' && (isTouch || innerWidth < 760)); }
 addEventListener('resize', updateTouchUI);
-$('playBtn').addEventListener('click', startGame);
-$('againBtn').addEventListener('click', startGame);
+function showScreen(id){ document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on', e.id===id)); const el = $(id); if (el) el.scrollTop = 0; }
+function applyVehicle(i){
+  V = VEHICLES[i];
+  scene.remove(van); van = V.make(); scene.add(van);
+  van.userData.parcels.forEach(p=>p.visible=false);
+}
+// delivery spots per zone: ['v',k,i] = on vertical road k beside block row i, ['h',k,i] = on horizontal road k beside block column i
+const ZONE_SPOTS = [
+  [['v',4,2],['h',4,3],['v',2,4]],     // close to the hub
+  [['v',5,4],['h',1,6],['v',1,0]],
+  [['h',0,5],['v',6,1],['h',6,4]],
+  [['v',0,5],['h',6,0],['v',6,5]],     // far corners
+];
+function applyZone(i){
+  Z = ZONES[i];
+  const spots = ZONE_SPOTS[i % ZONE_SPOTS.length];
+  spots.forEach(([ax,k,b],n)=>{
+    const c = customers[n];
+    if (ax==='v'){ c.x = roadC(k); c.z = blockMin(b)+B/2; } else { c.x = blockMin(b)+B/2; c.z = roadC(k); }
+    c.name = (Z.customers && Z.customers[n]) || (Z.name + ' ' + bn(n+1));
+    const m = markers.cust[n]; m.position.set(c.x,0,c.z);
+    const old = m.userData.lab; m.remove(old); if (old.material.map) old.material.map.dispose(); old.material.dispose();
+    const lab = labelSprite(c.name, 'কাস্টমার '+bn(n+1)); lab.position.y = 9; m.add(lab); m.userData.lab = lab;
+  });
+  for (const t of traffic){ t.on = Math.random() < (Z.traffic ?? .7); t.mesh.visible = t.on; }
+  puddles.forEach((p,n)=>{ p.on = n < (Z.puddles ?? 8); p.mesh.visible = p.on; });
+}
+const statRow = (label, v) => `<div class="stat"><span>${label}</span><i><b style="width:${v*20}%"></b></i></div>`;
+function renderCards(){
+  $('vehCards').innerHTML = VEHICLES.map((v,i)=>`<button class="card2${i===selV?' sel':''}" data-i="${i}">
+    <img src="${v.img||''}" alt="${v.name}"><div><h3>${v.name}</h3><div class="tag">${v.tag}</div>
+    ${statRow('স্পিড',v.stats[0])}${statRow('কন্ট্রোল',v.stats[1])}${statRow('মজবুত',v.stats[2])}</div></button>`).join('');
+  $('zoneCards').innerHTML = ZONES.map((z,i)=>`<button class="card2${i===selZ?' sel':''}" data-i="${i}">
+    <div class="zhead"><h3>${z.name}</h3><div class="mult">×${bn(z.mult)}<small>পয়েন্ট</small></div></div>
+    <div class="risk r${z.risk}">${[1,2,3,4].map(k=>`<i class="${k<=z.risk?'on':''}"></i>`).join('')}<em>${z.label||''}</em></div>
+    <div class="tag">${z.note||''}</div>${z.risk>=4?'<span class="hot">সবচেয়ে বেশি রিস্ক, সবচেয়ে বেশি পয়েন্ট</span>':''}</button>`).join('');
+}
+$('vehCards').addEventListener('click', e=>{ const c = e.target.closest('.card2'); if (!c) return; selV = +c.dataset.i; renderCards(); showScreen('zoneScreen'); });
+$('zoneCards').addEventListener('click', e=>{ const c = e.target.closest('.card2'); if (!c) return; selZ = +c.dataset.i; renderCards(); startGame(); });
+$('zoneBack').addEventListener('click', ()=>showScreen('vehScreen'));
+$('playBtn').addEventListener('click', ()=>{ renderCards(); showScreen('vehScreen'); });
+$('againBtn').addEventListener('click', ()=>{ renderCards(); showScreen('vehScreen'); });
+$('sameBtn').addEventListener('click', startGame);
+// card pictures: each vehicle rendered once in a small offscreen view
+function makePreviews(){
+  try {
+    const r = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true});
+    r.setPixelRatio(1); r.setSize(480,300); r.outputColorSpace = THREE.SRGBColorSpace;
+    const sc = new THREE.Scene();
+    sc.add(new THREE.HemisphereLight(0xffffff, 0x9cc4a8, 1.5));
+    const d = new THREE.DirectionalLight(0xffffff, 1.7); d.position.set(6,10,8); sc.add(d);
+    const cam = new THREE.PerspectiveCamera(28, 480/300, .1, 200);
+    for (const v of VEHICLES){
+      const m = v.make(); m.userData.parcels.forEach(p=>p.visible=true); m.rotation.y = .12; sc.add(m);
+      const box = new THREE.Box3().setFromObject(m), c = box.getCenter(new THREE.Vector3()), L = box.getSize(new THREE.Vector3()).length();
+      cam.position.set(c.x + L*.92, c.y + L*.5, c.z + L*1.2); cam.lookAt(c.x, c.y-.1, c.z);
+      r.render(sc, cam); v.img = r.domElement.toDataURL('image/png'); sc.remove(m);
+    }
+    r.dispose(); r.forceContextLoss();
+  } catch(e){}
+}
 addEventListener('resize', ()=>{ camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 document.addEventListener('visibilitychange', ()=>{ if (!AUD.ctx) return; document.hidden ? AUD.ctx.suspend() : AUD.ctx.resume(); });
 
 /* ================= BOOT ================= */
 (async ()=>{
-  buildBlocks(); finishTrees(); spawnTraffic(); spawnPickups();
+  buildBlocks(); finishTrees(); spawnTraffic(); spawnPickups(); makePreviews(); renderCards();
   G.movoCd = {}; G.x = SIZE/2; G.z = SIZE/2; G.h = 0; G.speed = 0;
   $('loading').textContent = '';
   loop();

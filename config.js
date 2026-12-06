@@ -37,6 +37,25 @@ window.GAME_CONFIG = {
   // MOVO speaks the lines (Bangla voice clips in audio/movo/). false = text only
   movoVoice: true,
 
-  // ---------------- CUSTOMERS (area names) ----------------
-  customers: ["গুলশান", "উত্তরা", "ধানমন্ডি"]
+  // ---------------- ZONES ----------------
+  // The player picks a zone before the mission. Higher risk = more points.
+  //   mult        : score multiplier (risk reward)
+  //   risk        : 1-4, shown as bars on the card
+  //   traffic     : 0-1, how much of the traffic is on the road
+  //   trafficSpeed: traffic speed factor
+  //   puddles     : number of waterlogged spots (max 18)
+  //   thiefDelay  : seconds after pickup before the parcel thief comes
+  //   thiefSpeed  : thief speed factor (1 = normal)
+  //   damage      : crash damage factor
+  //   customers   : 3 delivery spots (names shown on the map)
+  zones: [
+    { name: "গুলশান",      risk: 1, label: "সহজ",          mult: 1.0,  traffic: 0.40, trafficSpeed: 0.9,  puddles: 3,  thiefDelay: 14, thiefSpeed: 0.80, damage: 0.8,
+      note: "চওড়া রাস্তা, জ্যাম কম। শুরু করার জন্য ভালো।", customers: ["গুলশান ১", "গুলশান ২", "বনানী"] },
+    { name: "ধানমন্ডি",    risk: 2, label: "মাঝারি",        mult: 1.25, traffic: 0.60, trafficSpeed: 1.0,  puddles: 7,  thiefDelay: 9,  thiefSpeed: 0.95, damage: 1.0,
+      note: "রিকশা আর গাড়ির ভিড়, মাঝে মাঝে পানি জমা।", customers: ["ধানমন্ডি ২৭", "জিগাতলা", "কলাবাগান"] },
+    { name: "মিরপুর",      risk: 3, label: "কঠিন",          mult: 1.5,  traffic: 0.85, trafficSpeed: 1.1,  puddles: 11, thiefDelay: 6,  thiefSpeed: 1.05, damage: 1.1,
+      note: "লম্বা পথ, প্রচুর বাস আর CNG। চোর তাড়াতাড়ি আসে।", customers: ["মিরপুর ১০", "কাজীপাড়া", "পল্লবী"] },
+    { name: "মোহাম্মদপুর", risk: 4, label: "সবচেয়ে বেশি রিস্ক", mult: 2.0,  traffic: 1.0,  trafficSpeed: 1.2,  puddles: 16, thiefDelay: 3,  thiefSpeed: 1.15, damage: 1.25,
+      note: "ভরা রাস্তা, অনেক জায়গায় পানি, চোর পিছু ছাড়ে না।", customers: ["আসাদ গেট", "শ্যামলী", "বছিলা"] }
+  ]
 };
