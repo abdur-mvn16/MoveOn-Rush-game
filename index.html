@@ -1990,9 +1990,9 @@ function makeMarker(label, sub){
 /* ================= PLAYER ================= */
 // selectable vehicles: speed / grip / toughness differ (tough < 1 = takes less damage)
 const VEHICLES = [
-  {name:'MoveOn পিকআপ',   tag:'খোলা ডালায় পার্সেল। সব দিকে ভালো।',     make:makePickup,  maxF:30, accel:22, turn:1.7, tough:1.0,  len:5.1, wid:2.4, fwd:.1,  stats:[3,3,3]},
-  {name:'MoveOn মিনি বাস', tag:'শক্তপোক্ত, ধাক্কায় কম ক্ষতি। একটু ধীর।', make:makeMiniBus, maxF:27, accel:19, turn:1.5, tough:.6,  len:5.0, wid:2.45, fwd:0,  stats:[2,2,5]},
-  {name:'MoveOn টুকটুক',   tag:'ছোট্ট আর চটপটে, দ্রুত মোড় নেয়। কিন্তু নাজুক।', make:makeTukTuk, maxF:32, accel:27, turn:2.2, tough:1.45, len:3.5, wid:1.8, fwd:0,  stats:[4,5,1]},
+  {name:'MoveOn পিকআপ',   tag:'খোলা ডালায় পার্সেল। সব দিকে ভালো।',     make:makePickup,  maxF:30, accel:22, turn:1.85, tough:1.0,  len:5.1, wid:2.4, fwd:.1,  stats:[3,3,3]},
+  {name:'MoveOn মিনি বাস', tag:'শক্তপোক্ত, ধাক্কায় কম ক্ষতি। একটু ধীর।', make:makeMiniBus, maxF:27, accel:19, turn:1.62, tough:.6,  len:5.0, wid:2.45, fwd:0,  stats:[2,2,5]},
+  {name:'MoveOn টুকটুক',   tag:'ছোট্ট আর চটপটে, দ্রুত মোড় নেয়। কিন্তু নাজুক।', make:makeTukTuk, maxF:32, accel:27, turn:2.4, tough:1.45, len:3.5, wid:1.8, fwd:0,  stats:[4,5,1]},
 ];
 let V = VEHICLES[0], Z = ZONES[0], selV = 0, selZ = 0;
 let van = V.make(); scene.add(van);
@@ -2163,15 +2163,15 @@ const touch = {steer:0, gas:false, brake:false, back:false, boost:false};
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
   }
 }
-// keyboard steering ramps in gently (full lock after ~0.35 s) and recentres a bit faster
+// keyboard steering ramps in gently (full lock after ~0.25 s) and recentres a bit faster
 let kbSt = 0;
 function readInput(dt){
   const kdt = Math.min(.1, dt);
   const want = ((keys.KeyA||keys.ArrowLeft) ? 1 : 0) - ((keys.KeyD||keys.ArrowRight) ? 1 : 0);
   if (want === 0) kbSt -= Math.sign(kbSt)*Math.min(Math.abs(kbSt), kdt*5);
-  else if (Math.sign(want) !== Math.sign(kbSt)) kbSt += want*kdt*(kbSt ? 6 : 3);   // counter-steer fast, start soft
-  else kbSt = clamp(kbSt + want*kdt*3, -1, 1);
-  let st = touch.steer + kbSt*(.5 + .5*Math.abs(kbSt));   // soft first half, full only when held
+  else if (Math.sign(want) !== Math.sign(kbSt)) kbSt += want*kdt*(kbSt ? 7 : 4.2);   // counter-steer fast, start soft
+  else kbSt = clamp(kbSt + want*kdt*4.2, -1, 1);
+  let st = touch.steer + kbSt*(.62 + .38*Math.abs(kbSt));   // soft first half, full only when held
   return {
     gas:   !!(keys.KeyW||keys.ArrowUp||touch.gas),
     brake: !!(keys.KeyS||keys.ArrowDown||touch.brake),   // brakes, and once stopped keeps going backwards
@@ -2948,9 +2948,9 @@ function update(dt){
     } else if (along > 3.5) b.hit = false;
   }
 
-  G.steer += (inp.st - G.steer) * Math.min(1, dt*7*(.5+.5*grip));
+  G.steer += (inp.st - G.steer) * Math.min(1, dt*8*(.5+.5*grip));
   const sp = Math.abs(G.speed);
-  const turn = G.steer * V.turn * (.75+.25*grip) * clamp(sp/8,0,1) * (1 - .5*clamp(sp/40,0,1)) * Math.sign(G.speed||1);
+  const turn = G.steer * V.turn * (.75+.25*grip) * clamp(sp/8,0,1) * (1 - .45*clamp(sp/42,0,1)) * Math.sign(G.speed||1);
   G.h += turn*dt;
   G.x += Math.sin(G.h)*G.speed*dt; G.z += Math.cos(G.h)*G.speed*dt;
 
