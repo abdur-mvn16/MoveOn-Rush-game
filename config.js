@@ -59,8 +59,19 @@ window.GAME_CONFIG = {
   // MOVO speaks the lines (Bangla voice clips in audio/movo/). false = text only
   movoVoice: true,
 
-  // ---------------- ZONES ----------------
-  // The player picks a zone before the mission. Higher risk = more points.
+  // ---------------- STORY MODE ----------------
+  // Story Mode plays the divisions below one after another (level 1 = first in the list).
+  // The coupon in Story Mode is given only after the LAST level, by the average score per level.
+  story: { couponByAverage: true },
+
+  // ---------------- LEADERBOARD ----------------
+  // How many names each leaderboard shows (Free Mode and Story Mode have their own boards)
+  leaderboardSize: 20,
+
+  // ---------------- DIVISIONS (বিভাগ) ----------------
+  // Free Mode: the player picks any division. Story Mode: they are played in THIS order.
+  //   en          : English name (shown small on the card)
+  //   tagline     : one line under the name
   //   mult        : score multiplier (risk reward)
   //   risk        : 1-4, shown as bars on the card
   //   traffic     : 0-1, how much of the traffic is on the road
@@ -70,25 +81,51 @@ window.GAME_CONFIG = {
   //   thiefSpeed  : thief speed factor (1 = normal)
   //   damage      : crash damage factor
   //   customers   : names of the 5 delivery customers (shown on the map)
-  //   theme       : the look AND road layout of the area:
-  //                 gulshan = straight grid + lake, dhanmondi = big lake in the middle + dead ends,
-  //                 mirpur = long avenues + stadium, mohammadpur = maze of alleys
+  //   theme       : the look AND road layout (dhaka, chattogram, sylhet, khulna, barishal, rajshahi, rangpur, mymensingh)
   //   thieves     : how many parcel thieves come (1-4), thiefGap = seconds between them
-  //   legDistance : (optional) delivery leg length for this zone, overrides the one above
+  //   legDistance : (optional) delivery leg length for this division, overrides the one above
   //   closures / medians / roadworks / bumps : closed streets, centre dividers,
   //                 kerb hazards (roadworks, parked rickshaws, carts), speed breakers
   zones: [
-    { name: "গুলশান",      risk: 1, label: "সহজ",          theme: "gulshan",     thieves: 1, thiefGap: 12, closures: 0, medians: 0, roadworks: 3,  bumps: 2,
-      mult: 1.0,  traffic: 0.40, trafficSpeed: 0.9,  puddles: 3,  thiefDelay: 14, thiefSpeed: 0.80, damage: 0.8,
-      note: "সোজা গ্রিড রাস্তা, গুলশান লেক, কাচের টাওয়ার। চোর ১টা। শুরু করার জন্য ভালো।", customers: ["গুলশান ১", "গুলশান ২", "বনানী", "বারিধারা", "নিকেতন"] },
-    { name: "ধানমন্ডি",    risk: 2, label: "মাঝারি",        theme: "dhanmondi",   thieves: 2, thiefGap: 12, closures: 0, medians: 3, roadworks: 7,  bumps: 4,
-      mult: 1.25, traffic: 0.60, trafficSpeed: 1.0,  puddles: 7,  thiefDelay: 9,  thiefSpeed: 0.95, damage: 1.0,
-      note: "মাঝখানে বড় লেক, ঘুরে যেতে হয়। কানাগলি, রিকশা, স্পিড ব্রেকার। চোর ২টা।", customers: ["ধানমন্ডি ২৭", "জিগাতলা", "কলাবাগান", "লালমাটিয়া", "শংকর"] },
-    { name: "মিরপুর",      risk: 3, label: "কঠিন",          theme: "mirpur",      thieves: 3, thiefGap: 10, closures: 1, medians: 6, roadworks: 11, bumps: 7,
-      mult: 1.5,  traffic: 0.85, trafficSpeed: 1.1,  puddles: 11, thiefDelay: 6,  thiefSpeed: 1.05, damage: 1.1,
-      note: "লম্বা এভিনিউ, বড় ব্লক, স্টেডিয়াম। বাস আর CNG, একটা রাস্তা বন্ধ। চোর ৩টা।", customers: ["মিরপুর ১০", "কাজীপাড়া", "পল্লবী", "শেওড়াপাড়া", "মিরপুর ১"] },
-    { name: "মোহাম্মদপুর", risk: 4, label: "সবচেয়ে বেশি রিস্ক", theme: "mohammadpur", thieves: 4, thiefGap: 9, legDistance: [380, 600],  closures: 2, medians: 9, roadworks: 16, bumps: 10,
-      mult: 2.0,  traffic: 1.0,  trafficSpeed: 1.2,  puddles: 16, thiefDelay: 3,  thiefSpeed: 1.15, damage: 1.25,
-      note: "গলির গোলকধাঁধা, কানাগলি, ঝুলন্ত তার, খোঁড়া রাস্তা, ২টা রাস্তা বন্ধ। চোর ৪টা!", customers: ["আসাদ গেট", "শ্যামলী", "বছিলা", "টাউন হল", "লালমাটিয়া"] }
+    { name: "ঢাকা", en: "Dhaka", tagline: "মেগাসিটি ও ব্যস্ত হাইওয়ে", risk: 1, label: "লেভেল ১", theme: "dhaka",
+      thieves: 1, thiefGap: 12, closures: 0, medians: 4, roadworks: 4, bumps: 2,
+      mult: 1.0, traffic: 0.75, trafficSpeed: 0.9, puddles: 4, thiefDelay: 14, thiefSpeed: 0.80, damage: 0.8,
+      note: "মেট্রোরেল, ফ্লাইওভার, গার্মেন্টস, টং দোকান আর বাস-রিকশার জ্যাম।",
+      customers: ["গুলশান", "মিরপুর ১০", "ধানমন্ডি", "উত্তরা", "মতিঝিল"] },
+    { name: "চট্টগ্রাম", en: "Chattogram", tagline: "পাহাড়ি আঁকাবাঁকা পথ ও সমুদ্রসৈকত", risk: 1, label: "লেভেল ২", theme: "chattogram",
+      thieves: 1, thiefGap: 12, closures: 0, medians: 2, roadworks: 5, bumps: 3,
+      mult: 1.1, traffic: 0.6, trafficSpeed: 0.95, puddles: 5, thiefDelay: 12, thiefSpeed: 0.85, damage: 0.9,
+      note: "একপাশে সবুজ পাহাড়, অন্যপাশে সমুদ্র। বন্দরে কনটেইনার ট্রাক।",
+      customers: ["আগ্রাবাদ", "পতেঙ্গা", "কক্সবাজার", "টেকনাফ", "রাঙামাটি"] },
+    { name: "সিলেট", en: "Sylhet", tagline: "চা বাগান ও পাথুরে নদীর পথ", risk: 2, label: "লেভেল ৩", theme: "sylhet",
+      thieves: 2, thiefGap: 12, closures: 0, medians: 2, roadworks: 8, bumps: 4,
+      mult: 1.2, traffic: 0.55, trafficSpeed: 1.0, puddles: 7, thiefDelay: 10, thiefSpeed: 0.9, damage: 0.95,
+      note: "টিলার মাঝে চা বাগান, পাথরবাহী ট্রাক, ভাঙা রাস্তা আর কুয়াশা।",
+      customers: ["জিন্দাবাজার", "জাফলং", "ভোলাগঞ্জ", "শ্রীমঙ্গল", "মৌলভীবাজার"] },
+    { name: "খুলনা", en: "Khulna", tagline: "সুন্দরবন ও চিংড়ি ঘেরের বাঁধ", risk: 2, label: "লেভেল ৪", theme: "khulna",
+      thieves: 2, thiefGap: 11, closures: 1, medians: 2, roadworks: 8, bumps: 5,
+      mult: 1.3, traffic: 0.6, trafficSpeed: 1.0, puddles: 9, thiefDelay: 9, thiefSpeed: 0.95, damage: 1.0,
+      note: "ইট বিছানো রাস্তা, চিংড়ি ঘের, ম্যানগ্রোভ জঙ্গল আর নদীতে ট্রলার।",
+      customers: ["খালিশপুর", "মোংলা", "বাগেরহাট", "সাতক্ষীরা", "যশোর"] },
+    { name: "বরিশাল", en: "Barishal", tagline: "নদীমাতৃক ও খাল-বিলের রাস্তা", risk: 3, label: "লেভেল ৫", theme: "barishal",
+      thieves: 2, thiefGap: 10, closures: 1, medians: 3, roadworks: 9, bumps: 8,
+      mult: 1.45, traffic: 0.65, trafficSpeed: 1.05, puddles: 12, thiefDelay: 8, thiefSpeed: 1.0, damage: 1.05,
+      note: "নদী-খাল, কালভার্ট, নারকেল-সুপারি বাগান আর ভাসমান পেয়ারা বাজার।",
+      customers: ["সদর রোড", "ঝালকাঠি", "পিরোজপুর", "ভোলা", "পটুয়াখালী"] },
+    { name: "রাজশাহী", en: "Rajshahi", tagline: "আমবাগান ও বরেন্দ্র ভূমি", risk: 3, label: "লেভেল ৬", theme: "rajshahi",
+      thieves: 3, thiefGap: 10, closures: 1, medians: 5, roadworks: 9, bumps: 6,
+      mult: 1.6, traffic: 0.75, trafficSpeed: 1.1, puddles: 8, thiefDelay: 6, thiefSpeed: 1.05, damage: 1.1,
+      note: "সোজা চওড়া রাস্তা, আমবাগান, লাল মাটি আর পদ্মার চর। চোর ৩টা।",
+      customers: ["সাহেব বাজার", "চাঁপাইনবাবগঞ্জ", "নওগাঁ", "বগুড়া", "পাবনা"] },
+    { name: "রংপুর", en: "Rangpur", tagline: "সমতল ভূমি ও তিস্তার চর", risk: 4, label: "লেভেল ৭", theme: "rangpur",
+      thieves: 3, thiefGap: 9, closures: 2, medians: 6, roadworks: 12, bumps: 8,
+      mult: 1.8, traffic: 0.85, trafficSpeed: 1.15, puddles: 12, thiefDelay: 4, thiefSpeed: 1.1, damage: 1.2,
+      note: "ধানক্ষেত, বাঁশঝাড়, ইউক্যালিপটাসের সারি আর ঘন কুয়াশা। চোর ৩টা।",
+      customers: ["জাহাজ কোম্পানি মোড়", "দিনাজপুর", "কুড়িগ্রাম", "লালমনিরহাট", "নীলফামারী"] },
+    { name: "ময়মনসিংহ", en: "Mymensingh", tagline: "হাওর, শালবন ও গারো পাহাড়", risk: 4, label: "লেভেল ৮", theme: "mymensingh",
+      thieves: 4, thiefGap: 9, closures: 2, medians: 8, roadworks: 14, bumps: 9,
+      mult: 2.0, traffic: 1.0, trafficSpeed: 1.2, puddles: 16, thiefDelay: 3, thiefSpeed: 1.15, damage: 1.25,
+      note: "শালবনের লাল মাটির রাস্তা, হাওরের পানি, গারো পাহাড়। চোর ৪টা!",
+      customers: ["চরপাড়া", "মধুপুর", "নেত্রকোনা", "শেরপুর", "জামালপুর"] }
   ]
 };

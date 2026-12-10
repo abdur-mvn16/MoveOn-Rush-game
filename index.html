@@ -212,6 +212,47 @@ h2{font:700 26px/1.2 "Hind Siliguri";margin:8px 0 2px}
 }
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
 .nocoupon{background:rgba(255,255,255,.12);border-radius:14px;padding:14px;margin:6px 0 14px;font:400 15px "Hind Siliguri"}
+/* name, modes, story levels, leaderboard */
+[hidden]{display:none!important}
+input{user-select:text;-webkit-user-select:text;touch-action:manipulation}
+.nameBox{margin:14px auto 12px;max-width:300px;text-align:left}
+.nameBox label{font:600 13px "Hind Siliguri";opacity:.9;display:block;margin:0 0 4px 8px}
+#nameIn{width:100%;border:0;border-radius:30px;padding:11px 18px;font:600 18px "Hind Siliguri";color:var(--ink);outline:none;box-shadow:inset 0 0 0 3px transparent}
+#nameIn:focus,#nameIn.err{box-shadow:inset 0 0 0 3px var(--y)}
+#nameErr{font:600 13px "Hind Siliguri";color:var(--y);margin:5px 0 0 8px;min-height:18px}
+.card2.mode{padding:16px 16px 18px}
+.card2.mode h3{font:900 24px "Lato",sans-serif;margin:0 0 4px}
+.card2.mode .ico{float:right;font:900 13px "Hind Siliguri";background:var(--g1);color:#fff;border-radius:20px;padding:3px 12px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.lv{background:#fff;color:var(--ink);border-radius:14px;padding:10px 12px;text-align:left;opacity:.5}
+.lv.done,.lv.cur{opacity:1}
+.lv.cur{box-shadow:0 0 0 4px var(--y)}
+.lv .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--g1);color:#fff;font:900 14px/26px "Lato";text-align:center;margin-right:6px;vertical-align:2px}
+.lv.locked .n{background:#9aa6a0}
+.lv h4{display:inline;font:700 17px "Hind Siliguri";color:var(--g2)}
+.lv .tg{font:400 12px/1.35 "Hind Siliguri";opacity:.8;margin-top:4px}
+.lv .st{font:700 12px "Hind Siliguri";margin-top:6px;color:var(--g2)}
+.lv.locked .st{color:var(--ink);opacity:.7}
+.storyBar{height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;margin:10px auto 0;max-width:360px}
+.storyBar i{display:block;height:100%;background:var(--y)}
+.tabs{display:inline-flex;background:rgba(255,255,255,.15);border-radius:30px;padding:4px;margin:10px 0 6px}
+.tabs button{border:0;background:none;color:#fff;font:700 15px "Hind Siliguri";padding:8px 18px;border-radius:24px;cursor:pointer}
+.tabs button.on{background:#fff;color:var(--g2)}
+.lbRow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:rgba(255,255,255,.12);border-radius:10px;padding:7px 12px;margin:5px 0;text-align:left;font:600 15px "Hind Siliguri"}
+.lbRow .rk{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);font:900 14px/28px "Lato";text-align:center}
+.lbRow.top .rk{background:var(--y);color:var(--ink)}
+.lbRow small{display:block;opacity:.75;font:400 12px "Hind Siliguri"}
+.lbRow .sc{font:900 18px "Lato"}
+.lbRow.me{background:#fff;color:var(--ink)}
+.lbRow.me .sc{color:var(--g2)}
+.lbEmpty{opacity:.85;margin:18px 0;font:400 15px "Hind Siliguri"}
+.lbNote{margin:8px 0 4px;font-size:13px;opacity:.75}
+.rank{font:700 15px "Hind Siliguri";margin:0 0 10px}
+.zen{font:700 12px "Lato";opacity:.55;margin-left:6px}
+.ztag{font:600 13px "Hind Siliguri";color:var(--g1);margin-top:2px}
+#endBtns .btn.ghost{margin:10px 4px 0}
+@media (max-width:560px){ .levels{grid-template-columns:1fr 1fr;gap:8px} .lv{padding:8px 9px} .lv h4{font-size:15px} .lv .n{width:22px;height:22px;font-size:12px;line-height:22px} .lv .tg{font-size:11px} }
+@media (max-height:520px){ .levels{grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0} .lv{padding:6px 8px} .lv .tg{display:none} .lv h4{font-size:14px} }
 </style>
 </head>
 <body>
@@ -285,7 +326,9 @@ h2{font:700 26px/1.2 "Hind Siliguri";margin:8px 0 2px}
       <b>কম্পিউটারে:</b> W / ↑ = Gas, S / ↓ = Brake (ধরে রাখলে পেছনে যাবে), A D / ← → = স্টিয়ারিং, Space = Boost<br>
       <b>মোবাইলে:</b> বাম পাশে যেকোনো জায়গায় ছুঁয়ে স্টিয়ারিং, ডান পাশে Gas, Brake, Back আর Boost
     </div>
+    <div class="nameBox"><label for="nameIn">আপনার নাম (লিডারবোর্ডে দেখাবে)</label><input id="nameIn" maxlength="16" placeholder="নাম লিখুন" autocomplete="nickname" enterkeyhint="go"><div id="nameErr"></div></div>
     <button class="btn" id="playBtn">খেলা শুরু করুন</button>
+    <div><button class="btn ghost" id="lbBtn">লিডারবোর্ড</button></div>
     <div><button class="btn ghost" id="installBtn" hidden>অ্যাপ হিসেবে ইনস্টল করুন</button></div>
     <div id="iosHint" hidden style="font:400 13px 'Hind Siliguri';opacity:.85;margin-top:10px">iPhone-এ ইনস্টল করতে: নিচের Share বাটন চেপে "Add to Home Screen" দিন</div>
     <div id="loading">শহর তৈরি হচ্ছে...</div>
@@ -295,9 +338,48 @@ h2{font:700 26px/1.2 "Hind Siliguri";margin:8px 0 2px}
 <!-- vehicle select -->
 <div class="screen" id="vehScreen">
   <div class="panel wide">
-    <div class="step">ধাপ ১ / ২</div>
+    <div class="step" id="vehStep">ধাপ ১ / ২</div>
     <h2>আপনার ডেলিভারি গাড়ি বাছাই করুন</h2>
     <div class="cards" id="vehCards"></div>
+    <button class="btn ghost" id="vehBack">← মোড বদলান</button>
+  </div>
+</div>
+
+<!-- mode select -->
+<div class="screen" id="modeScreen">
+  <div class="panel wide">
+    <div class="step" id="helloName"></div>
+    <h2>কোন মোডে খেলবেন?</h2>
+    <div class="cards">
+      <button class="card2 mode" data-m="free"><span class="ico">যেকোনো বিভাগ</span><h3>Free Mode</h3><div class="tag">৮টি বিভাগের মধ্যে নিজের পছন্দের বিভাগ বেছে নিয়ে খেলুন। প্রতিটি খেলায় কুপন জেতার সুযোগ।</div></button>
+      <button class="card2 mode" data-m="story"><span class="ico">৮ লেভেল</span><h3>Story Mode</h3><div class="tag">ঢাকা থেকে শুরু করে একটার পর একটা বিভাগ। একটা লেভেল পার হলে পরের বিভাগ খুলবে। ৮টাই পার করলে আপনি জিতবেন!</div><div class="ztag" id="storyProg"></div></button>
+    </div>
+    <button class="btn ghost" id="modeLb">লিডারবোর্ড</button>
+    <button class="btn ghost" id="modeBack">← নাম বদলান</button>
+  </div>
+</div>
+
+<!-- story mode: level map -->
+<div class="screen" id="storyScreen">
+  <div class="panel wide">
+    <div class="step">Story Mode</div>
+    <h2>৮ বিভাগের ডেলিভারি সফর</h2>
+    <div class="sub2" id="storySub"></div>
+    <div class="storyBar"><i id="storyBarFill" style="width:0"></i></div>
+    <div class="levels" id="levels"></div>
+    <button class="btn" id="storyPlay"></button>
+    <div><button class="btn ghost" id="storyLb">লিডারবোর্ড</button><button class="btn ghost" id="storyReset">নতুন করে শুরু</button><button class="btn ghost" id="storyBack">← গাড়ি বদলান</button></div>
+  </div>
+</div>
+
+<!-- leaderboard -->
+<div class="screen" id="lbScreen">
+  <div class="panel">
+    <h2>লিডারবোর্ড</h2>
+    <div class="tabs" id="lbTabs"><button data-t="free" class="on">Free Mode</button><button data-t="story">Story Mode</button></div>
+    <div id="lbList"></div>
+    <div class="sub2 lbNote">এই ডিভাইসে খেলা স্কোরগুলো দেখানো হচ্ছে</div>
+    <button class="btn ghost" id="lbBack">← ফিরে যান</button>
   </div>
 </div>
 
@@ -305,7 +387,7 @@ h2{font:700 26px/1.2 "Hind Siliguri";margin:8px 0 2px}
 <div class="screen" id="zoneScreen">
   <div class="panel wide">
     <div class="step">ধাপ ২ / ২</div>
-    <h2>কোন জোনে ডেলিভারি দেবেন?</h2>
+    <h2>কোন বিভাগে ডেলিভারি দেবেন?</h2>
     <div class="sub2">রিস্ক যত বেশি, পয়েন্টও তত বেশি</div>
     <div class="cards" id="zoneCards"></div>
     <button class="btn ghost" id="zoneBack">← গাড়ি বদলান</button>
@@ -319,9 +401,9 @@ h2{font:700 26px/1.2 "Hind Siliguri";margin:8px 0 2px}
     <div id="endTitle"></div>
     <div id="endReason"></div>
     <div class="breakdown" id="breakdown"></div>
+    <div class="rank" id="rankTxt"></div>
     <div id="couponArea"></div>
-    <button class="btn" id="againBtn">আবার খেলুন</button>
-    <div><button class="btn ghost" id="sameBtn">একই গাড়ি আর জোনে আবার</button></div>
+    <div id="endBtns"></div>
   </div>
 </div>
 
@@ -560,8 +642,91 @@ const THEMES = {
     parks:[[6,1]], ponds:[], landmark:null, wires:true,
     layout:'maze', mazeCut:34, supers:[], tinRoofs:.55,
     mix:{car:.6, rickshaw:1.8, cng:1.4, bus:.9}, label:'গলির গোলকধাঁধা: কানাগলি, ঝুলন্ত তার, রিকশা' },
+
+  /* ---- the 8 divisions (বিভাগ) ----
+     blocks   : share of city blocks that are not houses (field, maize, orchard, tea, gher, forest, palmgrove, bamboo, factory)
+     tree     : kind of street tree (round, palm, tall, mango); palms = share of palms among them
+     backdrop : what is outside the boundary wall (hills / towers / forest on sides n,s,e,w; sea or river water; sand) */
+  dhaka: { key:'dhaka',
+    sky:['#9cc3d8','#d9e2dc','#ecdcc0'], fog:0xe4d9c4, fogNear:75, fogFar:240,
+    hemi:[0xfff1dc,0x5d6652,1.05], sun:[0xffdcab,1.7], asphalt:0x4b4e52, walk:0xd2c9b6, grass:0x72b05a, outskirts:0x8e9a84,
+    facades:[['#f2d5a0','#5a6670'],['#d9d9d4','#4f5a63'],['#f0cdbc','#5c5560'],['#cfd6dc','#41505c'],['#f4e7b5','#5d6058'],['#e3d3ee','#55506a'],['#c9e3e6','#4a5f66']],
+    glassTints:[['#4f8fb3','#2b5f80'],['#6b93b9','#34587e']], glass:.3,
+    hBig:26, hSmall:15, hSteps:8, merge:[.18,.42], dense:.25, trees:.35, signProb:1, signs:[0xEDD864,0x3a78b5,0x58BF87,0xf0a830,0x7b5ea7,0xffffff,0x12984F],
+    parks:[[6,1]], ponds:[], layout:'avenues', supers:[{i0:1,j0:5,i1:2,j1:6,type:'stadium'}],
+    blocks:{factory:.14}, metro:{k:6}, flyover:{l:1, i0:1, i1:6}, tongs:true,
+    backdrop:{towers:['n','s','e','w']},
+    mix:{car:1.3, rickshaw:1.3, cng:1.2, bus:1.9, truck:.3}, label:'মেগাসিটি: মেট্রোরেল, ফ্লাইওভার, গার্মেন্টস আর জ্যাম' },
+  chattogram: { key:'chattogram',
+    sky:['#5fb2e2','#c3e3ee','#e4efe9'], fog:0xdcebe6, fogNear:95, fogFar:300,
+    hemi:[0xf4fbff,0x55684a,1.08], sun:[0xfff1d6,1.75], asphalt:0x4e5256, walk:0xd8d2c0, grass:0x5fae4f, outskirts:0x5f9a4c,
+    facades:[['#eef1f3','#3d6f8c'],['#f1ead8','#6b7b82'],['#e8cbb0','#5a4f4a'],['#d9e8e2','#4a6266'],['#f3dfc4','#5c6a70']],
+    hBig:16, hSmall:9, hSteps:5, merge:[.2,.45], dense:.1, trees:.75, signProb:.8, signs:SIGN_COLS,
+    parks:[[1,1]], ponds:[], layout:'maze', mazeCut:14,
+    supers:[{i0:6,j0:0,i1:7,j1:2,type:'port'},{i0:0,j0:5,i1:1,j1:6,type:'hill'}],
+    blocks:{forest:.12}, tree:'round',
+    backdrop:{hills:['w','n','s'], hillCol:0x4f8f45, sea:'e'},
+    mix:{car:1, rickshaw:.5, cng:.8, bus:.7, truck:1.8}, label:'পাহাড়ি পথ, মেরিন ড্রাইভ আর বন্দরের কনটেইনার' },
+  sylhet: { key:'sylhet',
+    sky:['#8fb8cc','#d3e2dd','#e6ece6'], fog:0xdfe8e4, fogNear:55, fogFar:215,
+    hemi:[0xf2f8f4,0x4f6a48,1.05], sun:[0xfff0d6,1.55], asphalt:0x53575a, walk:0xcfc8b4, grass:0x5fa94f, outskirts:0x5a9c4c,
+    facades:[['#eef0ea','#4b6670'],['#e3e9dc','#4f6260'],['#f1ead8','#5b6d78'],['#dfe6e8','#476068']],
+    hBig:12, hSmall:8, hSteps:4, merge:[.2,.5], dense:0, trees:.9, signProb:.7, signs:[0xffffff,0x12984F,0xEDD864,0x3a78b5],
+    parks:[], ponds:[], layout:'grid', cut:['z2_6','x7_2','z7_1','x2_7'],
+    supers:[{i0:5,j0:5,i1:7,j1:6,type:'river', rocks:true}],
+    blocks:{tea:.5}, tree:'round',
+    backdrop:{hills:['n','s','e','w'], hillCol:0x3f8a4a},
+    mix:{car:.8, rickshaw:.8, cng:1.2, bus:.5, truck:1.4}, label:'চা বাগান, টিলা, পাথুরে নদী আর হালকা কুয়াশা' },
+  khulna: { key:'khulna',
+    sky:['#86bfd6','#d0e4dd','#e9e3cc'], fog:0xdfe6da, fogNear:80, fogFar:260,
+    hemi:[0xfff3e0,0x55684a,1.05], sun:[0xffe6b8,1.7], asphalt:0x7a5748, walk:0xcdbf9f, grass:0x62a650, outskirts:0x4f7f45,
+    facades:[['#efe3c8','#5b6d78'],['#e8cbb0','#5a4f4a'],['#d9c9ad','#4b5961'],['#e6c9a8','#4d5c66']],
+    hBig:12, hSmall:8, hSteps:4, merge:[.2,.5], dense:.1, trees:.75, signProb:.8, signs:SIGN_COLS,
+    parks:[], ponds:[], layout:'grid', cut:['x2_5','z6_2','x6_6'],
+    supers:[{i0:0,j0:6,i1:3,j1:7,type:'river', trawlers:true}],
+    blocks:{gher:.33, forest:.16}, tree:'palm', palms:.4, forestKind:'mangrove',
+    backdrop:{forest:['s','w'], water:'e'},
+    mix:{car:.6, rickshaw:1.4, cng:1.2, bus:.5, truck:.5}, label:'চিংড়ি ঘের, সুন্দরবন আর ইট বিছানো রাস্তা' },
+  barishal: { key:'barishal',
+    sky:['#7fc0dc','#cfe7e2','#e9ecd8'], fog:0xdbe9e2, fogNear:80, fogFar:260,
+    hemi:[0xf4fbf2,0x4f6a48,1.05], sun:[0xfff0d0,1.7], asphalt:0x55585b, walk:0xd3cbb5, grass:0x58ad48, outskirts:0x6fae52,
+    facades:[['#f1ead8','#6b7b82'],['#e8d9c0','#5a5a52'],['#dfe8e2','#4a6266'],['#efe3c8','#5b6d78']],
+    hBig:11, hSmall:7, hSteps:4, merge:[.2,.5], dense:0, trees:.85, signProb:.7, signs:SIGN_COLS,
+    parks:[], ponds:[], layout:'grid', cut:['z5_3','x6_2'],
+    supers:[{i0:0,j0:1,i1:2,j1:1,type:'river', market:true},{i0:5,j0:5,i1:7,j1:6,type:'river', trawlers:true}],
+    blocks:{field:.28, palmgrove:.2}, tree:'palm', palms:.75,
+    backdrop:{water:'s', fields:true},
+    mix:{car:.5, rickshaw:1.5, cng:1.2, bus:.4, truck:.3}, label:'নদী-খাল, নারকেল-সুপারি বাগান আর ভাসমান পেয়ারা বাজার' },
+  rajshahi: { key:'rajshahi',
+    sky:['#8ec6e6','#dbe8e6','#f1e3c4'], fog:0xefe2c8, fogNear:100, fogFar:330,
+    hemi:[0xfff4e0,0x6a5a48,1.08], sun:[0xffe2b0,1.85], asphalt:0x55575a, walk:0xc48a64, grass:0x7cae55, outskirts:0xb7966a,
+    facades:[['#c99a6e','#4a3b30'],['#d8b48a','#4d4036'],['#e8d6b4','#5a4c40'],['#bf8f63','#3f342c'],['#f0e4cc','#5b6d78']],
+    hBig:10, hSmall:7, hSteps:3, merge:[.3,.6], dense:0, trees:.8, signProb:.6, signs:[0xffffff,0x12984F,0xEDD864,0xf0a830],
+    parks:[[1,6]], ponds:[[1,6]], layout:'grid',
+    supers:[], blocks:{orchard:.4}, tree:'mango',
+    backdrop:{sand:'s', water:'s'},
+    mix:{car:.8, rickshaw:1.2, cng:1, bus:.7, truck:.4}, label:'আমবাগান, লাল মাটি, মাটির দোতলা ঘর আর পদ্মার চর' },
+  rangpur: { key:'rangpur',
+    sky:['#b9c9d2','#dde3e2','#e9e8e0'], fog:0xe2e5e2, fogNear:38, fogFar:175,
+    hemi:[0xf2f4f2,0x5d6652,1.0], sun:[0xfff2dc,1.35], asphalt:0x56595c, walk:0xc9b593, grass:0x6fae55, outskirts:0x86ad5f,
+    facades:[['#efe8d8','#5b6d78'],['#e0d6c0','#4f5658'],['#d9c9ad','#4b5961'],['#e8e0cc','#5a5448']],
+    hBig:9, hSmall:7, hSteps:3, merge:[.25,.55], dense:0, trees:.95, signProb:.6, signs:SIGN_COLS,
+    parks:[], ponds:[], layout:'grid', supers:[],
+    blocks:{field:.36, maize:.16, bamboo:.12}, tree:'tall',
+    backdrop:{fields:true, sand:'n'},
+    mix:{car:.6, rickshaw:1.2, cng:1, bus:.9, truck:.5}, label:'দিগন্তজোড়া ধানক্ষেত, বাঁশঝাড়, ইউক্যালিপটাস আর ঘন কুয়াশা' },
+  mymensingh: { key:'mymensingh',
+    sky:['#8cc0dc','#d4e6e0','#eadfc6'], fog:0xdfe5dc, fogNear:80, fogFar:270,
+    hemi:[0xfff3e0,0x55684a,1.05], sun:[0xffe6b8,1.7], asphalt:0x55585b, walk:0xb9845f, grass:0x62a650, outskirts:0x6f9f55,
+    facades:[['#efe3c8','#5b6d78'],['#e6c9a8','#4d5c66'],['#d9c9ad','#4b5961'],['#e8d6b4','#5a4c40']],
+    hBig:11, hSmall:8, hSteps:4, merge:[.2,.5], dense:0, trees:.8, signProb:.7, signs:SIGN_COLS,
+    parks:[], ponds:[], layout:'grid', cut:['x2_1','z2_6'],
+    supers:[{i0:5,j0:4,i1:7,j1:7,type:'river', haor:true}],
+    blocks:{forest:.34, field:.12}, tree:'tall', forestKind:'sal',
+    backdrop:{hills:['n'], hillCol:0x4a8a48, water:'e', forest:['w']},
+    mix:{car:.6, rickshaw:1.3, cng:1.2, bus:.6, truck:.4}, label:'মধুপুরের শালবন, হাওরের পানি আর গারো পাহাড়' },
 };
-const THEME_ORDER = ['gulshan','dhanmondi','mirpur','mohammadpur'];
+const THEME_ORDER = ['dhaka','chattogram','sylhet','khulna','barishal','rajshahi','rangpur','mymensingh'];
 let TH = THEMES.dhanmondi;
 
 /* ---- billboard textures (MoveOn ads on rooftops) ---- */
@@ -698,7 +863,9 @@ function buildBlocks(T){
     if (inSuper(i,j)) continue;   // part of a lake park / stadium
     mgAdd(new THREE.BoxGeometry(B, .45, B), MAT.walk, x0+B/2, .22, z0+B/2, 0, false);   // sidewalk / curb
     if (i===HUB.i && j===HUB.j){ buildHub(x0, z0); continue; }
-    if (isPark(i,j)){ buildPark(x0, z0, isPond(i,j)); continue; }
+    if (isPark(i,j)){ buildPark(x0, z0, isPond(i,j)); BLOCK_KIND[i+','+j] = isPond(i,j) ? 'pond' : 'park'; continue; }
+    const kind = blockKind(T, i, j);
+    if (kind !== 'town'){ BLOCK_KIND[i+','+j] = kind; buildSpecialBlock(T, kind, x0, z0); continue; }
 
     // lots: 1 big, 3, 4 or (crowded zones) 9 small houses
     const lots = [];
@@ -716,6 +883,7 @@ function buildBlocks(T){
       if (isGlass) h += 10 + Math.floor(srand()*4)*4;
       const cx = x0+lx+lw/2, cz = z0+lz+ld/2;
       house(T, fac, signs, cx, cz, w, d, h, isGlass);
+      if (T.tongs && lw > 12 && srand() < .45) tongShop(cx + (srand()-.5)*(w-4), lz < 10 ? z0+1.1 : z0+B-1.1);
       // rooftop billboard
       if (h > 26 && adN < 9 && srand() < .55){
         const ad = ads[adN % ads.length]; adN++;
@@ -734,9 +902,84 @@ function buildBlocks(T){
       }
     }
     // street trees on sidewalk corners
-    for (const [tx,tz] of [[1,1],[B-1,1],[1,B-1],[B-1,B-1]]) if (srand()<T.trees) treeAt(x0+tx, z0+tz, .8);
-    if (T.trees > .8) for (const [tx,tz] of [[B/2,1],[B/2,B-1],[1,B/2],[B-1,B/2]]) if (srand()<.6) treeAt(x0+tx, z0+tz, .75);
+    for (const [tx,tz] of [[1,1],[B-1,1],[1,B-1],[B-1,B-1]]) if (srand()<T.trees) treeAt(x0+tx, z0+tz, .8, streetTree(T));
+    if (T.trees > .8) for (const [tx,tz] of [[B/2,1],[B/2,B-1],[1,B/2],[B-1,B/2]]) if (srand()<.6) treeAt(x0+tx, z0+tz, .75, streetTree(T));
   }
+}
+function streetTree(T){ return (T.palms && srand() < T.palms) ? 'palm' : (T.tree || 'round'); }
+
+/* ---- division blocks that are not houses: fields, tea gardens, shrimp ponds, orchards, forests, factories ---- */
+const BLOCK_KIND = {};   // 'i,j' -> kind (for the minimap)
+function blockKind(T, i, j){
+  const b = T.blocks; if (!b) return 'town';
+  if (Math.abs(i-HUB.i) + Math.abs(j-HUB.j) <= 1) return 'town';   // houses around the hub
+  let r = srand();
+  for (const k in b){ if ((r -= b[k]) < 0) return k; }
+  return 'town';
+}
+function fieldTex(a, b, rows=10, dots){
+  const key = 'field'+a+b+rows+(dots||''); if (TEX[key]) return TEX[key];
+  return TEX[key] = canvasTex(128,128,(g,w,h)=>{
+    g.fillStyle = a; g.fillRect(0,0,w,h);
+    g.fillStyle = b; for (let r=0;r<rows;r++) g.fillRect(0, r*h/rows, w, h/rows*.42);
+    if (dots){ g.fillStyle = dots; for (let n=0;n<70;n++) g.fillRect(Math.random()*w, Math.random()*h, 3, 3); }
+  });
+}
+function fieldMat(key, a, b, rows, dots){ return hzMat('fm'+key, ()=>{ const t = fieldTex(a,b,rows,dots); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.userData.keep = true; return new THREE.MeshLambertMaterial({map:t}); }); }
+function hut(x, z, ry){ // small farmer's hut with a tin / straw roof
+  mgAdd(new THREE.BoxGeometry(4,2.6,3.2), hzMat('mud',()=>new THREE.MeshLambertMaterial({color:0xc49a6c})), x, 1.75, z, ry, true);
+  mgAdd(new THREE.ConeGeometry(3.4,1.8,4).rotateY(Math.PI/4).scale(1.05,1,.85), hzMat('straw',()=>new THREE.MeshLambertMaterial({color:0xb79a5a})), x, 3.95, z, ry, true);
+}
+function buildSpecialBlock(T, kind, x0, z0){
+  const cx = x0+B/2, cz = z0+B/2;
+  const ground = (mat, y=.5) => mgAdd(new THREE.BoxGeometry(B-3,.12,B-3), mat, cx, y, cz, 0, false);
+  if (kind==='field' || kind==='maize'){
+    // paddy: rows of green; maize / tobacco: taller yellow-green rows
+    ground(kind==='field' ? fieldMat('paddy','#79b84a','#5f9e3a',12,'#a7cf5f') : fieldMat('maize','#9cae4a','#6f8a34',8,'#d8c25a'));
+    for (const s of [-1,1]) mgAdd(new THREE.BoxGeometry(B-3,.3,.8), MAT.walk, cx, .62, cz + s*(B/2-2.2), 0, false);   // earth bunds
+    mgAdd(new THREE.BoxGeometry(.8,.3,B-3), MAT.walk, cx, .62, cz, 0, false);
+    if (kind==='maize') for (let r=0;r<6;r++) mgAdd(new THREE.BoxGeometry(B-8,1.6,.9), hzMat('maizeRow',()=>new THREE.MeshLambertMaterial({color:0x7f9a3c})), cx, 1.3, z0+6+r*5.6, 0, false);
+    if (srand()<.5) hut(x0+6+srand()*4, z0+B-7, srand()*3);
+    if (srand()<.6){ const hs = hzMat('hay',()=>new THREE.MeshLambertMaterial({color:0xd8b867})); mgAdd(new THREE.ConeGeometry(1.6,3.2,8), hs, x0+B-7, 2.1, z0+7, 0, true); }
+    treeAt(x0+2, z0+2, .8, kind==='field' && srand()<.5 ? 'palm' : streetTree(T));
+  } else if (kind==='tea'){
+    ground(fieldMat('teaSoil','#7a6a4a','#6c5d40',6));
+    for (let r=0;r<9;r++) for (let c=0;c<9;c++) bushAt(x0+4.5+c*3.9, z0+4.5+r*3.9 + (c%2)*.6);
+    for (let n=0;n<4;n++) treeAt(x0+6+srand()*(B-12), z0+6+srand()*(B-12), 1.2, 'tall');   // shade trees
+  } else if (kind==='gher'){
+    // shrimp ponds: four salt-water pools with earth dikes, a watch hut on stilts
+    ground(MAT.walk, .45);
+    for (const [a,b] of [[-1,-1],[1,-1],[-1,1],[1,1]]) mgAdd(new THREE.BoxGeometry(15.5,.12,15.5), hzMat('gherW',()=>new THREE.MeshLambertMaterial({color:0x5f9aa6})), cx+a*9, .58, cz+b*9, 0, false);
+    const wood = hzMat('wood',()=>new THREE.MeshLambertMaterial({color:0x9a6b3f}));
+    for (const [a,b] of [[-1.2,-1],[1.2,-1],[-1.2,1],[1.2,1]]) mgAdd(new THREE.BoxGeometry(.25,2.6,.25), wood, cx+a, 1.8, cz+b, 0, false);
+    mgAdd(new THREE.BoxGeometry(3,1.6,2.6), hzMat('mud',()=>new THREE.MeshLambertMaterial({color:0xc49a6c})), cx, 3.7, cz, 0, true);
+    mgAdd(new THREE.ConeGeometry(2.6,1.3,4).rotateY(Math.PI/4), hzMat('straw',()=>new THREE.MeshLambertMaterial({color:0xb79a5a})), cx, 5.1, cz, 0, true);
+    for (let n=0;n<3;n++) treeAt(x0+2+srand()*(B-4), z0+1.5, .85, 'palm');
+  } else if (kind==='orchard'){
+    ground(fieldMat('orch','#6f9a4a','#64903f',4));
+    for (let r=0;r<4;r++) for (let c=0;c<4;c++) treeAt(x0+6+c*9.3+(srand()-.5)*1.5, z0+6+r*9.3+(srand()-.5)*1.5, 1.15, 'mango');
+  } else if (kind==='forest' || kind==='palmgrove' || kind==='bamboo'){
+    const fk = kind==='palmgrove' ? 'palm' : kind==='bamboo' ? 'bamboo' : (T.forestKind==='sal' ? 'tall' : T.forestKind==='mangrove' ? 'mangrove' : 'round');
+    ground(kind==='forest' && T.forestKind==='mangrove' ? fieldMat('mud2','#6b6a4a','#5d5c40',5) : MAT.grass);
+    const n = kind==='bamboo' ? 14 : kind==='palmgrove' ? 18 : 26;
+    for (let q=0;q<n;q++) treeAt(x0+4+srand()*(B-8), z0+4+srand()*(B-8), fk==='tall' ? 1.15 : 1.05, fk);
+    if (kind==='palmgrove' && srand()<.6) hut(cx, cz, srand()*3);
+  } else if (kind==='factory'){
+    // garment factory: long hall with a saw-tooth roof and a big sign
+    const w = 34, d = 26, h = 9;
+    mgAdd(boxUV(w,h,d), hzMat('factoryWall',()=>{ const f = facadeTex('#e6e2d8','#6d7f88'); const m = new THREE.MeshLambertMaterial({map:f.map, emissiveMap:f.emi, emissive:0}); FAC_MATS.push(m); return m; }), cx, h/2+.45, cz, 0, true);
+    for (let s=-12; s<=12; s+=6) mgAdd(new THREE.CylinderGeometry(2.4,2.4,w,3).rotateZ(Math.PI/2), hzMat('sawRoof',()=>new THREE.MeshLambertMaterial({color:0x8fa3ad})), cx, h+1.6, cz+s, 0, false);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(18,3.2), hzMat('rmgSign',()=>new THREE.MeshBasicMaterial({map:textTex([['গার্মেন্টস ফ্যাক্টরি',120,700,160]], '#0F6B38', '#ffffff')})));
+    sign.position.set(cx, h+.2, z0+.4+B/2-d/2-1.5); sign.rotation.y = Math.PI; world.add(sign);
+    for (let n=0;n<2;n++) mgAdd(new THREE.CylinderGeometry(.9,1.1,8,8), MAT.dark, cx+w/2-4-n*3, h+4.5, cz+d/2-4, 0, true);   // chimneys
+  }
+}
+// Dhaka tea stall (টং দোকান) on the footpath
+function tongShop(x, z){
+  mgAdd(new THREE.BoxGeometry(2.2,1.6,1.4), hzMat('tong',()=>new THREE.MeshLambertMaterial({color:0x9a6b3f})), x, 1.25, z, 0, true);
+  mgAdd(new THREE.BoxGeometry(2.8,.12,2), hzMat('tongRoof',()=>new THREE.MeshLambertMaterial({color:0x3a78b5})), x, 2.7, z, 0, false);
+  for (const s of [-1.2,1.2]) mgAdd(new THREE.BoxGeometry(.1,1.4,.1), MAT.dark, x+s, 2, z, 0, false);
+  mgAdd(new THREE.CylinderGeometry(.3,.3,.4,8), hzMat('kettle',()=>new THREE.MeshLambertMaterial({color:0xc9ced2})), x-.5, 2.25, z, 0, false);
 }
 
 const superRect = s => ({x0: blockMin(s.i0), z0: blockMin(s.j0), x1: blockMin(s.i1)+B, z1: blockMin(s.j1)+B});
@@ -754,6 +997,9 @@ function buildSupers(){
     obstacles.push({minX:r.x0, maxX:r.x1, minZ:r.z0, maxZ:r.z1});
     mgAdd(new THREE.BoxGeometry(w, .45, dd), MAT.walk, cx, .22, cz, 0, false);
     if (s.type==='stadium'){ buildStadium(cx, cz, Math.min(w,dd)/B*.9); continue; }
+    if (s.type==='river'){ buildRiver(s, r, cx, cz, w, dd); continue; }
+    if (s.type==='port'){ buildPort(r, cx, cz, w, dd); continue; }
+    if (s.type==='hill'){ buildHill(cx, cz, w, dd); continue; }
     const grass = new THREE.Mesh(new THREE.BoxGeometry(w-3,.2,dd-3), MAT.grass); grass.position.set(cx,.55,cz); grass.receiveShadow = true; world.add(grass);
     const rx = (w-18)/2, rz = (dd-18)/2;
     const water = new THREE.Mesh(new THREE.CylinderGeometry(1,1,.2,56), MAT.water); water.position.set(cx,.62,cz); water.scale.set(rx,1,rz); world.add(water);
@@ -766,6 +1012,163 @@ function buildSupers(){
     const nT = Math.round((rx+rz)*.55);
     for (let a=0;a<nT;a++){ const ang = a/nT*Math.PI*2; treeAt(cx+Math.cos(ang)*(rx+4.5), cz+Math.sin(ang)*(rz+4.5), 1.1); }
   }
+}
+// country boat / fishing trawler / guava boat of the floating market
+function makeTrawler(x, z, ry, fruit){
+  const g = new THREE.Group();
+  const hullMat = hzMat(fruit ? 'nouka' : 'trawler', ()=>new THREE.MeshLambertMaterial({color: fruit ? 0x6b4a2e : 0x3a78b5}));
+  const hull = new THREE.Mesh(new THREE.CylinderGeometry(1,1,fruit ? 5 : 7,6,1,false,0,Math.PI).rotateX(Math.PI/2).rotateZ(Math.PI), hullMat); hull.scale.set(1.1,.7,1); hull.position.y = .9; g.add(hull);
+  if (fruit){ for (let n=0;n<10;n++){ const f = new THREE.Mesh(new THREE.SphereGeometry(.28,6,5), hzMat('guava',()=>new THREE.MeshLambertMaterial({color:0x8cc63f}))); f.position.set((srand()-.5)*1.2, 1.05, (srand()-.5)*3); g.add(f); } }
+  else {
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(1.5,1.3,2.4), hzMat('trawlerCab',()=>new THREE.MeshLambertMaterial({color:0xf1ead8}))); cab.position.set(0,1.6,-1); g.add(cab);
+    const mast = new THREE.Mesh(new THREE.BoxGeometry(.12,3.2,.12), MAT.dark); mast.position.set(0,2.6,1.6); g.add(mast);
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(1,.6), MAT.green); flag.position.set(.5,4,1.6); g.add(flag);
+  }
+  g.position.set(x, 0, z); g.rotation.y = ry; world.add(g);
+}
+// a river / canal / haor across merged blocks: water with grassy banks and boats
+function buildRiver(s, r, cx, cz, w, dd){
+  const bank = new THREE.Mesh(new THREE.BoxGeometry(w-2,.2,dd-2), s.haor ? MAT.walk : MAT.grass); bank.position.set(cx,.55,cz); world.add(bank);
+  const water = new THREE.Mesh(new THREE.BoxGeometry(w-(s.haor?5:9),.2,dd-(s.haor?5:9)), hzMat(s.rocks ? 'riverClear' : 'river', ()=>new THREE.MeshLambertMaterial({color: s.rocks ? 0x7fb9c2 : 0x5f9fae}))); water.position.set(cx,.66,cz); world.add(water);
+  const along = w >= dd, L = along ? w : dd;
+  if (s.rocks){ // Jaflong / Bholaganj: grey stones in clear water, stone boats
+    const rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0), hzMat('rock',()=>new THREE.MeshLambertMaterial({color:0xffffff})), 60);
+    const o = new THREE.Object3D(), c = new THREE.Color();
+    for (let n=0;n<60;n++){ o.position.set(r.x0+5+srand()*(w-10), .6, r.z0+5+srand()*(dd-10)); o.scale.set(.5+srand()*1.4, .3+srand()*.6, .5+srand()*1.2); o.rotation.set(srand(),srand()*3,srand()); o.updateMatrix(); rocks.setMatrixAt(n,o.matrix); c.setHSL(.08, .05, .55+srand()*.2); rocks.setColorAt(n,c); }
+    world.add(rocks);
+  }
+  const boats = s.haor ? 5 : 3;
+  for (let n=0;n<boats;n++){
+    const t = (n+.5)/boats;
+    const bx = along ? r.x0 + 8 + t*(w-16) : cx + (srand()-.5)*(w-16), bz = along ? cz + (srand()-.5)*(dd-16) : r.z0 + 8 + t*(dd-16);
+    makeTrawler(bx, bz, (along ? Math.PI/2 : 0) + (srand()-.5)*.6, !!s.market);
+  }
+  if (s.market) for (let n=0;n<4;n++) makeTrawler(cx + (n-1.5)*5, cz + (srand()-.5)*4, Math.PI/2 + (srand()-.5)*.4, true);
+  // banks: palms on rivers, a footbridge across the middle
+  const nT = Math.round(L/9);
+  for (let n=0;n<nT;n++){ const t = (n+.5)/nT; for (const sd of [-1,1]) if (srand()<.6) treeAt(along ? r.x0+t*w : cx+sd*(w/2-2.5), along ? cz+sd*(dd/2-2.5) : r.z0+t*dd, .9, TH.tree==='palm' || srand()<.4 ? 'palm' : 'round'); }
+  if (!s.haor){
+    const wood = hzMat('wood',()=>new THREE.MeshLambertMaterial({color:0x9a6b3f})), bl = (along ? dd : w) - 3;
+    const br = new THREE.Mesh(new THREE.BoxGeometry(along ? 3 : bl, .4, along ? bl : 3), wood); br.position.set(cx, 1.4, cz); world.add(br);
+  }
+}
+// Chattogram port: stacked containers and a gantry crane
+function buildPort(r, cx, cz, w, dd){
+  const yard = new THREE.Mesh(new THREE.BoxGeometry(w-2,.12,dd-2), hzMat('yard',()=>new THREE.MeshLambertMaterial({color:0x8d9194}))); yard.position.set(cx,.5,cz); world.add(yard);
+  const cols = [0x3a78b5,0x12984F,0xf0a830,0x7b5ea7,0xEDD864,0xd9e4ea,0x2f7d9c];
+  for (let x=r.x0+6; x<r.x1-8; x+=7) for (let z=r.z0+6; z<r.z1-6; z+=3.2){
+    if (srand()<.15) continue;
+    const hgt = 1 + Math.floor(srand()*3);
+    for (let k=0;k<hgt;k++) mgAdd(new THREE.BoxGeometry(6,2.5,2.9), signMat(cols[Math.floor(srand()*cols.length)]), x+3, .56+1.25+k*2.55, z, 0, k===hgt-1);
+  }
+  const crane = hzMat('crane',()=>new THREE.MeshLambertMaterial({color:0xEDD864}));
+  for (const [dx,dz] of [[-1,-1],[1,-1],[-1,1],[1,1]]) mgAdd(new THREE.BoxGeometry(.8,22,.8), crane, cx+dx*9, 11.5, cz+dz*14, 0, true);
+  for (const dz of [-14,14]) mgAdd(new THREE.BoxGeometry(22,1.2,1), crane, cx, 22.6, cz+dz, 0, true);
+  mgAdd(new THREE.BoxGeometry(2,1.6,30), crane, cx, 23.5, cz, 0, true);
+}
+// Chattogram hill inside the city: a green mound with jungle on top
+function buildHill(cx, cz, w, dd){
+  const hill = new THREE.Mesh(new THREE.SphereGeometry(1,20,10,0,Math.PI*2,0,Math.PI/2), hzMat('hillIn',()=>new THREE.MeshLambertMaterial({color:0x5a9a48}))); hill.scale.set(w/2-3, 22, dd/2-3); hill.position.set(cx,.4,cz); hill.receiveShadow = true; world.add(hill);
+  for (let n=0;n<26;n++){ const a = srand()*Math.PI*2, t = Math.sqrt(srand())*.75, x = Math.cos(a)*t, z = Math.sin(a)*t; const y = 22*Math.sqrt(Math.max(0,1-t*t)); const tr = [cx+x*(w/2-3), cz+z*(dd/2-3)]; treeList.push([tr[0], tr[1], 1.1, 'round']); treeList[treeList.length-1].y = y; }
+}
+// Dhaka: elevated metro rail along one avenue (pillars stand in the road centre and block like a divider)
+function buildMetro(k){
+  const x = roadC(k), conc = hzMat('concrete',()=>new THREE.MeshLambertMaterial({color:0xc7c1b4}));
+  for (let i=0;i<N;i++) for (const f of [.25,.75]){
+    const z = blockMin(i) + B*f;
+    mgAdd(new THREE.BoxGeometry(1.5,10,1.5), conc, x, 5, z, 0, true);
+    mgAdd(new THREE.BoxGeometry(7.5,1,2), conc, x, 10, z, 0, false);
+    obstacles.push({minX:x-.9, maxX:x+.9, minZ:z-.9, maxZ:z+.9});
+  }
+  mgAdd(new THREE.BoxGeometry(7,1.1,SIZE), conc, x, 11, SIZE/2, 0, true);
+  for (const s of [-3.3,3.3]) mgAdd(new THREE.BoxGeometry(.3,1,SIZE), MAT.white, x+s, 12, SIZE/2, 0, false);
+  // a train and a station
+  const trainMat = hzMat('metroTrain',()=>new THREE.MeshLambertMaterial({color:0xf3f6f4}));
+  for (let c=0;c<4;c++){ const z = roadC(2) + c*15.5; mgAdd(new THREE.BoxGeometry(3,3.2,15), trainMat, x-1.6, 13.2, z, 0, true); mgAdd(new THREE.BoxGeometry(3.05,.7,15.05), MAT.green, x-1.6, 12.7, z, 0, false); mgAdd(new THREE.BoxGeometry(3.06,.9,13), MAT.glass, x-1.6, 13.9, z, 0, false); }
+  const sz = roadC(5);
+  mgAdd(new THREE.BoxGeometry(14,4.6,26), hzMat('station',()=>new THREE.MeshLambertMaterial({color:0xe9e6dc})), x, 14.4, sz, 0, true);
+  mgAdd(new THREE.BoxGeometry(15,.6,27), MAT.green2, x, 17, sz, 0, false);
+  for (const r of [Math.PI/2, -Math.PI/2]){
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(14,2.6), hzMat('metroSign',()=>new THREE.MeshBasicMaterial({map:textTex([['মেট্রোরেল স্টেশন',130,700,170]], '#12984F', '#ffffff')})));
+    sign.position.set(x + (r>0 ? 7.06 : -7.06), 14.6, sz); sign.rotation.y = r; world.add(sign);
+  }
+}
+// Dhaka: a flyover deck above one street (pillars stand on the footpaths)
+function buildFlyover(f){
+  const z = roadC(f.l), x0 = blockMin(f.i0), x1 = blockMin(f.i1)+B, conc = hzMat('concrete',()=>new THREE.MeshLambertMaterial({color:0xc7c1b4}));
+  mgAdd(new THREE.BoxGeometry(x1-x0,1,11), conc, (x0+x1)/2, 8.6, z, 0, true);
+  for (const s of [-5.3,5.3]) mgAdd(new THREE.BoxGeometry(x1-x0,.9,.35), hzMat('stripeYK',()=>new THREE.MeshLambertMaterial({color:0xEDD864})), (x0+x1)/2, 9.5, z+s, 0, false);
+  for (let i=f.i0;i<=f.i1;i++) for (const px of [blockMin(i)+8, blockMin(i)+B-8]){
+    for (const s of [-1,1]) mgAdd(new THREE.BoxGeometry(1.2,8.2,1.2), conc, px, 4.1, z+s*(R/2+1.2), 0, true);
+    mgAdd(new THREE.BoxGeometry(1.2,1.2,R+4), conc, px, 7.6, z, 0, false);
+  }
+  // cars parked in a jam on the deck
+  const cols = [0xe9e9e9,0x9aa4a8,0x3a78b5,0xf1ead8,0x58BF87];
+  for (let x=x0+6; x<x1-6; x+=7) if (srand()<.7) mgAdd(new THREE.BoxGeometry(4,1.4,2), signMat(cols[Math.floor(srand()*5)]), x, 9.8, z + (srand()<.5 ? -2.6 : 2.6), 0, false);
+}
+
+/* ---- outside the boundary wall: the division's surroundings (hills, sea, towers, forest, fields) ---- */
+function sidePt(side, t, d){ // t: 0..1 along the side (can go past), d: distance beyond the wall
+  const a = -SIZE*.35 + t*SIZE*1.7;
+  return side==='n' ? [a, -d] : side==='s' ? [a, SIZE+d] : side==='w' ? [-d, a] : [SIZE+d, a];
+}
+function sideRect(side, d0, d1){ // a strip beyond the wall from d0 to d1, long enough to reach the horizon
+  const L = SIZE + 1400, c = SIZE/2, m = (d0+d1)/2, w = d1-d0;
+  return side==='n' ? [c, -m, L, w] : side==='s' ? [c, SIZE+m, L, w] : side==='w' ? [-m, c, w, L] : [SIZE+m, c, w, L];
+}
+function buildBackdrop(T){
+  const bd = T.backdrop || {}, o = new THREE.Object3D(), c = new THREE.Color();
+  const strip = (side, d0, d1, mat, y) => { const [x,z,w,l] = sideRect(side, d0, d1); const m = new THREE.Mesh(new THREE.PlaneGeometry(w,l), mat); m.rotation.x = -Math.PI/2; m.position.set(x,y,z); world.add(m); };
+  const inst = (geo, list, place) => { if (!list.length) return; const im = new THREE.InstancedMesh(geo, hzMat('bdWhite',()=>new THREE.MeshLambertMaterial({color:0xffffff})), list.length); list.forEach((p,n)=>{ place(p,o,c); o.updateMatrix(); im.setMatrixAt(n,o.matrix); im.setColorAt(n,c); }); world.add(im); };
+  const sand = hzMat('sand',()=>new THREE.MeshLambertMaterial({color:0xe6d3a3}));
+  // water: sea (Chattogram), river (Padma, Khulna, Barishal) or haor (Mymensingh), with a sandy bank first
+  for (const side of [].concat(bd.sea || [], bd.water || [])){
+    const sea = side === bd.sea;
+    strip(side, 0, 26, sand, .02);
+    strip(side, 26, 1600, hzMat(sea ? 'sea' : 'riverOut', ()=>new THREE.MeshLambertMaterial({color: sea ? 0x3d8fb5 : 0x5f9fae})), .03);
+    if (sea) for (const d of [29, 37, 47]) strip(side, d, d+.8, hzMat('wave',()=>new THREE.MeshBasicMaterial({color:0xf2f7f8, transparent:true, opacity:.7})), .05);
+    for (let n=0;n<4;n++){ const [x,z] = sidePt(side, .15+n*.22, 45+srand()*60); makeTrawler(x, z, srand()*3, false); }
+  }
+  for (const side of [].concat(bd.sand || [])) if (![].concat(bd.water||[]).includes(side)) strip(side, 0, 140, sand, .02);
+  else strip(side, 26, 90, sand, .04);   // Padma: a sand bar (char) in the river
+  // hills (Chattogram, Sylhet, Garo hills)
+  const hills = []; for (const side of [].concat(bd.hills || [])) for (let n=0;n<16;n++) hills.push([side, n/15, 60 + srand()*140, 30 + srand()*45, 22 + srand()*40]);
+  inst(new THREE.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI/2), hills, ([side,t,d,r,h],o,c)=>{ const [x,z] = sidePt(side,t,d); o.position.set(x,-1,z); o.scale.set(r,h,r*(.8+srand()*.4)); o.rotation.set(0,srand()*3,0); c.setHex(bd.hillCol || 0x4f8f45).offsetHSL(0, 0, (srand()-.5)*.08); });
+  // skyline (Dhaka)
+  const towers = []; for (const side of [].concat(bd.towers || [])) for (let n=0;n<24;n++) towers.push([side, n/23, 34 + srand()*150, 10 + srand()*14, 28 + srand()*70]);
+  inst(new THREE.BoxGeometry(1,1,1).translate(0,.5,0), towers, ([side,t,d,w,h],o,c)=>{ const [x,z] = sidePt(side,t,d); o.position.set(x,0,z); o.scale.set(w,h,w*(.7+srand()*.6)); o.rotation.set(0,0,0); c.setHex([0xd9d4c8,0xbfc6cb,0xe6dccb,0xa9b4bb,0xcfc2ad][Math.floor(srand()*5)]); });
+  // forest (Sundarbans, Sal forest)
+  const trees = []; for (const side of [].concat(bd.forest || [])) for (let n=0;n<150;n++) trees.push([side, srand(), 10 + srand()*120, 2.2 + srand()*1.8]);
+  inst(new THREE.IcosahedronGeometry(1.8,0), trees, ([side,t,d,s],o,c)=>{ const [x,z] = sidePt(side,t,d); o.position.set(x,3*s/2.2,z); o.scale.setScalar(s); o.rotation.set(0,t*40,0); c.setHSL(.32+srand()*.04,.45,.2+srand()*.08); });
+  // paddy all the way to the horizon
+  const om = outskirts.material;
+  if (bd.fields){ if (!om.map){ const t = fieldTex('#86b85a','#72a64a',12,'#a9cf6a'); const t2 = t.clone(); t2.needsUpdate = true; t2.wrapS = t2.wrapT = THREE.RepeatWrapping; t2.repeat.set(140,140); t2.userData.keep = true; om.map = t2; om.needsUpdate = true; } om.color.setHex(0xffffff); }
+  else if (om.map){ om.map = null; om.needsUpdate = true; }
+}
+// MoveOn billboards all around, just behind the boundary wall (built once: instanced, 5 draw calls in all)
+function buildWallAds(){
+  const ads = [['Do Business.','Forget Borders.'], ['Ship for Me','বিদেশ থেকে পণ্য আনুন সহজে'], ['MOVO','আপনার শপিং সহকারী']];
+  const spots = [];
+  for (const side of ['n','s','w','e']) for (let n=0;n<5;n++){
+    const a = SIZE*(.12 + n*.19), d = 11;
+    const [x,z] = side==='n' ? [a,-d] : side==='s' ? [a,SIZE+d] : side==='w' ? [-d,a] : [SIZE+d,a];
+    const ry = side==='n' ? 0 : side==='s' ? Math.PI : side==='w' ? Math.PI/2 : -Math.PI/2;
+    spots.push({x, z, ry, ad: spots.length % ads.length});
+  }
+  const o = new THREE.Object3D();
+  const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(.6,6.2,.6), MAT.dark, spots.length*2);
+  const backs = new THREE.InstancedMesh(new THREE.BoxGeometry(19,9,.5), MAT.green2, spots.length);
+  spots.forEach((p,n)=>{
+    for (const s of [-1,1]){ o.position.set(p.x + Math.cos(p.ry)*s*6.5, 3.1, p.z - Math.sin(p.ry)*s*6.5); o.rotation.set(0,p.ry,0); o.updateMatrix(); posts.setMatrixAt(n*2+(s>0?1:0), o.matrix); }
+    o.position.set(p.x - Math.sin(p.ry)*.3, 10.6, p.z - Math.cos(p.ry)*.3); o.rotation.set(0,p.ry,0); o.updateMatrix(); backs.setMatrixAt(n, o.matrix);
+  });
+  scene.add(posts, backs);
+  ads.forEach((ad, k)=>{
+    const list = spots.filter(p=>p.ad===k);
+    const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(18,8.6), new THREE.MeshBasicMaterial({map:adTex(ad[0],ad[1])}), list.length);
+    list.forEach((p,n)=>{ o.position.set(p.x, 10.6, p.z); o.rotation.set(0,p.ry,0); o.updateMatrix(); im.setMatrixAt(n, o.matrix); });
+    scene.add(im);
+  });
 }
 // streets that don't exist in this layout become sidewalk with little houses (alleys, dead ends)
 function buildFills(T){
@@ -845,20 +1248,45 @@ function buildLamps(){
 }
 
 /* ---- trees (instanced) ---- */
-const treeList = [];
-function treeAt(x,z,s=1){ treeList.push([x,z,s*(0.8+srand()*.5)]); }
+const treeList = [], bushList = [];
+function treeAt(x,z,s=1,kind='round'){ treeList.push([x,z,s*(0.8+srand()*.5),kind]); }
+function bushAt(x,z){ bushList.push([x,z]); }
+// every tree kind is one or two instanced meshes: one draw call per part, however many trees
+const TREE_KINDS = {
+  round:   {trunk:[.25,.35,2.4,1.6], crown:()=>new THREE.IcosahedronGeometry(1.8,0), cy:3.6, cs:[1,1,1], hsl:[.3,.45,.32]},
+  mango:   {trunk:[.3,.42,2,1.4], crown:()=>new THREE.IcosahedronGeometry(2.6,0), cy:3.7, cs:[1.15,.8,1.15], hsl:[.31,.5,.24]},
+  tall:    {trunk:[.18,.26,7,3.9], crown:()=>new THREE.IcosahedronGeometry(1.5,0), cy:8.6, cs:[.9,1.9,.9], hsl:[.29,.38,.34]},
+  mangrove:{trunk:[.2,.45,1.6,1.2], crown:()=>new THREE.IcosahedronGeometry(2,0), cy:2.8, cs:[1.2,.75,1.2], hsl:[.33,.45,.2]},
+  palm:    {trunk:[.16,.24,7.5,4.1], crown:()=>new THREE.ConeGeometry(2.9,1.5,7,1,true), cy:8, cs:[1,1,1], hsl:[.28,.5,.3]},
+  bamboo:  {trunk:[.1,.13,9,4.9], trunkMat:'bamboo', clump:5, crown:()=>new THREE.IcosahedronGeometry(1.2,0), cy:9, cs:[1.4,1.6,1.4], hsl:[.24,.45,.36]},
+};
 function finishTrees(){
-  const n = treeList.length; if (!n) return;
-  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.25,.35,2.4,6), MAT.trunk, n);
-  const crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.8,0), new THREE.MeshLambertMaterial({color:0x3f9a4f}), n);
-  crowns.castShadow = !isTouch;
   const m = new THREE.Object3D(); const c = new THREE.Color();
-  treeList.forEach(([x,z,s],k)=>{
-    m.position.set(x,1.6*s,z); m.scale.setScalar(s); m.rotation.set(0,0,0); m.updateMatrix(); trunks.setMatrixAt(k,m.matrix);
-    m.position.set(x,3.6*s,z); m.rotation.y = k; m.updateMatrix(); crowns.setMatrixAt(k,m.matrix);
-    c.setHSL(.3+srand()*.06, .45+srand()*.15, .32+srand()*.1); crowns.setColorAt(k,c);
-  });
-  world.add(trunks, crowns);
+  for (const [kind, K] of Object.entries(TREE_KINDS)){
+    const list = treeList.filter(t=>t[3]===kind), n = list.length; if (!n) continue;
+    const clump = K.clump || 1;
+    const [r0,r1,th,ty] = K.trunk;
+    const tMat = K.trunkMat==='bamboo' ? hzMat('bambooStem',()=>new THREE.MeshLambertMaterial({color:0x8fae4a})) : MAT.trunk;
+    const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(r0,r1,th,5), tMat, n*clump);
+    const crownMat = hzMat('crown'+(kind==='palm'?'D':''), ()=>new THREE.MeshLambertMaterial({color:0xffffff, side: kind==='palm' ? THREE.DoubleSide : THREE.FrontSide}));
+    const crowns = new THREE.InstancedMesh(K.crown(), crownMat, n);
+    crowns.castShadow = !isTouch;
+    list.forEach((t,k)=>{
+      const [x,z,s] = t, yb = t.y || 0;
+      for (let q=0;q<clump;q++){
+        const ox = clump>1 ? Math.cos(q*2.4)*.7 : 0, oz = clump>1 ? Math.sin(q*2.4)*.7 : 0;
+        m.position.set(x+ox, yb + ty*s, z+oz); m.scale.setScalar(s); m.rotation.set(clump>1 ? (srand()-.5)*.25 : 0, 0, clump>1 ? (srand()-.5)*.25 : 0); m.updateMatrix(); trunks.setMatrixAt(k*clump+q, m.matrix);
+      }
+      m.position.set(x, yb + K.cy*s, z); m.rotation.set(0, k, 0); m.scale.set(K.cs[0]*s, K.cs[1]*s, K.cs[2]*s); m.updateMatrix(); crowns.setMatrixAt(k, m.matrix);
+      c.setHSL(K.hsl[0]+srand()*.05, K.hsl[1]+srand()*.12, K.hsl[2]+srand()*.08); crowns.setColorAt(k, c);
+    });
+    world.add(trunks, crowns);
+  }
+  if (bushList.length){ // tea bushes
+    const bushes = new THREE.InstancedMesh(new THREE.SphereGeometry(1.25,7,4,0,Math.PI*2,0,Math.PI/2), hzMat('tea',()=>new THREE.MeshLambertMaterial({color:0xffffff})), bushList.length);
+    bushList.forEach(([x,z],k)=>{ m.position.set(x,.55,z); m.rotation.set(0,k,0); m.scale.set(1,.85,1); m.updateMatrix(); bushes.setMatrixAt(k,m.matrix); c.setHSL(.3+srand()*.04,.55,.26+srand()*.06); bushes.setColorAt(k,c); });
+    world.add(bushes);
+  }
 }
 
 function buildPark(x0,z0,pond){
@@ -917,7 +1345,10 @@ function textTex(lines, bg, fg, w=1024, h=256){
   const c = document.createElement('canvas'); c.width=w; c.height=h; const g = c.getContext('2d');
   g.fillStyle = bg; g.fillRect(0,0,w,h);
   g.textAlign = 'center'; g.fillStyle = fg;
-  lines.forEach(([txt, size, weight, y, col]) => { g.font = `${weight} ${size}px "Hind Siliguri", Lato, sans-serif`; g.fillStyle = col || fg; g.fillText(txt, w/2, y); });
+  lines.forEach(([txt, size, weight, y, col]) => { // shrink the font when a line is too long for the board
+    let sz = size; g.font = `${weight} ${sz}px "Hind Siliguri", Lato, sans-serif`;
+    while (sz > 20 && g.measureText(txt).width > w*.94){ sz -= 2; g.font = `${weight} ${sz}px "Hind Siliguri", Lato, sans-serif`; }
+    g.fillStyle = col || fg; g.fillText(txt, w/2, y); });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 
@@ -1107,7 +1538,7 @@ function clearWorld(){
     for (const m of ms) if (!m.userData.keep){ if (m.map && !m.map.userData.keep) m.map.dispose(); m.dispose(); }
   });
   world.clear();
-  blockers.length = 0; obstacles.length = 0; bumps.length = 0; closed.clear(); billboards.length = 0; treeList.length = 0;
+  blockers.length = 0; obstacles.length = 0; bumps.length = 0; closed.clear(); billboards.length = 0; treeList.length = 0; bushList.length = 0; for (const k in BLOCK_KIND) delete BLOCK_KIND[k];
   SIGNM = {}; LAMPS = null; NPCM = null; npcs.length = 0; MG.clear();
 }
 function buildWorld(zi){
@@ -1121,6 +1552,9 @@ function buildWorld(zi){
   ENV.key = '';   // sky, fog and lights come from envApply() (zone look + weather + time of day)
   buildBlocks(TH); buildSupers(); buildFills(TH); buildMarkings(); finishTrees();
   if (TH.wires) buildWires();
+  if (TH.metro) buildMetro(TH.metro.k);
+  if (TH.flyover) buildFlyover(TH.flyover);
+  buildBackdrop(TH);
   buildGate(Zc.name, TH.label || 'MoveOn ডেলিভারি জোন');
   buildRoadworks(Zc);
   buildLamps(); buildNPCs();
@@ -1380,6 +1814,17 @@ function makeBus(){
   addWheels(v,1.2,3,-3,.55);
   return v;
 }
+function makeTruck(){ // container lorry (port) / stone truck (Sylhet)
+  const v = new THREE.Group();
+  const cab = new THREE.Mesh(rbox(2.3,2.2,2.2,.3), pm([0xEDD864,0x3a78b5,0xf0a830][Math.floor(Math.random()*3)],40)); cab.position.set(0,1.75,2.4); cab.castShadow = true; v.add(cab);
+  const win = new THREE.Mesh(new THREE.BoxGeometry(2.1,.8,.1), MAT.glass); win.position.set(0,2.2,3.52); v.add(win);
+  eyes(v, 2.2, 3.56, .6, .22, (Math.random()-.5)*2);
+  const bed = new THREE.Mesh(new THREE.BoxGeometry(2.4,.3,5), MAT.dark); bed.position.set(0,.85,-1.1); v.add(bed);
+  if (Math.random()<.6){ const box = new THREE.Mesh(new THREE.BoxGeometry(2.4,2.4,4.9), pm([0x12984F,0x2f7d9c,0x7b5ea7,0xd9e4ea][Math.floor(Math.random()*4)],20)); box.position.set(0,2.2,-1.1); box.castShadow = true; v.add(box); }
+  else { const tub = new THREE.Mesh(new THREE.BoxGeometry(2.4,1,4.9), pm(0x8a6a48,20)); tub.position.set(0,1.5,-1.1); v.add(tub); const st = new THREE.Mesh(new THREE.IcosahedronGeometry(1.4,0), pm(0x9a9a92,10)); st.scale.set(1.1,.5,1.6); st.position.set(0,2.1,-1.1); v.add(st); }
+  addWheels(v,1.15,2.4,-2.6,.55);
+  return v;
+}
 function makeCNG(){
   const v = new THREE.Group();
   const b = new THREE.Mesh(new THREE.BoxGeometry(1.4,1,2.4), new THREE.MeshLambertMaterial({color:0x2e9e4f})); b.position.y=.85; v.add(b);
@@ -1415,6 +1860,7 @@ function spawnTraffic(){
     {type:'rickshaw', make:makeRickshaw, len:3, wid:1.4, speed:4.5, w:3},
     {type:'cng', make:makeCNG, len:2.6, wid:1.5, speed:10, w:2},
     {type:'bus', make:makeBus, len:9, wid:2.5, speed:9, w:1.5},
+    {type:'truck', make:makeTruck, len:7.4, wid:2.4, speed:8.5, w:1.3},
   ];
   const tw = TYPES.reduce((a,t)=>a+t.w,0), per = CFG.trafficPerRoad ?? (isTouch ? 3 : 4);
   for (let k=0;k<=N;k++) for (const axis of ['x','z']) for (let n=0;n<per;n++){
@@ -1679,7 +2125,7 @@ function resetGame(){
   van.userData.parcels.forEach(p=>p.visible=false);
   thiefMeshes.forEach(m=>m.visible=false);
   policeOff();
-  $('zoneTag').textContent = `${Z.name} · পয়েন্ট ×${bn(Z.mult)}`;
+  $('zoneTag').textContent = (PL.mode==='story' ? `লেভেল ${bn(selZ+1)} · ` : '') + `${Z.name} · পয়েন্ট ×${bn(Z.mult)}`;
   boxes.forEach(b=>{ b.alive=!b.off; b.mesh.visible=!b.off; });
   markers.pickup.visible = true;
   markers.cust.forEach(m=>m.visible=false);
@@ -1690,7 +2136,7 @@ function resetGame(){
 
 /* ================= INPUT ================= */
 const keys = {};
-addEventListener('keydown', e=>{ keys[e.code]=true; if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault(); });
+addEventListener('keydown', e=>{ if (e.target && e.target.tagName==='INPUT') return; keys[e.code]=true; if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault(); });
 addEventListener('keyup', e=>{ keys[e.code]=false; });
 const touch = {steer:0, gas:false, brake:false, back:false, boost:false};
 {
@@ -2399,11 +2845,13 @@ function nextWaypoint(t){
   const path = pathFrom(n, t, r);
   return {pt: path[1] || t, path};
 }
+const MM_KIND = {field:'#a5cf7a', maize:'#c2c86e', orchard:'#6fa050', tea:'#5c9a4c', gher:'#7fb3be', forest:'#4f8a45', palmgrove:'#6fae55', bamboo:'#88b45a', factory:'#c9c4b8'};
 function drawMMBase(){
   const g = mmBase.getContext('2d'), s = 236/SIZE, BL = '#e4ddcc';
   g.fillStyle='#7b8085'; g.fillRect(0,0,236,236);
   for (let i=0;i<N;i++) for (let j=0;j<N;j++){
-    g.fillStyle = (i===HUB.i&&j===HUB.j) ? '#12984F' : isPond(i,j) ? '#6aa7b8' : isPark(i,j) ? '#7fc06a' : BL;
+    const kd = BLOCK_KIND[i+','+j];
+    g.fillStyle = (i===HUB.i&&j===HUB.j) ? '#12984F' : isPond(i,j) ? '#6aa7b8' : isPark(i,j) ? '#7fc06a' : (MM_KIND[kd] || BL);
     g.fillRect(blockMin(i)*s, blockMin(j)*s, B*s+.5, B*s+.5);
   }
   g.fillStyle = BL;   // streets that don't exist here
@@ -2414,6 +2862,11 @@ function drawMMBase(){
   for (let k=0;k<=N;k++) for (let l=0;l<=N;l++) if (!nodeEdges({k,l},false).length) g.fillRect((roadC(k)-R/2)*s, (roadC(l)-R/2)*s, R*s, R*s);
   for (const sp of SUPERS){
     const r = superRect(sp);
+    if (sp.type==='river' || sp.type==='port' || sp.type==='hill'){
+      g.fillStyle = sp.type==='port' ? '#9aa0a4' : sp.type==='hill' ? '#4f9a45' : sp.haor ? '#e4ddcc' : '#7fc06a'; g.fillRect(r.x0*s, r.z0*s, (r.x1-r.x0)*s, (r.z1-r.z0)*s);
+      if (sp.type==='river'){ g.fillStyle = '#5f9fae'; const m = sp.haor ? 2.5 : 4.5; g.fillRect((r.x0+m)*s, (r.z0+m)*s, (r.x1-r.x0-2*m)*s, (r.z1-r.z0-2*m)*s); }
+      continue;
+    }
     g.fillStyle = '#7fc06a'; g.fillRect(r.x0*s, r.z0*s, (r.x1-r.x0)*s, (r.z1-r.z0)*s);
     g.fillStyle = sp.type==='stadium' ? '#f1f1ec' : '#6aa7b8';
     g.beginPath(); g.ellipse((r.x0+r.x1)/2*s, (r.z0+r.z1)/2*s, ((r.x1-r.x0)/2-(sp.type==='stadium'?6:9))*s, ((r.z1-r.z0)/2-(sp.type==='stadium'?10:9))*s, 0, 0, 7); g.fill();
@@ -2685,12 +3138,14 @@ function tick(dt){
 }
 function loop(){
   requestAnimationFrame(loop);
+  if (window.__hold){ clock.getDelta(); renderer.render(scene, camera); return; }   // test camera
   tick(Math.min(clock.getDelta(), .05));
 }
 // TEST-HOOK-START (removed from the Netlify build)
 // test hook: open with ?test to step frames by hand from the console
 if (location.search.includes('test')) window.__game = {
   step(sec, inputKeys=[]){ inputKeys.forEach(k=>keys[k]=true); for (let t=0;t<sec;t+=1/30) tick(1/30); inputKeys.forEach(k=>keys[k]=false); return {x:G.x|0,z:G.z|0,phase:G.phase,target:G.target,time:G.time|0,score:G.score,health:G.health}; },
+  shot(px,py,pz,tx,ty,tz){ window.__hold = px!==undefined; if (!window.__hold) return; camera.position.set(px,py,pz); camera.lookAt(tx,ty,tz); renderer.render(scene,camera); }, play(z){ selZ = z; startGame(); }, get LB(){ return LB; }, storyGet: ()=>storyGet(), get PL(){ return PL; }, endGame,
   G, VOICES, traffic, VEHICLES, ZONES, sel(v,z){ selV=v; selZ=z; }, cur: ()=>({v:V.name, z:Z.name, mult:Z.mult}), van: ()=>van, startGame, showScreen, trafficPos, bodyCircles, vanCircles, separate, voice: ()=> curVoice ? {src: curVoice.src.split('/').pop(), paused: curVoice.paused, t: +curVoice.currentTime.toFixed(2)} : null, teleport(x,z,h){ G.x=x; G.z=z; if(h!==undefined){G.h=h; camH=h;} }, pickupPt, customers, closed, obstacles, bumps, nextWaypoint, applyZone, segAt, th: ()=>TH.key, music: ()=>Object.fromEntries(Object.entries(MUSIC).map(([k,m])=>[k,{paused:m.paused, v:+m._v.toFixed(2)}])), sfxLoaded: ()=>Object.keys(SFX_BUF), thieves: ()=>G.thieves.map(t=>({on:t.active, x:t.x|0, z:t.z|0, spawnIn:+t.spawnIn.toFixed(1), stun:+t.stun.toFixed(1)})), ENV, setEnv(wx,hour){ ENV.wx = wx; if (hour!==undefined) ENV.hour = hour; }, npcs, POL, summonPolice, policeItems, gone, openSegs, pickCustomers, distField, nodeEdges, SIZE, N, HUB, puddles, boxes, START
 };
 // TEST-HOOK-END
@@ -2735,30 +3190,160 @@ function endGame(reason){
     <div><span>MoveOn বক্স (${bn(G.boxes)}টি)</span><span>${bn(G.boxes*SC.perBox)}</span></div>
     <div><span>সময় বোনাস</span><span>${bn(timeBonus)}</span></div>
     <div><span>পার্সেলের অবস্থা বোনাস</span><span>${bn(hpBonus)}</span></div>
-    <div><span>জোন বোনাস (${Z.name} ×${bn(Z.mult)})</span><span>${bn(zoneBonus)}</span></div>
+    <div><span>বিভাগ বোনাস (${Z.name} ×${bn(Z.mult)})</span><span>${bn(zoneBonus)}</span></div>
     <div class="total"><span>মোট স্কোর</span><span>${bn(total)}</span></div>`;
+  if (PL.mode==='story'){ storyEnd(reason, total); }
+  else {
+  freeEnd(total);
   const tier = reason==='npc' ? null : (CFG.coupons||[]).find(c => total >= c.minScore);
   if (reason==='npc'){
     $('couponArea').innerHTML = `<div class="nocoupon">পথচারীকে ধাক্কা দিলে কুপন পাওয়া যায় না। আবার চেষ্টা করুন!</div>`;
   } else if (tier){
-    const exp = new Date(Date.now() + (CFG.validDays||7)*864e5);
-    const expTxt = bn(exp.getDate()) + '/' + bn(exp.getMonth()+1) + '/' + bn(exp.getFullYear());
-    $('couponArea').innerHTML = `<div class="coupon">
-      <span class="tier">${tier.tier} কুপন</span>
-      <div class="disc">${tier.discount}</div>
-      <div class="code">${tier.code || makeCode(tier.prefix)}</div>
-      <div class="meta">ন্যূনতম অর্ডার ${tier.minOrder} · মেয়াদ ${expTxt} পর্যন্ত<br>${CFG.couponNote||''}</div>
-      ${CFG.demoMode ? '<span class="demo">প্রোটোটাইপ: আসল কুপন নয়</span>' : ''}
-    </div>`;
+    $('couponArea').innerHTML = couponHTML(tier);
   } else {
     const minS = Math.min(...(CFG.coupons||[{minScore:0}]).map(c=>c.minScore));
     $('couponArea').innerHTML = `<div class="nocoupon">কুপন পেতে কমপক্ষে ${bn(minS)} স্কোর লাগবে। আরেকবার চেষ্টা করুন!</div>`;
+  }
   }
   if (reason==='win') SFX.win(); else SFX.lose();
   if (reason!=='npc') setTimeout(()=>playVoice({win:'win', time:'timeup', broken:'broken'}[reason]), reason==='win' ? 1500 : 1700);
   setTimeout(()=>{ if (state!=='play') setMusic('menu'); }, 4500);
   setTimeout(()=>{ $('hud').classList.remove('on'); $('touch').classList.remove('on'); $('endScreen').classList.add('on'); state='menu'; resetEnv(); }, reason==='win'?900:1200);
 }
+
+function couponHTML(tier){
+  const exp = new Date(Date.now() + (CFG.validDays||7)*864e5);
+  const expTxt = bn(exp.getDate()) + '/' + bn(exp.getMonth()+1) + '/' + bn(exp.getFullYear());
+  return `<div class="coupon">
+      <span class="tier">${tier.tier} কুপন</span>
+      <div class="disc">${tier.discount}</div>
+      <div class="code">${tier.code || makeCode(tier.prefix)}</div>
+      <div class="meta">ন্যূনতম অর্ডার ${tier.minOrder} · মেয়াদ ${expTxt} পর্যন্ত<br>${CFG.couponNote||''}</div>
+      ${CFG.demoMode ? '<span class="demo">প্রোটোটাইপ: আসল কুপন নয়</span>' : ''}
+    </div>`;
+}
+
+/* ================= PLAYER NAME, MODES, STORY, LEADERBOARD ================= */
+const PL = {name:'', mode:'free'};
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+// Leaderboard: saved on this device. Everything goes through LB, so a shared online board can replace it later.
+const LB = {
+  key: 'dr_lb_v1',
+  all(){ const a = store.get(this.key, {}); a.free ||= []; a.story ||= []; return a; },
+  add(mode, e){ // e.id: one row per run (a Story run keeps updating its row)
+    const a = this.all(), list = a[mode];
+    const i = list.findIndex(x => x.id === e.id);
+    if (i >= 0) list[i] = e; else list.push(e);
+    list.sort((p,q) => q.score - p.score || p.t - q.t);
+    a[mode] = list.slice(0, 200); store.set(this.key, a);
+    return a[mode].findIndex(x => x.id === e.id) + 1;   // rank (0 = not kept)
+  },
+  top(mode){ return this.all()[mode].slice(0, CFG.leaderboardSize || 20); }
+};
+const LEVELS = ZONES.length;
+const storyKey = () => PL.name.trim().toLowerCase();
+function storyGet(){ return store.get('dr_story_v1', {})[storyKey()] || null; }
+function storySet(st){ const all = store.get('dr_story_v1', {}); all[storyKey()] = st; store.set('dr_story_v1', all); }
+function storyNew(){ const st = {run: uid(), level: 0, total: 0, scores: [], done: false}; storySet(st); return st; }
+let lastRow = null;   // {mode, id} of the run just played: highlighted on the board
+
+function freeEnd(total){
+  const id = uid();
+  const rank = LB.add('free', {id, name: PL.name, score: total, div: Z.name, veh: V.name.replace('MoveOn ',''), t: Date.now()});
+  lastRow = {mode:'free', id};
+  $('rankTxt').textContent = rank ? `লিডারবোর্ডে আপনার অবস্থান: ${bn(rank)} নম্বর` : '';
+  $('endBtns').innerHTML = `<button class="btn" id="eAgain">আবার খেলুন</button>
+    <div><button class="btn ghost" id="eSame">একই গাড়ি আর বিভাগে আবার</button><button class="btn ghost" id="eLb">লিডারবোর্ড</button><button class="btn ghost" id="eMenu">মোড বদলান</button></div>`;
+  $('eAgain').onclick = () => { renderCards(); showScreen('zoneScreen'); };
+  $('eSame').onclick = startGame;
+  $('eLb').onclick = () => showLB('free', 'endScreen');
+  $('eMenu').onclick = showModes;
+}
+function storyEnd(reason, total){
+  const st = storyGet() || storyNew();
+  const lv = selZ, won = reason === 'win';
+  let next = null;
+  if (won && lv === st.level){
+    st.scores[lv] = total; st.total = st.scores.reduce((a,b)=>a+(b||0), 0); st.level = lv + 1;
+    if (st.level >= LEVELS) st.done = true;
+    storySet(st);
+    const rank = LB.add('story', {id: st.run, name: PL.name, score: st.total, lv: st.level, done: st.done, t: Date.now()});
+    lastRow = {mode:'story', id: st.run};
+    $('rankTxt').textContent = rank ? `Story লিডারবোর্ডে আপনার অবস্থান: ${bn(rank)} নম্বর` : '';
+    if (!st.done) next = st.level;
+  } else $('rankTxt').textContent = '';
+  $('breakdown').innerHTML += `<div class="total"><span>Story মোট স্কোর (${bn(st.level)}/${bn(LEVELS)} লেভেল)</span><span>${bn(st.total)}</span></div>`;
+  if (won && st.done){
+    $('endTitle').textContent = 'অভিনন্দন! আপনি জিতেছেন!';
+    $('endReason').textContent = `৮টি বিভাগেই সফল ডেলিভারি। আপনি সেরা MoveOn রাইডার, ${PL.name}!`;
+    const avg = st.total / LEVELS, by = (CFG.story && CFG.story.couponByAverage === false) ? st.total : avg;
+    const tier = (CFG.coupons||[]).find(c => by >= c.minScore);
+    $('couponArea').innerHTML = tier ? couponHTML(tier) : `<div class="nocoupon">লেভেল প্রতি গড় স্কোর ${bn(Math.round(avg))}। কুপন পেতে গড়ে কমপক্ষে ${bn(Math.min(...(CFG.coupons||[{minScore:0}]).map(c=>c.minScore)))} লাগবে।</div>`;
+  } else if (won){
+    $('endTitle').textContent = `লেভেল ${bn(lv+1)} সম্পন্ন!`;
+    $('endReason').textContent = next !== null ? `পরের লেভেল খুলেছে: ${ZONES[next].name}` : '';
+    $('couponArea').innerHTML = `<div class="nocoupon">৮টি লেভেলই শেষ করলে কুপন পাবেন। আর বাকি ${bn(LEVELS - st.level)}টি!</div>`;
+  } else {
+    $('endReason').textContent += ` লেভেল ${bn(lv+1)} (${Z.name}) পার হয়নি, আবার চেষ্টা করুন।`;
+    $('couponArea').innerHTML = `<div class="nocoupon">লেভেল পার করতে ৫টি পার্সেলই সময়ের মধ্যে পৌঁছে দিতে হবে।</div>`;
+  }
+  const main = st.done ? `<button class="btn" id="eMain">নতুন করে Story শুরু</button>`
+    : won ? `<button class="btn" id="eMain">পরের লেভেল: ${ZONES[st.level].name} →</button>`
+    : `<button class="btn" id="eMain">আবার চেষ্টা: লেভেল ${bn(lv+1)}</button>`;
+  $('endBtns').innerHTML = main + `<div><button class="btn ghost" id="eMap">লেভেল ম্যাপ</button><button class="btn ghost" id="eLb">লিডারবোর্ড</button><button class="btn ghost" id="eMenu">মোড বদলান</button></div>`;
+  $('eMain').onclick = () => { if (st.done){ storyNew(); showStory(); } else { selZ = storyGet().level; startGame(); } };
+  $('eMap').onclick = showStory;
+  $('eLb').onclick = () => showLB('story', 'endScreen');
+  $('eMenu').onclick = showModes;
+}
+
+function showModes(){
+  $('helloName').textContent = `স্বাগতম, ${PL.name}!`;
+  const st = storyGet();
+  $('storyProg').textContent = !st ? '' : st.done ? `আপনি Story Mode জিতেছেন! মোট স্কোর ${bn(st.total)}` : st.level ? `আপনি লেভেল ${bn(st.level+1)}-এ আছেন (${ZONES[st.level].name})` : '';
+  showScreen('modeScreen');
+}
+function showStory(){
+  const st = storyGet() || storyNew();
+  $('storySub').textContent = st.done ? `৮টি বিভাগই জয় করেছেন! মোট স্কোর ${bn(st.total)}` : `লেভেল ${bn(st.level+1)} / ${bn(LEVELS)} · মোট স্কোর ${bn(st.total)}`;
+  $('storyBarFill').style.width = (st.level/LEVELS*100) + '%';
+  $('levels').innerHTML = ZONES.map((z,i)=>{
+    const done = i < st.level, cur = i === st.level && !st.done;
+    return `<div class="lv ${done?'done':cur?'cur':'locked'}"><span class="n">${bn(i+1)}</span><h4>${z.name}</h4>
+      <div class="tg">${z.tagline||z.note||''}</div>
+      <div class="st">${done ? `সম্পন্ন · স্কোর ${bn(st.scores[i]||0)}` : cur ? 'এখন এই লেভেল' : 'লক করা'}</div></div>`;
+  }).join('');
+  $('storyPlay').textContent = st.done ? 'নতুন করে Story শুরু' : `লেভেল ${bn(st.level+1)} খেলুন: ${ZONES[st.level].name}`;
+  $('storyReset').hidden = !st.level || st.done;
+  showScreen('storyScreen');
+}
+let lbFrom = 'startScreen', lbTab = 'free';
+function showLB(tab, from){
+  if (from) lbFrom = from; lbTab = tab || lbTab;
+  document.querySelectorAll('#lbTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === lbTab));
+  const rows = LB.top(lbTab);
+  $('lbList').innerHTML = rows.length ? rows.map((r,i)=>{
+    const me = lastRow && lastRow.mode === lbTab && lastRow.id === r.id;
+    const sub = lbTab === 'free' ? `${esc(r.div||'')}${r.veh ? ' · '+esc(r.veh) : ''}` : (r.done ? '৮টি বিভাগই জয়!' : `${bn(r.lv||0)}/${bn(LEVELS)} লেভেল পার`);
+    return `<div class="lbRow${i<3?' top':''}${me?' me':''}"><span class="rk">${bn(i+1)}</span><div>${esc(r.name)}<small>${sub}</small></div><span class="sc">${bn(r.score)}</span></div>`;
+  }).join('') : `<div class="lbEmpty">এখনো কোনো স্কোর নেই। প্রথম হোন!</div>`;
+  showScreen('lbScreen');
+}
+function takeName(){
+  const v = $('nameIn').value.replace(/\s+/g,' ').trim();
+  if (v.length < 2){ $('nameIn').classList.add('err'); $('nameErr').textContent = 'খেলা শুরু করতে আপনার নাম লিখুন'; $('nameIn').focus(); return false; }
+  $('nameIn').classList.remove('err'); $('nameErr').textContent = '';
+  PL.name = v.slice(0,16); store.set('dr_name', PL.name);
+  return true;
+}
+$('nameIn').value = store.get('dr_name', '');
+$('nameIn').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('nameIn').blur(); $('playBtn').click(); } });
+$('nameIn').addEventListener('input', () => { $('nameIn').classList.remove('err'); $('nameErr').textContent = ''; });
 
 // on-screen controls: phones/tablets, and any narrow window (they also work with a mouse)
 function updateTouchUI(){ const t = isTouch || innerWidth < 760; $('touch').classList.toggle('on', state==='play' && t); $('hud').classList.toggle('touch', t); }
@@ -2773,7 +3358,7 @@ function applyZone(i){
   Z = ZONES[i];
   if (worldZone !== i) buildWorld(i);   // each zone has its own look, road layout and hazards
   const segs = openSegs();
-  for (const t of traffic){ const mix = (TH.mix && TH.mix[t.type]) ?? 1; t.on = Math.random() < (Z.traffic ?? .7) * mix; t.mesh.visible = t.on; placeCar(t, segs); }
+  for (const t of traffic){ const mix = (TH.mix && TH.mix[t.type]) ?? (t.type==='truck' ? .15 : 1); t.on = Math.random() < (Z.traffic ?? .7) * mix; t.mesh.visible = t.on; placeCar(t, segs); }
   placeItems();
 }
 function hitsObstacle(x,z,r){ return obstacles.some(b => x > b.minX-r && x < b.maxX+r && z > b.minZ-r && z < b.maxZ+r); }
@@ -2783,16 +3368,29 @@ function renderCards(){
     <img src="${v.img||''}" alt="${v.name}"><div><h3>${v.name}</h3><div class="tag">${v.tag}</div>
     ${statRow('স্পিড',v.stats[0])}${statRow('কন্ট্রোল',v.stats[1])}${statRow('মজবুত',v.stats[2])}</div></button>`).join('');
   $('zoneCards').innerHTML = ZONES.map((z,i)=>`<button class="card2${i===selZ?' sel':''}" data-i="${i}">
-    <div class="zhead"><h3>${z.name}</h3><div class="mult">×${bn(z.mult)}<small>পয়েন্ট</small></div></div>
+    <div class="zhead"><div><h3>${z.name}<span class="zen">${z.en||''}</span></h3><div class="ztag">${z.tagline||''}</div></div><div class="mult">×${bn(z.mult)}<small>পয়েন্ট</small></div></div>
     <div class="risk r${z.risk}">${[1,2,3,4].map(k=>`<i class="${k<=z.risk?'on':''}"></i>`).join('')}<em>${z.label||''}</em></div>
     <div class="tag">${z.note||''}</div>${z.risk>=4?'<span class="hot">সবচেয়ে বেশি রিস্ক, সবচেয়ে বেশি পয়েন্ট</span>':''}</button>`).join('');
 }
-$('vehCards').addEventListener('click', e=>{ const c = e.target.closest('.card2'); if (!c) return; selV = +c.dataset.i; renderCards(); showScreen('zoneScreen'); });
+$('vehCards').addEventListener('click', e=>{ const c = e.target.closest('.card2'); if (!c) return; selV = +c.dataset.i; renderCards(); if (PL.mode==='story') showStory(); else showScreen('zoneScreen'); });
 $('zoneCards').addEventListener('click', e=>{ const c = e.target.closest('.card2'); if (!c) return; selZ = +c.dataset.i; renderCards(); startGame(); });
 $('zoneBack').addEventListener('click', ()=>showScreen('vehScreen'));
-$('playBtn').addEventListener('click', ()=>{ renderCards(); showScreen('vehScreen'); });
-$('againBtn').addEventListener('click', ()=>{ renderCards(); showScreen('vehScreen'); });
-$('sameBtn').addEventListener('click', startGame);
+$('vehBack').addEventListener('click', showModes);
+$('playBtn').addEventListener('click', ()=>{ audioGesture(); if (takeName()) showModes(); });
+$('lbBtn').addEventListener('click', ()=>showLB('free', 'startScreen'));
+$('modeLb').addEventListener('click', ()=>showLB('free', 'modeScreen'));
+$('storyLb').addEventListener('click', ()=>showLB('story', 'storyScreen'));
+$('lbBack').addEventListener('click', ()=>showScreen(lbFrom));
+$('lbTabs').addEventListener('click', e=>{ const b = e.target.closest('button'); if (b) showLB(b.dataset.t); });
+$('modeBack').addEventListener('click', ()=>showScreen('startScreen'));
+document.querySelectorAll('.card2.mode').forEach(b => b.addEventListener('click', ()=>{
+  PL.mode = b.dataset.m;
+  $('vehStep').textContent = PL.mode==='story' ? 'Story Mode · ধাপ ১ / ২' : 'Free Mode · ধাপ ১ / ২';
+  renderCards(); showScreen('vehScreen');
+}));
+$('storyBack').addEventListener('click', ()=>showScreen('vehScreen'));
+$('storyPlay').addEventListener('click', ()=>{ let st = storyGet() || storyNew(); if (st.done){ st = storyNew(); showStory(); return; } selZ = st.level; startGame(); });
+$('storyReset').addEventListener('click', ()=>{ if (confirm('Story Mode আবার লেভেল ১ থেকে শুরু হবে। আগের অগ্রগতি মুছে যাবে, লিডারবোর্ডের স্কোর থাকবে। ঠিক আছে?')){ storyNew(); showStory(); } });
 // card pictures: each vehicle rendered once in a small offscreen view
 function makePreviews(){
   try {
@@ -2816,7 +3414,7 @@ document.addEventListener('visibilitychange', ()=>{ if (document.hidden) [...Obj
 
 /* ================= BOOT ================= */
 (async ()=>{
-  spawnTraffic(); spawnPickups(); applyZone(0); makePreviews(); renderCards();
+  buildWallAds(); spawnTraffic(); spawnPickups(); applyZone(0); makePreviews(); renderCards();
   G.movoCd = {}; G.x = SIZE/2; G.z = SIZE/2; G.h = 0; G.speed = 0;
   $('loading').textContent = '';
   loop();
