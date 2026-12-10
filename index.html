@@ -1990,9 +1990,9 @@ function makeMarker(label, sub){
 /* ================= PLAYER ================= */
 // selectable vehicles: speed / grip / toughness differ (tough < 1 = takes less damage)
 const VEHICLES = [
-  {name:'MoveOn পিকআপ',   tag:'খোলা ডালায় পার্সেল। সব দিকে ভালো।',     make:makePickup,  maxF:30, accel:22, turn:2.0, tough:1.0,  len:5.1, wid:2.4, fwd:.1,  stats:[3,3,3]},
-  {name:'MoveOn মিনি বাস', tag:'শক্তপোক্ত, ধাক্কায় কম ক্ষতি। একটু ধীর।', make:makeMiniBus, maxF:27, accel:19, turn:1.75, tough:.6,  len:5.0, wid:2.45, fwd:0,  stats:[2,2,5]},
-  {name:'MoveOn টুকটুক',   tag:'ছোট্ট আর চটপটে, দ্রুত মোড় নেয়। কিন্তু নাজুক।', make:makeTukTuk, maxF:32, accel:27, turn:2.6, tough:1.45, len:3.5, wid:1.8, fwd:0,  stats:[4,5,1]},
+  {name:'MoveOn পিকআপ',   tag:'খোলা ডালায় পার্সেল। সব দিকে ভালো।',     make:makePickup,  maxF:30, accel:22, turn:1.7, tough:1.0,  len:5.1, wid:2.4, fwd:.1,  stats:[3,3,3]},
+  {name:'MoveOn মিনি বাস', tag:'শক্তপোক্ত, ধাক্কায় কম ক্ষতি। একটু ধীর।', make:makeMiniBus, maxF:27, accel:19, turn:1.5, tough:.6,  len:5.0, wid:2.45, fwd:0,  stats:[2,2,5]},
+  {name:'MoveOn টুকটুক',   tag:'ছোট্ট আর চটপটে, দ্রুত মোড় নেয়। কিন্তু নাজুক।', make:makeTukTuk, maxF:32, accel:27, turn:2.2, tough:1.45, len:3.5, wid:1.8, fwd:0,  stats:[4,5,1]},
 ];
 let V = VEHICLES[0], Z = ZONES[0], selV = 0, selZ = 0;
 let van = V.make(); scene.add(van);
@@ -2163,10 +2163,15 @@ const touch = {steer:0, gas:false, brake:false, back:false, boost:false};
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
   }
 }
-function readInput(){
-  let st = touch.steer;
-  if (keys.KeyA||keys.ArrowLeft) st += 1;
-  if (keys.KeyD||keys.ArrowRight) st -= 1;
+// keyboard steering ramps in gently (full lock after ~0.35 s) and recentres a bit faster
+let kbSt = 0;
+function readInput(dt){
+  const kdt = Math.min(.1, dt);
+  const want = ((keys.KeyA||keys.ArrowLeft) ? 1 : 0) - ((keys.KeyD||keys.ArrowRight) ? 1 : 0);
+  if (want === 0) kbSt -= Math.sign(kbSt)*Math.min(Math.abs(kbSt), kdt*5);
+  else if (Math.sign(want) !== Math.sign(kbSt)) kbSt += want*kdt*(kbSt ? 6 : 3);   // counter-steer fast, start soft
+  else kbSt = clamp(kbSt + want*kdt*3, -1, 1);
+  let st = touch.steer + kbSt*(.5 + .5*Math.abs(kbSt));   // soft first half, full only when held
   return {
     gas:   !!(keys.KeyW||keys.ArrowUp||touch.gas),
     brake: !!(keys.KeyS||keys.ArrowDown||touch.brake),   // brakes, and once stopped keeps going backwards
@@ -2899,7 +2904,7 @@ function vanResolve(){ // push the van out of buildings, walls and road blocks
   return hit;
 }
 function update(dt){
-  const inp = readInput();
+  const inp = readInput(dt);
   G.time -= dt; G.inv = Math.max(0, G.inv-dt);
   if (G.npcHit){ // a pedestrian was hit: they fall, then game over
     G.npcHit -= dt; G.speed = 0; arrow.visible = false; updateHUD(); drawMinimap();
@@ -2943,9 +2948,9 @@ function update(dt){
     } else if (along > 3.5) b.hit = false;
   }
 
-  G.steer += (inp.st - G.steer) * Math.min(1, dt*9*(.5+.5*grip));
+  G.steer += (inp.st - G.steer) * Math.min(1, dt*7*(.5+.5*grip));
   const sp = Math.abs(G.speed);
-  const turn = G.steer * V.turn * (.75+.25*grip) * clamp(sp/8,0,1) * (1 - .4*clamp(sp/46,0,1)) * Math.sign(G.speed||1);
+  const turn = G.steer * V.turn * (.75+.25*grip) * clamp(sp/8,0,1) * (1 - .5*clamp(sp/40,0,1)) * Math.sign(G.speed||1);
   G.h += turn*dt;
   G.x += Math.sin(G.h)*G.speed*dt; G.z += Math.cos(G.h)*G.speed*dt;
 
@@ -3117,12 +3122,13 @@ function animateWorld(dt){
     sun.position.set(SIZE/2+80, 140, SIZE/2+40); sun.target.position.set(SIZE/2,0,SIZE/2);
   } else {
     let dh = G.h - camH; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
-    camH += dh * Math.min(1, dt*4.5);
+    camH += dh * Math.min(1, dt*3.6);
     const sp = Math.abs(G.speed), dist = 9 + sp*.09, ht = 4.3 + sp*.03;
     const want = new THREE.Vector3(G.x - Math.sin(camH)*dist, ht, G.z - Math.cos(camH)*dist);
     camera.position.lerp(want, 1 - Math.exp(-dt*8));
     if (G.shake>0){ G.shake = Math.max(0, G.shake - dt); camera.position.x += rand(-1,1)*G.shake; camera.position.y += rand(-1,1)*G.shake*.6; }
-    camera.lookAt(G.x + Math.sin(G.h)*4, 1.6, G.z + Math.cos(G.h)*4);
+    let lh = G.h - camH; lh = camH + Math.atan2(Math.sin(lh), Math.cos(lh))*.5;   // look halfway between van and camera heading: no snap on turns
+    camera.lookAt(G.x + Math.sin(lh)*4, 1.6, G.z + Math.cos(lh)*4);
     const baseFov = camera.aspect < 1 ? 78 : 62;
     camera.fov += ((baseFov + clamp(sp/46,0,1)*14) - camera.fov) * Math.min(1, dt*3); camera.updateProjectionMatrix();
     sun.position.set(G.x+60, 110, G.z+30); sun.target.position.set(G.x,0,G.z);
