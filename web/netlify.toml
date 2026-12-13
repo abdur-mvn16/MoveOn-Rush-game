@@ -25,3 +25,10 @@
   for = "/sw.js"
   [headers.values]
     Cache-Control = "no-cache"
+
+# admin panel: never cached, never in search results
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex, nofollow"

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Delivery Rush · এডমিন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Lato:wght@400;900&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{--g1:#12984F;--g2:#0F6B38;--g3:#58BF87;--g4:#134127;--ink:#272727;--y:#EDD864;--bg:#F1F6F2;--line:#d9e6dd;--mute:#5d6b62}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Hind Siliguri","Lato",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--g2);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font:700 19px "Hind Siliguri"}
+header h1 small{font:400 13px "Hind Siliguri";opacity:.8;margin-left:6px}
+header .sp{flex:1}
+header a,header button{color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:6px 12px;text-decoration:none;cursor:pointer;font-size:14px}
+main{max-width:980px;margin:0 auto;padding:18px 16px 110px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font:700 18px "Hind Siliguri";color:var(--g2)}
+.card .hint{color:var(--mute);font-size:13.5px;margin:0 0 12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600}
+.tabs button.on{background:var(--g1);border-color:var(--g1);color:#fff}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row label{flex:1}
+.row label small{display:block;color:var(--mute);font-size:13px}
+input[type=text],input[type=number],input[type=password],textarea,select{border:1px solid #c7d6cc;border-radius:9px;padding:8px 10px;background:#fff;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--g3);border-color:var(--g3)}
+.num{width:120px!important}
+.switch{position:relative;width:50px;height:28px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch i{position:absolute;inset:0;background:#c9d3cd;border-radius:999px;cursor:pointer;transition:.2s}
+.switch i:before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked+i{background:var(--g1)}
+.switch input:checked+i:before{transform:translateX(22px)}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.zones label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.zones input{accent-color:var(--g1);width:18px;height:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:13px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tierTbl input{min-width:70px}
+.code{font:900 14px "Lato";letter-spacing:1px}
+.btn{border:0;border-radius:10px;padding:9px 18px;background:var(--g1);color:#fff;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--g2)}
+.btn.ghost{background:#fff;color:var(--g2);border:1px solid var(--g3)}
+.btn.warn{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.btn.small{padding:5px 12px;font-size:13.5px}
+.btn:disabled{opacity:.5;cursor:default}
+.x{border:0;background:none;cursor:pointer;color:var(--mute);font-size:18px;padding:2px 8px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:700;background:var(--bg);color:var(--g2)}
+.pill.low{background:var(--y);color:var(--ink)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.stat{flex:1;min-width:140px;background:var(--bg);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font:900 24px "Lato";color:var(--g2)}
+.stat span{color:var(--mute);font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;justify-content:center;gap:12px;align-items:center;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+.bar .msg{color:var(--mute);font-size:14px}
+.bar.dirty .msg{color:var(--ink);font-weight:700}
+#login{max-width:380px;margin:12vh auto;text-align:center}
+#login h2{margin:0 0 6px}
+#login input{margin:14px 0 10px;text-align:center}
+#loginErr{min-height:22px;font-size:14px;font-weight:700}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;z-index:10;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input{flex:1;min-width:180px}
+.empty{color:var(--mute);text-align:center;padding:20px}
+.poolBox{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:start}
+@media (max-width:640px){.poolBox{grid-template-columns:1fr}.hideM{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>MoveOn Delivery Rush <small>এডমিন প্যানেল</small></h1>
+  <span class="sp"></span>
+  <a id="sheetLink" href="#" target="_blank" rel="noopener" hidden>Google Sheet খুলুন</a>
+  <a href="./" target="_blank" rel="noopener">গেম খুলুন</a>
+  <button id="logout" hidden>লগআউট</button>
+</header>
+
+<main>
+  <div id="noApi" class="card" hidden>
+    <h2>এখনো সার্ভার যুক্ত হয়নি</h2>
+    <p class="hint">config.js ফাইলে <b>api</b> লাইনে Google Apps Script-এর Web app URL বসানো নেই। সেটআপ গাইড অনুযায়ী URL বসিয়ে আবার আপলোড করুন।</p>
+  </div>
+
+  <div id="login" class="card" hidden>
+    <h2>এডমিন লগইন</h2>
+    <p class="hint">Apps Script-এ যে ADMIN_PASSWORD দিয়েছেন সেটা লিখুন</p>
+    <input type="password" id="pw" placeholder="পাসওয়ার্ড" autocomplete="current-password">
+    <div id="loginErr"></div>
+    <button class="btn" id="loginBtn">ঢুকুন</button>
+  </div>
+
+  <div id="app" hidden>
+    <div class="tabs" id="tabs">
+      <button data-t="general" class="on">সাধারণ</button>
+      <button data-t="coupons">কুপন</button>
+      <button data-t="game">খেলার সেটিং</button>
+      <button data-t="winners">বিজয়ী</button>
+      <button data-t="lb">লিডারবোর্ড</button>
+    </div>
+
+    <!-- GENERAL -->
+    <section data-p="general">
+      <div class="stats" id="stats"></div>
+      <div class="card">
+        <h2>ক্যাম্পেইন</h2>
+        <p class="hint">বদলানোর পর নিচের <b>সেভ করুন</b> চাপুন। প্লেয়াররা পরের খেলা থেকেই নতুন সেটিং পাবে, আর আপলোড লাগবে না।</p>
+        <div class="row"><label>গেম চালু<small>বন্ধ করলে কেউ খেলতে পারবে না, নিচের মেসেজটা দেখবে</small></label><span class="switch"><input type="checkbox" data-k="gameOn"><i></i></span></div>
+        <div class="row"><label>গেম বন্ধ থাকলে মেসেজ<input type="text" data-k="offMessage" maxlength="300"></label></div>
+        <div class="row"><label>"প্রোটোটাইপ: আসল কুপন নয়" লেখা দেখাবে<small>আসল কুপন চালু হলে এটা বন্ধ করুন</small></label><span class="switch"><input type="checkbox" data-k="demoMode"><i></i></span></div>
+        <div class="row"><label>Story Mode চালু<small>বন্ধ করলে শুধু Free Mode থাকবে</small></label><span class="switch"><input type="checkbox" data-k="storyOn"><i></i></span></div>
+      </div>
+    </section>
+
+    <!-- COUPONS -->
+    <section data-p="coupons" hidden>
+      <div class="card">
+        <h2>কুপন টিয়ার</h2>
+        <p class="hint">প্লেয়ার যে টিয়ারের "ন্যূনতম স্কোর" ছুঁতে পারবে, তার মধ্যে সবচেয়ে বড়টা পাবে। <b>কোড</b> হলো সেই টিয়ারের সবার জন্য একই কোড। নিচে আলাদা কোডের লিস্ট দিলে সেটা আগে খরচ হবে।</p>
+        <div style="overflow-x:auto"><table class="tierTbl">
+          <thead><tr><th>টিয়ার</th><th>ন্যূনতম স্কোর</th><th>ছাড়</th><th>ন্যূনতম অর্ডার</th><th>কোড</th><th>আলাদা কোড বাকি</th><th></th></tr></thead>
+          <tbody id="tierRows"></tbody>
+        </table></div>
+        <button class="btn ghost small" id="addTier" style="margin-top:10px">+ টিয়ার যোগ করুন</button>
+      </div>
+      <div class="card">
+        <h2>কুপনের নিয়ম</h2>
+        <div class="row"><label>কুপনের মেয়াদ (দিন)<small>জেতার দিন থেকে</small></label><input type="number" class="num" data-k="validDays" min="1" max="365"></div>
+        <div class="row"><label>প্রতি ফোন নম্বরে একটাই কুপন</label><span class="switch"><input type="checkbox" data-k="onePerPhone"><i></i></span></div>
+        <div class="row"><label>কুপনের নিচের লেখা<input type="text" data-k="couponNote" maxlength="300"></label></div>
+      </div>
+      <div class="card">
+        <h2>আলাদা কোডের লিস্ট (ঐচ্ছিক)</h2>
+        <p class="hint">টেক টিম এক-বার-ব্যবহারযোগ্য কোডের লিস্ট দিলে এখানে পেস্ট করুন (প্রতি লাইনে একটা, বা কমা দিয়ে)। প্রত্যেক বিজয়ী লিস্ট থেকে নিজের একটা কোড পাবে। লিস্ট শেষ হলে উপরের টিয়ারের কোড দেওয়া হবে। এটা সাথে সাথে সেভ হয়।</p>
+        <div class="poolBox">
+          <select id="poolTier"></select>
+          <textarea id="poolCodes" rows="5" placeholder="RUSH500-A7K2&#10;RUSH500-Q9M4&#10;..."></textarea>
+        </div>
+        <div class="tools" style="margin-top:10px">
+          <button class="btn small" id="poolAdd">কোডগুলো যোগ করুন</button>
+          <button class="btn warn small" id="poolClear">এই টিয়ারের না-দেওয়া কোড মুছুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section data-p="game" hidden>
+      <div class="card">
+        <h2>খেলা</h2>
+        <div class="row"><label>সময়সীমা (সেকেন্ড)<small>এখন ৩০০ = ৫ মিনিট। স্বাভাবিক প্লেয়ারের প্রায় ৪ মিনিট লাগে</small></label><input type="number" class="num" data-k="timeLimit" min="60" max="900" step="10"></div>
+        <div class="row"><label>প্রতি খেলায় পার্সেল<small>১ থেকে ৮</small></label><input type="number" class="num" data-k="deliveries" min="1" max="8"></div>
+        <div class="row"><label>লিডারবোর্ডে কয়জনের নাম</label><input type="number" class="num" data-k="leaderboardSize" min="5" max="100"></div>
+      </div>
+      <div class="card">
+        <h2>Free Mode-এ খোলা বিভাগ</h2>
+        <p class="hint">টিক তুলে দিলে সেই বিভাগ Free Mode-এ দেখাবে না। Story Mode-এ ৮টা বিভাগই থাকবে।</p>
+        <div class="zones" id="zones"></div>
+      </div>
+      <div class="card">
+        <h2>চিট থেকে সুরক্ষা</h2>
+        <div class="row"><label>কুপনের জন্য কমপক্ষে কত সেকেন্ড খেলতে হবে</label><input type="number" class="num" data-k="minPlaySeconds" min="0" max="600"></div>
+        <div class="row"><label>সর্বোচ্চ সম্ভব স্কোর<small>এর বেশি স্কোর এলে বাতিল</small></label><input type="number" class="num" data-k="maxScore" min="1000" step="1000"></div>
+      </div>
+    </section>
+
+    <!-- WINNERS -->
+    <section data-p="winners" hidden>
+      <div class="card">
+        <h2>বিজয়ীদের লিস্ট</h2>
+        <p class="hint">কাস্টমার "আমি জিতেছিলাম" বললে ফোন নম্বর দিয়ে খুঁজুন।</p>
+        <div class="tools">
+          <input type="text" id="wSearch" placeholder="নাম, ফোন বা কোড দিয়ে খুঁজুন">
+          <button class="btn small" id="wCsv">Excel (CSV) ডাউনলোড</button>
+        </div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>সময়</th><th>নাম</th><th>ফোন</th><th>টিয়ার</th><th>কোড</th><th class="hideM">স্কোর</th><th class="hideM">মোড</th></tr></thead>
+          <tbody id="wRows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section data-p="lb" hidden>
+      <div class="card">
+        <h2>অনলাইন লিডারবোর্ড</h2>
+        <div class="tools">
+          <div class="tabs" id="lbTabs" style="margin:0"><button data-m="free" class="on">Free Mode</button><button data-m="story">Story Mode</button></div>
+          <span class="sp" style="flex:1"></span>
+          <button class="btn small" id="lbCsv">CSV ডাউনলোড</button>
+          <button class="btn warn small" id="lbReset">এই বোর্ড রিসেট</button>
+        </div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>#</th><th>নাম</th><th>স্কোর</th><th class="hideM">বিস্তারিত</th><th class="hideM">সময়</th><th></th></tr></thead>
+          <tbody id="lbRows"></tbody>
+        </table></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="bar" id="saveBar" hidden><span class="msg" id="saveMsg">সব সেভ করা আছে</span><button class="btn" id="saveBtn" disabled>সেভ করুন</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CFG = window.GAME_CONFIG || {};
+const API = (CFG.api || '').trim();
+const ZONES = (CFG.zones || []).map(z => z.name);
+const $ = id => document.getElementById(id);
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let PW = sessionStorage.getItem('dr_admin_pw') || '';
+let D = null, dirty = false, lbMode = 'free';
+
+function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(()=>e.classList.remove('on'), 2600); }
+async function call(action, data = {}){
+  const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({action, pw: PW}, data))});
+  const j = await r.json();
+  if (!j.ok && (j.error === 'pw' || j.error === 'locked' || j.error === 'nopw')){ logout(j.msg); throw new Error(j.msg); }
+  if (!j.ok) throw new Error(j.msg || j.error || 'error');
+  return j;
+}
+function when(t){ const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('en-GB', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'}); }
+
+/* ---------- login ---------- */
+function logout(msg){
+  PW = ''; sessionStorage.removeItem('dr_admin_pw');
+  $('app').hidden = true; $('saveBar').hidden = true; $('logout').hidden = true; $('sheetLink').hidden = true;
+  $('login').hidden = false; $('loginErr').textContent = msg || ''; $('pw').value = ''; $('pw').focus();
+}
+async function login(){
+  PW = $('pw').value; if (!PW) return;
+  $('loginBtn').disabled = true; $('loginErr').textContent = '';
+  try { const j = await call('admin.get'); sessionStorage.setItem('dr_admin_pw', PW); show(j); }
+  catch(e){ $('loginErr').textContent = e.message === 'Failed to fetch' ? 'সার্ভারে পৌঁছানো যাচ্ছে না। ইন্টারনেট বা URL দেখুন।' : e.message; }
+  $('loginBtn').disabled = false;
+}
+$('loginBtn').onclick = login;
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+$('logout').onclick = () => logout();
+
+/* ---------- render ---------- */
+function show(j){
+  D = j; dirty = false;
+  $('login').hidden = true; $('app').hidden = false; $('saveBar').hidden = false; $('logout').hidden = false;
+  if (j.sheetUrl){ $('sheetLink').href = j.sheetUrl; $('sheetLink').hidden = false; }
+  const s = j.settings;
+  document.querySelectorAll('[data-k]').forEach(el => {
+    const v = s[el.dataset.k];
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
+  });
+  const names = ZONES.length ? ZONES : [];
+  $('zones').innerHTML = names.map(n => `<label><input type="checkbox" value="${esc(n)}" ${s.zonesOff.includes(n) ? '' : 'checked'}>${esc(n)}</label>`).join('') || '<div class="empty">config.js-এ বিভাগের লিস্ট পাওয়া যায়নি</div>';
+  renderTiers(j.coupons); renderStats(); renderWinners(); renderLB(); setDirty(false);
+}
+function renderStats(){
+  const w = D.winners, today = new Date().toDateString();
+  const poolLeft = Object.values(D.pool).reduce((a,p)=>a + p.total - p.used, 0);
+  $('stats').innerHTML = [
+    [D.settings.gameOn ? 'চালু' : 'বন্ধ', 'গেমের অবস্থা'],
+    [bn(D.counts.free + D.counts.story), 'মোট খেলা (অনলাইন)'],
+    [bn(w.length), 'মোট কুপন দেওয়া'],
+    [bn(w.filter(x => new Date(x.time).toDateString() === today).length), 'আজ কুপন দেওয়া'],
+    [bn(poolLeft), 'আলাদা কোড বাকি']
+  ].map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+function renderTiers(list){
+  $('tierRows').innerHTML = list.map(t => {
+    const p = D.pool[t.tier], left = p ? p.total - p.used : 0;
+    return `<tr><td><input type="text" data-f="tier" value="${esc(t.tier)}" maxlength="20"></td>
+      <td><input type="number" data-f="minScore" value="${t.minScore}" min="0" step="100"></td>
+      <td><input type="text" data-f="discount" value="${esc(t.discount)}" maxlength="40"></td>
+      <td><input type="text" data-f="minOrder" value="${esc(t.minOrder)}" maxlength="40"></td>
+      <td><input type="text" data-f="code" class="code" value="${esc(t.code)}" maxlength="40"></td>
+      <td>${p ? `<span class="pill${left < 10 ? ' low' : ''}">${bn(left)} / ${bn(p.total)}</span>` : '<span class="pill">নেই</span>'}</td>
+      <td><button class="x" title="মুছুন" data-del>✕</button></td></tr>`;
+  }).join('');
+  $('poolTier').innerHTML = list.map(t => `<option>${esc(t.tier)}</option>`).join('');
+}
+function readTiers(){
+  return [...$('tierRows').querySelectorAll('tr')].map(tr => {
+    const o = {}; tr.querySelectorAll('[data-f]').forEach(i => o[i.dataset.f] = i.value.trim()); return o;
+  }).filter(t => t.tier);
+}
+$('tierRows').addEventListener('click', e => { if (e.target.closest('[data-del]')){ e.target.closest('tr').remove(); setDirty(true); } });
+$('addTier').onclick = () => { renderTiers(readTiers().concat([{tier:'নতুন', minScore:1000, discount:'', minOrder:'', code:''}])); setDirty(true); };
+
+function renderWinners(){
+  const q = $('wSearch').value.trim().toLowerCase();
+  const list = D.winners.filter(w => !q || [w.name, w.phone, w.code, w.tier].join(' ').toLowerCase().includes(q));
+  $('wRows').innerHTML = list.slice(0, 300).map(w => `<tr><td>${when(w.time)}</td><td>${esc(w.name)}</td><td>${esc(w.phone)}</td><td>${esc(w.tier)}</td><td class="code">${esc(w.code)}</td><td class="hideM">${bn(w.score)}</td><td class="hideM">${w.mode === 'story' ? 'Story' : 'Free'}</td></tr>`).join('')
+    || `<tr><td colspan="7" class="empty">${q ? 'কিছু পাওয়া যায়নি' : 'এখনো কেউ কুপন পায়নি'}</td></tr>`;
+}
+$('wSearch').oninput = renderWinners;
+function renderLB(){
+  document.querySelectorAll('#lbTabs button').forEach(b => b.classList.toggle('on', b.dataset.m === lbMode));
+  const rows = D[lbMode];
+  $('lbRows').innerHTML = rows.map((r,i) => `<tr><td>${bn(i+1)}</td><td>${esc(r.name)}</td><td><b>${bn(r.score)}</b></td>
+    <td class="hideM">${lbMode === 'free' ? esc([r.div, r.veh].filter(Boolean).join(' · ')) : (r.done ? '৮টি বিভাগই জয়' : bn(r.lv) + '/৮ লেভেল')}</td>
+    <td class="hideM">${when(r.t)}</td><td><button class="x" title="এই স্কোর মুছুন" data-id="${esc(r.id)}">✕</button></td></tr>`).join('')
+    || '<tr><td colspan="6" class="empty">এখনো কোনো স্কোর নেই</td></tr>';
+}
+$('lbTabs').onclick = e => { const b = e.target.closest('button'); if (b){ lbMode = b.dataset.m; renderLB(); } };
+$('lbRows').onclick = async e => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  if (!confirm('এই স্কোরটা লিডারবোর্ড থেকে মুছে ফেলবেন?')) return;
+  try { const j = await call('admin.lbDelete', {id: b.dataset.id}); D = j; renderLB(); renderStats(); toast('স্কোর মুছে ফেলা হয়েছে'); } catch(err){ toast(err.message); }
+};
+$('lbReset').onclick = async () => {
+  const name = lbMode === 'free' ? 'Free Mode' : 'Story Mode';
+  if (!confirm(`${name} লিডারবোর্ডের সব স্কোর মুছে যাবে, ফেরত আনা যাবে না। বিজয়ীদের লিস্ট থাকবে। ঠিক আছে?`)) return;
+  try { const j = await call('admin.lbReset', {mode: lbMode}); D = j; renderLB(); renderStats(); toast(`${name} লিডারবোর্ড রিসেট হয়েছে`); } catch(err){ toast(err.message); }
+};
+
+/* ---------- pool ---------- */
+$('poolAdd').onclick = async () => {
+  const codes = $('poolCodes').value.trim(); if (!codes) return toast('আগে কোডগুলো পেস্ট করুন');
+  if (dirty && !confirm('টিয়ারের কিছু পরিবর্তন এখনো সেভ হয়নি, কোড যোগ করলে সেগুলো হারাবে। আগে সেভ করতে চাইলে Cancel চাপুন।')) return;
+  try { const j = await call('admin.poolAdd', {tier: $('poolTier').value, codes}); $('poolCodes').value = ''; show(j); goTab('coupons'); toast(`${bn(j.added)}টা নতুন কোড যোগ হয়েছে`); } catch(err){ toast(err.message); }
+};
+$('poolClear').onclick = async () => {
+  const t = $('poolTier').value;
+  if (!confirm(`"${t}" টিয়ারের যে কোডগুলো এখনো কাউকে দেওয়া হয়নি সেগুলো মুছে যাবে। যেগুলো দেওয়া হয়েছে সেগুলো রেকর্ডে থাকবে। ঠিক আছে?`)) return;
+  try { const j = await call('admin.poolClear', {tier: t}); show(j); goTab('coupons'); toast('না-দেওয়া কোডগুলো মুছে ফেলা হয়েছে'); } catch(err){ toast(err.message); }
+};
+
+/* ---------- save ---------- */
+function setDirty(v){ dirty = v; $('saveBtn').disabled = !v; $('saveBar').classList.toggle('dirty', v); $('saveMsg').textContent = v ? 'পরিবর্তন সেভ হয়নি' : 'সব সেভ করা আছে'; }
+document.addEventListener('input', e => { if (e.target.closest('[data-k], #tierRows, #zones')) setDirty(true); });
+document.addEventListener('change', e => { if (e.target.closest('[data-k], #zones')) setDirty(true); });
+$('saveBtn').onclick = async () => {
+  const s = {};
+  document.querySelectorAll('[data-k]').forEach(el => { s[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value; });
+  s.zonesOff = [...$('zones').querySelectorAll('input')].filter(i => !i.checked).map(i => i.value);
+  const coupons = readTiers();
+  if (!coupons.length) return toast('অন্তত একটা কুপন টিয়ার রাখুন');
+  if (ZONES.length && s.zonesOff.length >= ZONES.length) return toast('Free Mode-এ অন্তত একটা বিভাগ খোলা রাখুন');
+  $('saveBtn').disabled = true; $('saveMsg').textContent = 'সেভ হচ্ছে...';
+  try { const j = await call('admin.save', {settings: s, coupons}); const tab = curTab; show(j); goTab(tab); toast('সেভ হয়েছে। পরের খেলা থেকে নতুন সেটিং চলবে।'); }
+  catch(err){ setDirty(true); toast('সেভ হয়নি: ' + err.message); }
+};
+addEventListener('beforeunload', e => { if (dirty){ e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- csv ---------- */
+function csv(name, head, rows){
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const text = '﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:'text/csv;charset=utf-8'}));
+  a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+const stamp = () => new Date().toISOString().slice(0,10);
+$('wCsv').onclick = () => csv(`delivery-rush-winners-${stamp()}.csv`, ['Time','Name','Phone','Tier','Code','Score','Mode','Division'],
+  D.winners.map(w => [new Date(w.time).toLocaleString('en-GB'), w.name, "'" + w.phone, w.tier, w.code, w.score, w.mode, w.div]));
+$('lbCsv').onclick = () => csv(`delivery-rush-leaderboard-${lbMode}-${stamp()}.csv`, ['Rank','Name','Score','Division','Vehicle','Level','Time'],
+  D[lbMode].map((r,i) => [i+1, r.name, r.score, r.div, r.veh, r.lv || '', new Date(r.t).toLocaleString('en-GB')]));
+
+/* ---------- tabs ---------- */
+let curTab = 'general';
+function goTab(t){ curTab = t; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); document.querySelectorAll('section[data-p]').forEach(s => s.hidden = s.dataset.p !== t); }
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b) goTab(b.dataset.t); };
+
+/* ---------- boot ---------- */
+if (!API){ $('noApi').hidden = false; }
+else if (PW){ call('admin.get').then(show).catch(e => logout(e.message === 'Failed to fetch' ? 'সার্ভারে পৌঁছানো যাচ্ছে না।' : e.message)); }
+else logout();
+</script>
+</body>
+</html>

@@ -4,6 +4,14 @@
 // ============================================================
 window.GAME_CONFIG = {
 
+  // ---------------- ADMIN PANEL (online settings) ----------------
+  // The Google Apps Script "Web app" URL (ends in /exec). When this is set, the admin
+  // panel (admin.html) controls coupons, game on/off, time, divisions and the online
+  // leaderboard, and winners get their coupon code by phone number.
+  // The coupon / game values in THIS file are then only a fallback for when the
+  // server can't be reached. Leave it "" to keep everything on the device (old way).
+  api: "",
+
   // Total time for the mission, in seconds (5 minutes; a normal player needs about 4)
   timeLimit: 300,
 

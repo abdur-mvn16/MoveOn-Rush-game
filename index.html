@@ -212,6 +212,16 @@ h2{font:700 26px/1.2 "Hind Siliguri";margin:8px 0 2px}
 }
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
 .nocoupon{background:rgba(255,255,255,.12);border-radius:14px;padding:14px;margin:6px 0 14px;font:400 15px "Hind Siliguri"}
+.coupon .ask{font:600 14px "Hind Siliguri";margin:6px 0 8px}
+.coupon .phoneRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.coupon .phoneRow input{font:700 18px "Lato";letter-spacing:1px;text-align:center;width:190px;padding:9px 10px;border:2px solid var(--g3);border-radius:10px;color:var(--ink);background:#fff;outline:none}
+.coupon .phoneRow input:focus{border-color:var(--g1)}
+.coupon .phoneRow .btn{margin:0;padding:9px 18px}
+.coupon .claimErr{font:600 13px "Hind Siliguri";color:var(--ink);background:var(--y);border-radius:8px;padding:3px 10px;margin-top:8px;display:inline-block}
+.coupon .claimErr:empty{display:none}
+.coupon .privacy{font:400 12px "Hind Siliguri";opacity:.65;margin-top:6px}
+.card2[hidden]{display:none!important}
+#gateMsg{background:var(--y);color:var(--ink);border-radius:12px;padding:12px 14px;margin:6px 0 12px;font:600 15px "Hind Siliguri"}
 /* name, modes, story levels, leaderboard */
 [hidden]{display:none!important}
 input{user-select:text;-webkit-user-select:text;touch-action:manipulation}
@@ -322,11 +332,12 @@ input{user-select:text;-webkit-user-select:text;touch-action:manipulation}
       <rect x="57" y="37" width="9" height="20" rx="4.5" fill="#272727"/>
     </svg>
     <div class="how">
-      <b>কীভাবে খেলবেন:</b> MoveOn হাব থেকে ৫টি পার্সেল তুলে ৫ মিনিটের মধ্যে কাস্টমারদের কাছে পৌঁছে দিন। ধাক্কা লাগলে পার্সেল নষ্ট হয়, পার্সেল চোর থেকে সাবধান! নীল <b>পুলিশ</b> আইকন তুললে পুলিশ জিপ চোরকে আটকাবে। <b>পথচারীকে ধাক্কা দিলে খেলা শেষ!</b><br>
+      <b>কীভাবে খেলবেন:</b> MoveOn হাব থেকে <span id="howN">৫</span>টি পার্সেল তুলে <span id="howT">৫ মিনিটের</span> মধ্যে কাস্টমারদের কাছে পৌঁছে দিন। ধাক্কা লাগলে পার্সেল নষ্ট হয়, পার্সেল চোর থেকে সাবধান! নীল <b>পুলিশ</b> আইকন তুললে পুলিশ জিপ চোরকে আটকাবে। <b>পথচারীকে ধাক্কা দিলে খেলা শেষ!</b><br>
       <b>কম্পিউটারে:</b> W / ↑ = Gas, S / ↓ = Brake (ধরে রাখলে পেছনে যাবে), A D / ← → = স্টিয়ারিং, Space = Boost<br>
       <b>মোবাইলে:</b> বাম পাশে যেকোনো জায়গায় ছুঁয়ে স্টিয়ারিং, ডান পাশে Gas, Brake, Back আর Boost
     </div>
     <div class="nameBox"><label for="nameIn">আপনার নাম (লিডারবোর্ডে দেখাবে)</label><input id="nameIn" maxlength="16" placeholder="নাম লিখুন" autocomplete="nickname" enterkeyhint="go"><div id="nameErr"></div></div>
+    <div id="gateMsg" hidden></div>
     <button class="btn" id="playBtn">খেলা শুরু করুন</button>
     <div><button class="btn ghost" id="lbBtn">লিডারবোর্ড</button></div>
     <div><button class="btn ghost" id="installBtn" hidden>অ্যাপ হিসেবে ইনস্টল করুন</button></div>
@@ -378,7 +389,7 @@ input{user-select:text;-webkit-user-select:text;touch-action:manipulation}
     <h2>লিডারবোর্ড</h2>
     <div class="tabs" id="lbTabs"><button data-t="free" class="on">Free Mode</button><button data-t="story">Story Mode</button></div>
     <div id="lbList"></div>
-    <div class="sub2 lbNote">এই ডিভাইসে খেলা স্কোরগুলো দেখানো হচ্ছে</div>
+    <div class="sub2 lbNote" id="lbNote">এই ডিভাইসে খেলা স্কোরগুলো দেখানো হচ্ছে</div>
     <button class="btn ghost" id="lbBack">← ফিরে যান</button>
   </div>
 </div>
@@ -426,15 +437,39 @@ input{user-select:text;-webkit-user-select:text;touch-action:manipulation}
 <script type="module">
 import * as THREE from 'three';
 
+/* ================= ONLINE (admin panel: Google Sheet + Apps Script) ================= */
+// config.js api = the Web app URL. Empty = everything stays on this device, like before.
+const API_URL = String((window.GAME_CONFIG||{}).api || '').trim();
+function api(action, data = {}, ms = 9000){
+  if (!API_URL) return Promise.reject(new Error('noapi'));
+  const c = new AbortController(), t = setTimeout(()=>c.abort(), ms);
+  return fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(Object.assign({action}, data)), signal: c.signal})
+    .then(r => r.json()).finally(()=>clearTimeout(t));
+}
+const REMOTE = {cfg: null, online: false};
+function applyRemote(r){
+  if (!r || !r.ok) return;
+  const C = window.GAME_CONFIG = window.GAME_CONFIG || {};
+  ['demoMode','timeLimit','deliveries','validDays','couponNote','leaderboardSize'].forEach(k => { if (r[k] !== undefined && r[k] !== '' && r[k] !== 0) C[k] = r[k]; });
+  if (Array.isArray(r.coupons) && r.coupons.length) C.coupons = r.coupons;   // tiers only; the code comes from 'claim'
+  REMOTE.cfg = r;
+}
+function loadRemote(ms){
+  return api('config', {}, ms).then(r => { if (r && r.ok){ REMOTE.online = true; try { localStorage.setItem('dr_remote', JSON.stringify(r)); } catch(e){} } return r; })
+    .catch(() => { REMOTE.online = false; try { return JSON.parse(localStorage.getItem('dr_remote')); } catch(e){ return null; } });
+}
+const remoteFirst = API_URL ? loadRemote(6000) : Promise.resolve(null);
+
 // wait for brand fonts so every canvas texture (van, signs, labels) uses them
 try { await Promise.race([
   Promise.all([document.fonts.load('700 40px "Hind Siliguri"'), document.fonts.load('600 40px "Hind Siliguri"'), document.fonts.load('900 40px Lato')]),
   new Promise(r=>setTimeout(r,3000))
 ]); } catch(e){}
+if (API_URL) applyRemote(await Promise.race([remoteFirst, new Promise(r=>setTimeout(()=>r(null), 2500))]));
 
 /* ================= CONFIG ================= */
 const CFG = window.GAME_CONFIG || {};
-const TIME_LIMIT = CFG.timeLimit || 300;
+let TIME_LIMIT = CFG.timeLimit || 300;
 const SC = Object.assign({perDelivery:1000,perSecondLeft:15,perHealth:10,perBox:150}, CFG.score||{});
 const CUSTOMER_NAMES = CFG.customers || ["গুলশান","উত্তরা","ধানমন্ডি"];
 const ZONES = (CFG.zones && CFG.zones.length) ? CFG.zones : [{name:"ধানমন্ডি", risk:2, label:"মাঝারি", mult:1, traffic:.6, trafficSpeed:1, puddles:8, thiefDelay:7, thiefSpeed:1, damage:1, note:"", customers:CUSTOMER_NAMES}];
@@ -3164,6 +3199,8 @@ function startGame(){
   stopVoice();
   applyVehicle(selV); rollEnv(); applyZone(selZ); pickCustomers();
   resetGame();
+  G.token = null; const run = ++runSeq;   // online run ticket: needed to save a score / claim a coupon
+  if (API_URL) api('start', {mode: PL.mode, zone: Z.name}).then(r => { if (run === runSeq && r && r.ok) G.token = r.token; }).catch(()=>{});
   state='play'; setMusic('drive');
   arrowYaw = G.h;
   document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));
@@ -3174,6 +3211,7 @@ function startGame(){
   movo('hello','স্বাগতম! আমি MOVO। রাস্তার তীর ধরে MoveOn হাবে চলুন, পার্সেল তুলে নিন।',1);
 }
 
+let runSeq = 0;
 function makeCode(prefix){
   const ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = '';
   for (let i=0;i<5;i++) s += ch[Math.floor(Math.random()*ch.length)];
@@ -3205,7 +3243,7 @@ function endGame(reason){
   if (reason==='npc'){
     $('couponArea').innerHTML = `<div class="nocoupon">পথচারীকে ধাক্কা দিলে কুপন পাওয়া যায় না। আবার চেষ্টা করুন!</div>`;
   } else if (tier){
-    $('couponArea').innerHTML = couponHTML(tier);
+    showCoupon(tier, total);
   } else {
     const minS = Math.min(...(CFG.coupons||[{minScore:0}]).map(c=>c.minScore));
     $('couponArea').innerHTML = `<div class="nocoupon">কুপন পেতে কমপক্ষে ${bn(minS)} স্কোর লাগবে। আরেকবার চেষ্টা করুন!</div>`;
@@ -3217,16 +3255,50 @@ function endGame(reason){
   setTimeout(()=>{ $('hud').classList.remove('on'); $('touch').classList.remove('on'); $('endScreen').classList.add('on'); state='menu'; resetEnv(); }, reason==='win'?900:1200);
 }
 
-function couponHTML(tier){
-  const exp = new Date(Date.now() + (CFG.validDays||7)*864e5);
+function couponHTML(tier, got){   // got = the server's answer to 'claim' (online), else the local code
+  const exp = new Date(got ? got.expires : Date.now() + (CFG.validDays||7)*864e5);
   const expTxt = bn(exp.getDate()) + '/' + bn(exp.getMonth()+1) + '/' + bn(exp.getFullYear());
+  const demo = got ? got.demoMode : CFG.demoMode;
   return `<div class="coupon">
-      <span class="tier">${tier.tier} কুপন</span>
-      <div class="disc">${tier.discount}</div>
-      <div class="code">${tier.code || makeCode(tier.prefix)}</div>
-      <div class="meta">ন্যূনতম অর্ডার ${tier.minOrder} · মেয়াদ ${expTxt} পর্যন্ত<br>${CFG.couponNote||''}</div>
+      <span class="tier">${esc(got ? got.tier : tier.tier)} কুপন</span>
+      <div class="disc">${esc(got ? got.discount : tier.discount)}</div>
+      <div class="code">${esc(got ? got.code : (tier.code || makeCode(tier.prefix)))}</div>
+      <div class="meta">ন্যূনতম অর্ডার ${esc(got ? got.minOrder : tier.minOrder)} · মেয়াদ ${expTxt} পর্যন্ত<br>${esc((got ? got.note : CFG.couponNote) || '')}</div>
+      ${got ? '<div class="meta">কোডটির স্ক্রিনশট রেখে দিন।</div>' : ''}
+      ${demo ? '<span class="demo">প্রোটোটাইপ: আসল কুপন নয়</span>' : ''}
+    </div>`;
+}
+// Online: the winner gives a phone number, the server hands out the code (one per phone).
+function showCoupon(tier, score){
+  const area = $('couponArea');
+  if (!API_URL){ area.innerHTML = couponHTML(tier); return; }
+  const token = G.token, div = Z ? Z.name : '';
+  area.innerHTML = `<div class="coupon">
+      <span class="tier">${esc(tier.tier)} কুপন</span>
+      <div class="disc">${esc(tier.discount)}</div>
+      <div class="ask">অভিনন্দন! কুপন কোড পেতে আপনার মোবাইল নম্বর দিন</div>
+      <div class="phoneRow"><input id="phoneIn" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="01XXXXXXXXX"><button class="btn" id="claimBtn">কুপন নিন</button></div>
+      <div class="claimErr" id="claimErr"></div>
+      <div class="privacy">নম্বরটি শুধু কুপন যাচাইয়ের জন্য। প্রতি নম্বরে একটি কুপন।</div>
       ${CFG.demoMode ? '<span class="demo">প্রোটোটাইপ: আসল কুপন নয়</span>' : ''}
     </div>`;
+  const inp = $('phoneIn'), btn = $('claimBtn'), err = $('claimErr');
+  inp.value = store.get('dr_phone', '');
+  const go = async () => {
+    const phone = inp.value.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s\-]/g, '').replace(/^\+?880/, '0');
+    if (!/^01[3-9]\d{8}$/.test(phone)){ err.textContent = 'সঠিক মোবাইল নম্বর দিন (০১ দিয়ে শুরু, ১১ সংখ্যা)'; inp.focus(); return; }
+    if (!token){ err.textContent = 'খেলার শুরুতে ইন্টারনেট ছিল না, তাই এই খেলায় কুপন দেওয়া যাচ্ছে না। ইন্টারনেট চালু করে আবার খেলুন।'; return; }
+    btn.disabled = true; btn.textContent = 'অপেক্ষা করুন...'; err.textContent = '';
+    try {
+      const r = await api('claim', {token, phone, name: PL.name, score, mode: PL.mode, div}, 20000);
+      if (r && r.ok){ store.set('dr_phone', phone); area.innerHTML = couponHTML(tier, r); return; }
+      err.textContent = (r && r.msg) || 'কুপন দেওয়া যায়নি।';
+      if (r && (r.error === 'used' || r.error === 'run' || r.error === 'closed')){ btn.remove(); inp.disabled = true; return; }
+    } catch(e){ err.textContent = 'সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট দেখে আবার চাপুন।'; }
+    btn.disabled = false; btn.textContent = 'কুপন নিন';
+  };
+  btn.onclick = go;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); go(); } });
 }
 
 /* ================= PLAYER NAME, MODES, STORY, LEADERBOARD ================= */
@@ -3263,6 +3335,7 @@ function freeEnd(total){
   const rank = LB.add('free', {id, name: PL.name, score: total, div: Z.name, veh: V.name.replace('MoveOn ',''), t: Date.now()});
   lastRow = {mode:'free', id};
   $('rankTxt').textContent = rank ? `লিডারবোর্ডে আপনার অবস্থান: ${bn(rank)} নম্বর` : '';
+  sendScore({id, mode:'free', score: total, div: Z.name, veh: V.name.replace('MoveOn ','')}, 'লিডারবোর্ডে');
   $('endBtns').innerHTML = `<button class="btn" id="eAgain">আবার খেলুন</button>
     <div><button class="btn ghost" id="eSame">একই গাড়ি আর বিভাগে আবার</button><button class="btn ghost" id="eLb">লিডারবোর্ড</button><button class="btn ghost" id="eMenu">মোড বদলান</button></div>`;
   $('eAgain').onclick = () => { renderCards(); showScreen('zoneScreen'); };
@@ -3281,6 +3354,7 @@ function storyEnd(reason, total){
     const rank = LB.add('story', {id: st.run, name: PL.name, score: st.total, lv: st.level, done: st.done, t: Date.now()});
     lastRow = {mode:'story', id: st.run};
     $('rankTxt').textContent = rank ? `Story লিডারবোর্ডে আপনার অবস্থান: ${bn(rank)} নম্বর` : '';
+    sendScore({id: st.run, mode:'story', score: st.total, lv: st.level, done: st.done}, 'Story লিডারবোর্ডে');
     if (!st.done) next = st.level;
   } else $('rankTxt').textContent = '';
   $('breakdown').innerHTML += `<div class="total"><span>Story মোট স্কোর (${bn(st.level)}/${bn(LEVELS)} লেভেল)</span><span>${bn(st.total)}</span></div>`;
@@ -3289,7 +3363,7 @@ function storyEnd(reason, total){
     $('endReason').textContent = `৮টি বিভাগেই সফল ডেলিভারি। আপনি সেরা MoveOn রাইডার, ${PL.name}!`;
     const avg = st.total / LEVELS, by = (CFG.story && CFG.story.couponByAverage === false) ? st.total : avg;
     const tier = (CFG.coupons||[]).find(c => by >= c.minScore);
-    $('couponArea').innerHTML = tier ? couponHTML(tier) : `<div class="nocoupon">লেভেল প্রতি গড় স্কোর ${bn(Math.round(avg))}। কুপন পেতে গড়ে কমপক্ষে ${bn(Math.min(...(CFG.coupons||[{minScore:0}]).map(c=>c.minScore)))} লাগবে।</div>`;
+    if (tier) showCoupon(tier, Math.round(by)); else $('couponArea').innerHTML = `<div class="nocoupon">লেভেল প্রতি গড় স্কোর ${bn(Math.round(avg))}। কুপন পেতে গড়ে কমপক্ষে ${bn(Math.min(...(CFG.coupons||[{minScore:0}]).map(c=>c.minScore)))} লাগবে।</div>`;
   } else if (won){
     $('endTitle').textContent = `লেভেল ${bn(lv+1)} সম্পন্ন!`;
     $('endReason').textContent = next !== null ? `পরের লেভেল খুলেছে: ${ZONES[next].name}` : '';
@@ -3308,7 +3382,29 @@ function storyEnd(reason, total){
   $('eMenu').onclick = showModes;
 }
 
+function sendScore(row, label){
+  if (!API_URL || !G.token) return;
+  api('score', Object.assign({token: G.token, name: PL.name}, row)).then(r => {
+    if (r && r.ok && r.rank) $('rankTxt').textContent = `${label} আপনার অবস্থান (সবার মধ্যে): ${bn(r.rank)} নম্বর`;
+  }).catch(()=>{});
+}
+// admin switches: game closed, Story Mode hidden, Free Mode divisions closed
+const zoneOff = z => !!(REMOTE.cfg && (REMOTE.cfg.zonesOff||[]).includes(z.name));
+function updateGate(){
+  $('howN').textContent = bn(NCUST);
+  $('howT').textContent = TIME_LIMIT % 60 ? bn(TIME_LIMIT) + ' সেকেন্ডের' : bn(TIME_LIMIT / 60) + ' মিনিটের';
+  const r = REMOTE.cfg, closed = !!(r && r.gameOn === false);
+  $('gateMsg').hidden = !closed; $('gateMsg').textContent = closed ? (r.offMessage || 'গেমটি এখন বন্ধ আছে।') : '';
+  $('playBtn').disabled = closed; $('playBtn').style.opacity = closed ? .5 : '';
+  const sc = document.querySelector('.card2.mode[data-m="story"]'); if (sc) sc.hidden = !!(r && r.storyOn === false);
+  if (closed && state !== 'play' && !$('startScreen').classList.contains('on')) showScreen('startScreen');
+}
+function refreshRemote(){
+  if (!API_URL) return;
+  loadRemote(8000).then(r => { if (!r) return; applyRemote(r); TIME_LIMIT = CFG.timeLimit || 300; updateGate(); if (state !== 'play') renderCards(); });
+}
 function showModes(){
+  refreshRemote();
   $('helloName').textContent = `স্বাগতম, ${PL.name}!`;
   const st = storyGet();
   $('storyProg').textContent = !st ? '' : st.done ? `আপনি Story Mode জিতেছেন! মোট স্কোর ${bn(st.total)}` : st.level ? `আপনি লেভেল ${bn(st.level+1)}-এ আছেন (${ZONES[st.level].name})` : '';
@@ -3332,13 +3428,24 @@ let lbFrom = 'startScreen', lbTab = 'free';
 function showLB(tab, from){
   if (from) lbFrom = from; lbTab = tab || lbTab;
   document.querySelectorAll('#lbTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === lbTab));
-  const rows = LB.top(lbTab);
+  if (API_URL && !showLB.local){
+    $('lbList').innerHTML = `<div class="lbEmpty">লোড হচ্ছে...</div>`; $('lbNote').textContent = '';
+    showScreen('lbScreen');
+    const tab = lbTab;
+    api('top', {mode: tab}).then(r => { if (lbTab !== tab) return; if (!r || !r.ok) throw 0; drawLB(r.rows, true); })
+      .catch(() => { if (lbTab === tab) drawLB(LB.top(tab), false); });
+    return;
+  }
+  drawLB(LB.top(lbTab), false);
+  showScreen('lbScreen');
+}
+function drawLB(rows, online){
+  $('lbNote').textContent = online ? 'সবার স্কোর (অনলাইন লিডারবোর্ড)' : 'এই ডিভাইসে খেলা স্কোরগুলো দেখানো হচ্ছে';
   $('lbList').innerHTML = rows.length ? rows.map((r,i)=>{
     const me = lastRow && lastRow.mode === lbTab && lastRow.id === r.id;
     const sub = lbTab === 'free' ? `${esc(r.div||'')}${r.veh ? ' · '+esc(r.veh) : ''}` : (r.done ? '৮টি বিভাগই জয়!' : `${bn(r.lv||0)}/${bn(LEVELS)} লেভেল পার`);
     return `<div class="lbRow${i<3?' top':''}${me?' me':''}"><span class="rk">${bn(i+1)}</span><div>${esc(r.name)}<small>${sub}</small></div><span class="sc">${bn(r.score)}</span></div>`;
   }).join('') : `<div class="lbEmpty">এখনো কোনো স্কোর নেই। প্রথম হোন!</div>`;
-  showScreen('lbScreen');
 }
 function takeName(){
   const v = $('nameIn').value.replace(/\s+/g,' ').trim();
@@ -3373,7 +3480,7 @@ function renderCards(){
   $('vehCards').innerHTML = VEHICLES.map((v,i)=>`<button class="card2${i===selV?' sel':''}" data-i="${i}">
     <img src="${v.img||''}" alt="${v.name}"><div><h3>${v.name}</h3><div class="tag">${v.tag}</div>
     ${statRow('স্পিড',v.stats[0])}${statRow('কন্ট্রোল',v.stats[1])}${statRow('মজবুত',v.stats[2])}</div></button>`).join('');
-  $('zoneCards').innerHTML = ZONES.map((z,i)=>`<button class="card2${i===selZ?' sel':''}" data-i="${i}">
+  $('zoneCards').innerHTML = ZONES.map((z,i)=>`<button class="card2${i===selZ?' sel':''}" data-i="${i}"${zoneOff(z)?' hidden':''}>
     <div class="zhead"><div><h3>${z.name}<span class="zen">${z.en||''}</span></h3><div class="ztag">${z.tagline||''}</div></div><div class="mult">×${bn(z.mult)}<small>পয়েন্ট</small></div></div>
     <div class="risk r${z.risk}">${[1,2,3,4].map(k=>`<i class="${k<=z.risk?'on':''}"></i>`).join('')}<em>${z.label||''}</em></div>
     <div class="tag">${z.note||''}</div>${z.risk>=4?'<span class="hot">সবচেয়ে বেশি রিস্ক, সবচেয়ে বেশি পয়েন্ট</span>':''}</button>`).join('');
@@ -3382,7 +3489,7 @@ $('vehCards').addEventListener('click', e=>{ const c = e.target.closest('.card2'
 $('zoneCards').addEventListener('click', e=>{ const c = e.target.closest('.card2'); if (!c) return; selZ = +c.dataset.i; renderCards(); startGame(); });
 $('zoneBack').addEventListener('click', ()=>showScreen('vehScreen'));
 $('vehBack').addEventListener('click', showModes);
-$('playBtn').addEventListener('click', ()=>{ audioGesture(); if (takeName()) showModes(); });
+$('playBtn').addEventListener('click', ()=>{ audioGesture(); if (REMOTE.cfg && REMOTE.cfg.gameOn === false) return; if (takeName()) showModes(); });
 $('lbBtn').addEventListener('click', ()=>showLB('free', 'startScreen'));
 $('modeLb').addEventListener('click', ()=>showLB('free', 'modeScreen'));
 $('storyLb').addEventListener('click', ()=>showLB('story', 'storyScreen'));
@@ -3423,6 +3530,8 @@ document.addEventListener('visibilitychange', ()=>{ if (document.hidden) [...Obj
   buildWallAds(); spawnTraffic(); spawnPickups(); applyZone(0); makePreviews(); renderCards();
   G.movoCd = {}; G.x = SIZE/2; G.z = SIZE/2; G.h = 0; G.speed = 0;
   $('loading').textContent = '';
+  updateGate();
+  if (API_URL && !REMOTE.online) remoteFirst.then(r => { if (r){ applyRemote(r); TIME_LIMIT = CFG.timeLimit || 300; updateGate(); renderCards(); } });
   loop();
 })();
 </script>

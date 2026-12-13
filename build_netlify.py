@@ -70,10 +70,19 @@ if "fonts.googleapis.com" in html or "cdn.jsdelivr.net" in html:
     raise SystemExit("build failed: an online link is still in index.html")
 (OUT / "index.html").write_text(html, encoding="utf-8")
 
+# ---- admin.html (admin panel; same local fonts, never cached offline) ----
+adm = (ROOT / "admin.html").read_text(encoding="utf-8")
+adm = re.sub(r'<link rel="preconnect" href="https://fonts.googleapis.com">\s*', "", adm)
+adm = re.sub(r'<link href="https://fonts.googleapis.com/css2[^"]*" rel="stylesheet">',
+             '<link rel="stylesheet" href="fonts/fonts.css">', adm)
+if "fonts.googleapis.com" in adm:
+    raise SystemExit("build failed: an online font link is still in admin.html")
+(OUT / "admin.html").write_text(adm, encoding="utf-8")
+
 # ---- offline worker with the full file list ----
 assets = ["./", "./index.html"] + sorted(
     "./" + p.relative_to(OUT).as_posix() for p in OUT.rglob("*")
-    if p.is_file() and p.name not in ("index.html", "netlify.toml"))
+    if p.is_file() and p.name not in ("index.html", "netlify.toml", "admin.html"))
 version = "mdr-" + time.strftime("%Y%m%d-%H%M%S")
 sw = (WEB / "sw.js").read_text(encoding="utf-8")
 sw = sw.replace("'__VERSION__'", json.dumps(version)).replace("__ASSETS__", json.dumps(assets, indent=2))
