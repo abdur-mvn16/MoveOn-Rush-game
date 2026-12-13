@@ -10,7 +10,7 @@ window.GAME_CONFIG = {
   // leaderboard, and winners get their coupon code by phone number.
   // The coupon / game values in THIS file are then only a fallback for when the
   // server can't be reached. Leave it "" to keep everything on the device (old way).
-  api: "",
+  api: "https://script.google.com/macros/s/AKfycbxmINZFCZaCb2VZw-bTiUy8pWzoWfvj0LyEa73muflrrwgHkkhyCa6fL1An_ifxjVyStg/exec",
 
   // Total time for the mission, in seconds (5 minutes; a normal player needs about 4)
   timeLimit: 300,
